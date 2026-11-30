@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 10:19 KST",
+  "updated_at": "2026-11-30 19:36 KST",
   "update": [
     {
       "title": "[안내] 11/25(수) 업데이트 노트",
@@ -151,6 +151,20 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] AION2 정기점검 사전 안내",
+      "date": "2026-11-30",
+      "time": "08:00",
+      "datetime": "2026-11-30 08:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0d2d004d404d0c1542096e"
+    },
+    {
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [356차]",
+      "date": "2026-11-30",
+      "time": "07:35",
+      "datetime": "2026-11-30 07:35",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0d25f8aeebab965ff06a6e"
+    },
+    {
       "title": "[안내] 키나 회수(마이너스 키나) 조치 시행 안내",
       "date": "2026-11-27",
       "time": "01:03",
@@ -254,20 +268,6 @@
       "time": "09:10",
       "datetime": "2026-11-18 09:10",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6afd6b683561665cf3cbc572"
-    },
-    {
-      "title": "[안내] AION2 운영정책 변경 안내 (수정 11/23 18:00)",
-      "date": "2026-11-18",
-      "time": "08:30",
-      "datetime": "2026-11-18 08:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6afcfd6aadd8ebf0b13a730c"
-    },
-    {
-      "title": "[안내] 무료 서버 이전 기간 중 거래소 정산 한도 임시 해제",
-      "date": "2026-11-18",
-      "time": "07:45",
-      "datetime": "2026-11-18 07:45",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6afd8530add8ebf0b13a7319"
     }
   ],
   "cm": [
