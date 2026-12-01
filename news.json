@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01 08:42 KST",
+  "updated_at": "2026-12-01 21:13 KST",
   "update": [
     {
       "title": "[안내] 11/25(수) 업데이트 노트",
@@ -151,7 +151,14 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
-      "title": "[안내] 2026년 12월 일반 신용카드 무이자 할부 이벤트",
+      "title": "[안내] 12/2(수) AION2 정기점검 안내",
+      "date": "2026-12-01",
+      "time": "11:00",
+      "datetime": "2026-12-01 11:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0ea8b0aeebab965ff06ad5"
+    },
+    {
+      "title": "[안내] 2026년 12월 일반 신용카드 무이자 할부 이벤트 (퍼플-PC)(수정 12/1 17:48)",
       "date": "2026-11-30",
       "time": "10:40",
       "datetime": "2026-11-30 10:40",
@@ -261,16 +268,16 @@
       "time": "06:30",
       "datetime": "2026-11-20 06:30",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6affe8e8345182cafeb44506"
-    },
-    {
-      "title": "[안내] AION2 2026 대한민국 게임대상 수상 및 쿠폰 안내",
-      "date": "2026-11-18",
-      "time": "09:23",
-      "datetime": "2026-11-18 09:23",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6afd6dc9e96a444182a29dfe"
     }
   ],
   "cm": [
+    {
+      "title": "AION2 12월 1주차 업데이트 뉴스",
+      "date": "2026-12-01",
+      "time": "11:00",
+      "datetime": "2026-12-01 11:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b0ea8b02f6f863e479f6ca0"
+    },
     {
       "title": "[안내] 루드라 챌린지 사전안내",
       "date": "2026-11-27",
@@ -389,13 +396,6 @@
       "time": "11:00",
       "datetime": "2026-09-15 11:00",
       "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6aa92530eea53f5d6dbcf765"
-    },
-    {
-      "title": "AION2 9월 2주차 업데이트 뉴스 (수정 9/8 21:25)",
-      "date": "2026-09-08",
-      "time": "12:12",
-      "datetime": "2026-09-08 12:12",
-      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6a9ff1b8fa34c1011d627634"
     }
   ]
 }
