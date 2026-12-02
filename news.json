@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-01 21:13 KST",
+  "updated_at": "2026-12-02 19:50 KST",
   "update": [
+    {
+      "title": "[안내] 12/2(수) 업데이트 노트 (수정 12/2 09:48)",
+      "date": "2026-12-01",
+      "time": "19:30",
+      "datetime": "2026-12-01 19:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b0f20382f6f863e479f6cef"
+    },
     {
       "title": "[안내] 11/25(수) 업데이트 노트",
       "date": "2026-11-24",
@@ -119,13 +126,6 @@
       "time": "19:30",
       "datetime": "2026-08-18 19:30",
       "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6a84b2b8eea53f5d6dbcf323"
-    },
-    {
-      "title": "[안내] 8/12(수) 업데이트 노트 (수정 8/12 20:14)",
-      "date": "2026-08-11",
-      "time": "19:30",
-      "datetime": "2026-08-11 19:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6a7b7838eea53f5d6dbcf253"
     }
   ],
   "notice": [
@@ -151,7 +151,35 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
-      "title": "[안내] 12/2(수) AION2 정기점검 안내",
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [357차]",
+      "date": "2026-12-02",
+      "time": "08:30",
+      "datetime": "2026-12-02 08:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0f4a68aeebab965ff06b3f"
+    },
+    {
+      "title": "[안내] 12/2(수) AION2 임시점검 안내 (완료)",
+      "date": "2026-12-02",
+      "time": "02:30",
+      "datetime": "2026-12-02 02:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0f89b02f6f863e479f6d8d"
+    },
+    {
+      "title": "[안내] 12월 1주차 알려진 이슈 및 조치 안내",
+      "date": "2026-12-01",
+      "time": "22:40",
+      "datetime": "2026-12-01 22:40",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0f51702f6f863e479f6cf5"
+    },
+    {
+      "title": "[안내] 키나 회수(마이너스 키나) 2차 조치 시행 안내",
+      "date": "2026-12-01",
+      "time": "14:00",
+      "datetime": "2026-12-01 14:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0eb725396627a421ae85f8"
+    },
+    {
+      "title": "[안내] 12/2(수) AION2 정기점검 안내 (완료)",
       "date": "2026-12-01",
       "time": "11:00",
       "datetime": "2026-12-01 11:00",
@@ -240,34 +268,6 @@
       "time": "08:00",
       "datetime": "2026-11-23 08:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b03f280d65afc4bb5d63c5e"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [353차]",
-      "date": "2026-11-23",
-      "time": "06:10",
-      "datetime": "2026-11-23 06:10",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b03d8b88a3bbc3e0126909c"
-    },
-    {
-      "title": "[안내] PURPLE 본인 인증 불가 현상 안내 (정상화 11/20 21:30)",
-      "date": "2026-11-20",
-      "time": "11:21",
-      "datetime": "2026-11-20 11:21",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b002e0c345182cafeb44515"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [352차]",
-      "date": "2026-11-20",
-      "time": "08:55",
-      "datetime": "2026-11-20 08:55",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b000ae4345182cafeb4450d"
-    },
-    {
-      "title": "[안내] AION2 퍼플 라이브 방송 안내",
-      "date": "2026-11-20",
-      "time": "06:30",
-      "datetime": "2026-11-20 06:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6affe8e8345182cafeb44506"
     }
   ],
   "cm": [
