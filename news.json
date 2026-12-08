@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 12:11 KST",
+  "updated_at": "2026-12-08 23:22 KST",
   "update": [
     {
       "title": "[안내] 12/2(수) 업데이트 노트 (수정 12/2 09:48)",
@@ -151,6 +151,20 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 12/9(수) AION2 정기점검 안내",
+      "date": "2026-12-08",
+      "time": "11:00",
+      "datetime": "2026-12-08 11:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b17e3302882fec9dc91af37"
+    },
+    {
+      "title": "[안내] 네이버페이 결제 즉시할인 이벤트 안내 (퍼플-PC)",
+      "date": "2026-12-08",
+      "time": "03:30",
+      "datetime": "2026-12-08 03:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1778aa2882fec9dc91aef8"
+    },
+    {
       "title": "[안내] AION2 정기점검 사전 안내",
       "date": "2026-12-07",
       "time": "08:00",
@@ -254,23 +268,23 @@
       "time": "09:05",
       "datetime": "2026-11-25 09:05",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b06a4bc9b036f1605abc988"
-    },
-    {
-      "title": "[안내] 11/25(수) AION2 임시점검 안내 (완료)",
-      "date": "2026-11-25",
-      "time": "02:35",
-      "datetime": "2026-11-25 02:35",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0649721f31b5a6951015a8"
-    },
-    {
-      "title": "[안내] 11월 4주차 알려진 이슈 및 조치 안내 (수정 11/25 15:56)",
-      "date": "2026-11-25",
-      "time": "00:43",
-      "datetime": "2026-11-25 00:43",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b062c082b8e28d4baaa92b0"
     }
   ],
   "cm": [
+    {
+      "title": "[안내] 챕터1 두 번째 이야기 3차 서버 매칭",
+      "date": "2026-12-08",
+      "time": "11:10",
+      "datetime": "2026-12-08 11:10",
+      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b17e588321f23071b285bb7"
+    },
+    {
+      "title": "AION2 12월 2주차 업데이트 뉴스",
+      "date": "2026-12-08",
+      "time": "11:10",
+      "datetime": "2026-12-08 11:10",
+      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b17e330321f23071b285bb5"
+    },
     {
       "title": "AION2 12월 1주차 업데이트 뉴스",
       "date": "2026-12-01",
@@ -382,20 +396,6 @@
       "time": "12:50",
       "datetime": "2026-09-22 12:50",
       "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6ab25fb06b722c561dc6a6e3"
-    },
-    {
-      "title": "[안내] 챕터1 7차 서버 매칭",
-      "date": "2026-09-22",
-      "time": "12:50",
-      "datetime": "2026-09-22 12:50",
-      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6ab25fb06b722c561dc6a6e0"
-    },
-    {
-      "title": "AION2 9월 3주차 업데이트 뉴스",
-      "date": "2026-09-15",
-      "time": "11:00",
-      "datetime": "2026-09-15 11:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6aa92530eea53f5d6dbcf765"
     }
   ]
 }
