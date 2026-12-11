@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11 03:57 KST",
+  "updated_at": "2026-12-11 18:43 KST",
   "update": [
     {
       "title": "[안내] 12/9(수) 업데이트 노트",
@@ -151,6 +151,13 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [361차]",
+      "date": "2026-12-11",
+      "time": "07:30",
+      "datetime": "2026-12-11 07:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1ba6784e6662e14249eddf"
+    },
+    {
       "title": "[안내] 12/10(목) 무점검 패치 안내",
       "date": "2026-12-10",
       "time": "07:15",
@@ -165,7 +172,7 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b18e7582882fec9dc91afef"
     },
     {
-      "title": "[안내] 12월 2주차 알려진 이슈 및 조치 안내 (수정 12/9 21:34)",
+      "title": "[안내] 12월 2주차 알려진 이슈 및 조치 안내 (수정 12/11 18:22)",
       "date": "2026-12-09",
       "time": "03:17",
       "datetime": "2026-12-09 03:17",
@@ -261,13 +268,6 @@
       "time": "14:00",
       "datetime": "2026-12-01 14:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0eb725396627a421ae85f8"
-    },
-    {
-      "title": "[안내] 12/2(수) AION2 정기점검 안내 (완료)",
-      "date": "2026-12-01",
-      "time": "11:00",
-      "datetime": "2026-12-01 11:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0ea8b0aeebab965ff06ad5"
     }
   ],
   "cm": [
