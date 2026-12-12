@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12 11:52 KST",
+  "updated_at": "2026-12-13 03:08 KST",
   "update": [
     {
       "title": "[안내] 12/9(수) 업데이트 노트",
@@ -151,6 +151,13 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 크리스마스 특집 라이브 방송 안내",
+      "date": "2026-12-12",
+      "time": "03:00",
+      "datetime": "2026-12-12 03:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1cb8b01661b6444b4d8898"
+    },
+    {
       "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [361차]",
       "date": "2026-12-11",
       "time": "07:30",
@@ -261,13 +268,6 @@
       "time": "22:40",
       "datetime": "2026-12-01 22:40",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0f51702f6f863e479f6cf5"
-    },
-    {
-      "title": "[안내] 키나 회수(마이너스 키나) 2차 조치 시행 안내",
-      "date": "2026-12-01",
-      "time": "14:00",
-      "datetime": "2026-12-01 14:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0eb725396627a421ae85f8"
     }
   ],
   "cm": [
