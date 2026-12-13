@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D4LT1W5QL2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-D4LT1W5QL2');
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3238904354498849"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://buson2.com/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://buson2.com/assets/favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://buson2.com/assets/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>아이온2 패치노트 요약 모음 | 업데이트별 바뀐 점 | BUS ON2</title>
+  <meta name="description" content="아이온2 정기점검 업데이트를 버스·파밍 효율 기준으로 요약합니다. 최신 12/9 패치의 성역 오드 소모 제거, 노이란 1인 모드, 다음 업데이트 예정 사항과 최근 공식 업데이트 노트 목록을 한곳에서 확인하세요.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://buson2.com/patch/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="버스온2">
+  <meta property="og:url" content="https://buson2.com/patch/">
+  <meta property="og:title" content="아이온2 패치노트 요약 모음 - 버스온2">
+  <meta property="og:description" content="아이온2 정기점검 업데이트를 버스·파밍 효율 기준으로 요약합니다. 최신 패치와 다음 업데이트 예정 사항, 최근 공식 업데이트 노트 목록을 확인하세요.">
+  <meta property="og:image" content="https://buson2.com/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "아이온2 패치노트 요약 모음",
+  "description": "아이온2 정기점검 업데이트를 버스·파밍 효율 기준으로 요약합니다.",
+  "inLanguage": "ko-KR",
+  "url": "https://buson2.com/patch/",
+  "publisher": { "@type": "Organization", "name": "버스온2", "url": "https://buson2.com/" }
+}
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #08111f;
+      color: #d9e5ff;
+      font-family: Arial, "Noto Sans KR", sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: #78b7ff;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background: #080d14;
+      border-bottom: 1px solid #263d59;
+    }
+
+    .nav {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 14px;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 42px 20px 80px;
+    }
+
+    .breadcrumb {
+      color: #8fa9c7;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 34px;
+      line-height: 1.35;
+      margin: 0 0 18px;
+    }
+
+    h2 {
+      color: #ffffff;
+      font-size: 24px;
+      margin-top: 48px;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      color: #c5ddff;
+      font-size: 18px;
+      margin-top: 28px;
+    }
+
+    p {
+      margin: 12px 0;
+    }
+
+    .intro {
+      font-size: 17px;
+      color: #b8cbe5;
+    }
+
+    .box {
+      margin: 24px 0;
+      padding: 20px;
+      background: #101c2d;
+      border: 1px solid #263d59;
+      border-radius: 12px;
+    }
+
+    .box p:first-child {
+      margin-top: 0;
+    }
+
+    .box p:last-child,
+    .box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .example {
+      border-left: 4px solid #4d8cff;
+    }
+
+    .good {
+      border-left: 4px solid #42d392;
+    }
+
+    .warn {
+      border-left: 4px solid #ffd166;
+    }
+
+    ul {
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 7px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      background: #101c2d;
+      border: 1px solid #263d59;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #263d59;
+      text-align: center;
+    }
+
+    th {
+      color: #ffffff;
+      background: #14243a;
+    }
+
+    .cta {
+      margin-top: 42px;
+      padding: 24px;
+      text-align: center;
+      background: #122238;
+      border: 1px solid #34577c;
+      border-radius: 14px;
+    }
+
+    .cta a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 11px 20px;
+      background: #347cf0;
+      color: #ffffff;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+
+    .related {
+      margin-top: 42px;
+      padding: 20px;
+      border-top: 1px solid #263d59;
+    }
+
+    .related strong {
+      color: #ffffff;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 27px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      table {
+        font-size: 13px;
+      }
+    }
+
+    .updated {
+      color: #8fa9c7;
+      font-size: 13px;
+      margin: -6px 0 22px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    .table-wrap table {
+      margin: 0;
+      min-width: 560px;
+    }
+
+    th.l,
+    td.l {
+      text-align: left;
+    }
+
+    tr.top td {
+      color: #ffd166;
+      font-weight: 800;
+    }
+
+    .hl {
+      color: #ffd166;
+      font-weight: 800;
+    }
+
+    .src {
+      font-size: 13px;
+      color: #8fa9c7;
+    }
+
+    .toc {
+      margin: 22px 0 8px;
+      padding: 16px 20px;
+      background: #0d1726;
+      border: 1px solid #263d59;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    .toc ol {
+      margin: 6px 0 0;
+      padding-left: 20px;
+    }
+
+    .toc li {
+      margin: 3px 0;
+    }
+
+    .change {
+      display: inline-block;
+      white-space: nowrap;
+    }
+
+    .change .old {
+      color: #8fa9c7;
+      text-decoration: line-through;
+    }
+
+    .change .new {
+      color: #ffd166;
+      font-weight: 800;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.7;
+      vertical-align: 2px;
+    }
+
+    .tag.done {
+      background: #123326;
+      color: #42d392;
+      border: 1px solid #1f5a40;
+    }
+
+    .table-wrap th:first-child,
+    .table-wrap td:first-child {
+      white-space: nowrap;
+    }
+
+    .tag.wait {
+      background: #33290f;
+      color: #ffd166;
+      border: 1px solid #5c4a17;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="/">BUS ON2</a>
+
+    <div class="nav-links">
+      <a href="/">홈</a>
+      <a href="/spec/">스펙 계산기</a>
+      <a href="/driver/">버스 기사</a>
+      <a href="/sub/">부캐 버스</a>
+      <a href="/dungeon/">던전 DB</a>
+      <a href="/patch/">패치 요약</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <div class="breadcrumb">
+    <a href="/">BUS ON2</a> › 패치 요약
+  </div>
+
+  <h1>아이온2 패치노트 요약 모음</h1>
+  <p class="updated">최종 업데이트 2026-12-13 · 작성 BUSON2 운영자</p>
+
+  <p class="intro">
+    아이온2는 매주 수요일 정기점검마다 업데이트 노트가 올라옵니다. 공식 노트는 내용이 길고 직업·이벤트·오류 수정이 섞여 있어서,
+    BUSON2에서는 <b>오드 소모량, 던전 보상, 파티 버프처럼 계산기 결과를 바꾸는 내용</b>을 먼저 골라 정리합니다.
+    패치로 계산기 수치가 바뀌면 어떤 페이지를 언제 고쳤는지도 각 요약의 '반영 현황'에 남겨둡니다.
+  </p>
+
+
+  <h2 id="latest">최신 패치: 12월 9일(수) 업데이트</h2>
+
+  <div class="box good">
+    <p><b><a href="/patch/2026-12-09/">아이온2 12월 9일 패치 요약 →</a></b></p>
+    <ul>
+      <li><b>성역:</b> 모든 성역에서 오드 에너지 소모 제거, 무스펠의 성배 보통·어려움 보스 패턴 완화</li>
+      <li><b>초월:</b> 노이란의 숨겨진 유산 1인 모드 추가, 한 판 오드 <span class="change"><span class="old">60</span> → <span class="new">80</span></span>과 함께 보상 상향</li>
+      <li><b>클래스:</b> 검성 격노 폭발이 대상 PVE 피해 내성 10% 감소로 변경, 권성 PVE 주력기 10% 상향, 궁성·마도성 조정</li>
+      <li><b>어비스:</b> 3차 서버 매칭, 아티팩트 점령 상태·어비스 회랑 초기화</li>
+      <li><b>기타:</b> 슈고 페스타·차원 침공 20초 자리 비움 추방, 데바 패스 '이어지는 여정'(12/22까지)</li>
+    </ul>
+  </div>
+
+
+  <h2 id="schedule">다음 업데이트 예정</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>예정일</th><th class="l">내용</th><th class="l">BUSON2 영향</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>12/16(수)</td><td class="l">PVP 막기 정상화, 전투 HUD 편집, 스킬 취소 현상 수정, 무적·불사 연출 개선</td><td class="l">—</td></tr>
+        <tr class="top"><td>12/23(수)</td><td class="l">전방·후방 피해 증폭/내성을 '전후방 피해 증폭/내성' 하나로 통합</td><td class="l">스펙 계산기 입력 방식 변경 예정</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">출처: 12/9 업데이트 노트의 '차주 업데이트', CM 아지트 '12월 2주차 업데이트 뉴스'. 일정은 공식 사정에 따라 바뀔 수 있습니다.</p>
+
+
+  <h2 id="pending">패치 이후 아직 확인 중인 수치</h2>
+  <p>
+    공식 노트에 "보상량 상향"처럼 방향만 나오고 숫자가 없는 경우에는, 인게임 화면으로 확인한 뒤에만 계산기 값을 바꿉니다.
+    지금 확인 중인 항목은 아래와 같고, 해당 계산기 페이지에도 안내를 달아두었습니다.
+  </p>
+  <ul>
+    <li><span class="tag wait">확인 중</span> 성역 오드 소모 제거 후 보상 키나 (버스 계산기 성역 선택지)</li>
+    <li><span class="tag wait">확인 중</span> 노이란의 숨겨진 유산 1~4단 새 키나 (던전 DB · 버스 계산기 · 오드 효율 가이드)</li>
+  </ul>
+  <p>던전 입장 화면의 "모든 보스 처치 시 획득 예상 키나량"이나 성역 보상 큐브 화면을 <a href="/contact/">문의</a>로 보내주시면 빠르게 반영하겠습니다.</p>
+
+
+  <h2 id="official">최근 공식 업데이트 노트</h2>
+  <p>BUSON2 요약은 12/9 업데이트부터 작성하고 있습니다. 그 이전 업데이트는 공식 원문에서 확인해주세요.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>적용일</th><th class="l">공식 업데이트 노트</th><th>BUSON2 요약</th></tr>
+      </thead>
+      <tbody>
+        <tr class="top"><td>12/9(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b181c7e2882fec9dc91af86" rel="noopener">12/9(수) 업데이트 노트</a></td><td><a href="/patch/2026-12-09/">요약 보기</a></td></tr>
+        <tr><td>12/2(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b0f20382f6f863e479f6cef" rel="noopener">12/2(수) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>11/25(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b05e5b8fc9aef09c918ece8" rel="noopener">11/25(수) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>11/18(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6afcab38ebccad0e4b5bad5f" rel="noopener">11/18(수) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>11/14(토)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af77a507d773f10fbeb07f9" rel="noopener">11/14(토) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>11/13(금)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af65300b0586e28ebc4aaa6" rel="noopener">11/13(금) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>11/11(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af370b8577e8c01355e047b" rel="noopener">11/11(수) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>11/4(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6aea36386cfe4756db5b9115" rel="noopener">11/4(수) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>10/28(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6ae0fbb828c7452635072d36" rel="noopener">10/28(수) 업데이트 노트</a></td><td>—</td></tr>
+        <tr><td>10/21(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6ad7c138577e8c01355e006c" rel="noopener">10/21(수) 업데이트 노트</a></td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">
+    최신 공지·업데이트·CM 아지트 목록은 <a href="/">BUSON2 메인</a>의 '아이온2 공식 소식'에서 자동으로 갱신됩니다.
+    전체 목록은 <a href="https://aion2.plaync.com/ko-kr/board/update/list" rel="noopener">AION2 공식 업데이트 게시판</a>에 있습니다.
+  </p>
+
+
+  <div class="related">
+    <strong>관련 페이지</strong>
+    <p><a href="/patch/2026-12-09/">아이온2 12월 9일 패치 요약 →</a></p>
+    <p><a href="/guide/od-efficiency/">아이온2 오드 효율 계산 가이드 →</a></p>
+    <p><a href="/dungeon/">아이온2 던전 파밍 DB →</a></p>
+    <p><a href="/notes/">버스온2 운영일지 →</a></p>
+  </div>
+
+</main>
+
+<footer class="bo-foot">
+  <style>
+    footer.bo-foot{max-width:1100px;margin:48px auto 0;padding:24px 16px 36px;border-top:1px solid #1d2633;color:#8a9ab0;font-size:13px;line-height:1.7;text-align:left}
+    footer.bo-foot .bo-foot-title{margin:0 0 6px;color:#c9d6ea;font-size:13px;font-weight:800}
+    footer.bo-foot nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px}
+    footer.bo-foot a{color:#91a7ff;text-decoration:none}
+    footer.bo-foot a:hover{text-decoration:underline}
+    footer.bo-foot p{margin:0;color:#718096;font-size:12px}
+  </style>
+  <div class="bo-foot-title">BUSON2 계산기</div>
+  <nav aria-label="계산기">
+    <a href="/">메인</a>
+    <a href="/character/">캐릭터 검색·비교</a>
+    <a href="/spec/">스펙 계산기</a>
+    <a href="/driver/">버스 기사</a>
+    <a href="/sub/">부캐 버스</a>
+    <a href="/dungeon/">던전 파밍 DB</a>
+    <a href="/compare/">파밍 비교</a>
+    <a href="/party/">성역 파티 배치</a>
+    <a href="/arcana/">아르카나</a>
+    <a href="/pet/">펫작 시뮬</a>
+    <a href="/enhance/">강화·마석</a>
+  </nav>
+  <div class="bo-foot-title">가이드 · 안내</div>
+  <nav aria-label="가이드와 안내">
+    <a href="/guide/bus-profit/">버스 수익 가이드</a>
+    <a href="/guide/od-efficiency/">오드 효율 가이드</a>
+    <a href="/guide/spec-efficiency/">스펙 효율 가이드</a>
+    <a href="/guide/dungeon-efficiency/">던전 효율 가이드</a>
+    <a href="/guide/sub-bus-vs-hq/">부캐 버스 vs 본부</a>
+    <a href="/guide/party-buff/">파티 버프 수치</a>
+    <a href="/guide/enhance-cost/">강화·돌파 비용</a>
+    <a href="/guide/pet-cost/">펫작 기대 비용</a>
+    <a href="/guide/pet-lock-order/">펫작 잠금 순서</a>
+    <a href="/guide/pet-fullset/">펫작 풀세팅 비용</a>
+    <a href="/guide/seal-breakthrough/">델트라스 인장 돌파</a>
+    <a href="/guide/magic-stone/">영석 비교</a>
+    <a href="/patch/">패치 요약</a>
+    <a href="/about/">소개</a>
+    <a href="/notes/">운영일지</a>
+    <a href="/contact/">문의</a>
+    <a href="/privacy/">개인정보처리방침</a>
+  </nav>
+  <p>© BUSON2. 본 사이트는 게임 내 효율 계산을 돕기 위한 비공식 팬 도구이며 NCSOFT·아이온2 공식 서비스와 무관합니다. 계산 결과는 참고용입니다.</p>
+</footer>
+
+</body>
+</html>
