@@ -536,21 +536,13 @@ main.wrap{
         <div class="subhead">공격력</div>
         <div class="fields">
           <div style="grid-column:1/-1"><label>공격력 (스탯창) <span class="muted">장비를 모두 착용한 상태의 스탯창 공격력</span></label><input id="sp_attack_on" class="num-comma" inputmode="numeric" value="0"></div>
-          <div><label>파괴 <span class="muted">1당 0.2%</span></label><input id="sp_destroy" class="num-comma" inputmode="numeric" value="0"></div>
+          <div><label>파괴 <span class="muted">1당 0.1%</span></label><input id="sp_destroy" class="num-comma" inputmode="numeric" value="0"></div>
           <div><label>위력 <span class="muted">1당 0.1%</span></label><input id="sp_power" class="num-comma" inputmode="numeric" value="0"></div>
           <div><label>주무기 최소 공격력 <span class="muted">예: 641 ~ 709(+350) → 641</span></label><input id="sp_weapon_min" class="num-comma" inputmode="numeric" value="0"></div>
           <div><label>주무기 최대 공격력 <span class="muted">예: 641 ~ 709(+350) → 709</span></label><input id="sp_weapon_max" class="num-comma" inputmode="numeric" value="0"></div>
           <div class="weapon-input-help" style="grid-column:1/-1;padding:12px 14px;border:1px solid #29405d;border-radius:10px;background:#0b1625;color:#b8c8db;font-size:13px;line-height:1.7"><b style="color:#79c7ff">무기 입력 방법</b>　게임에 <b>641 ~ 709(+350)</b> 이라고 보이면 <b>641 / 709</b>만 입력하세요.<br><b style="color:#ffd166">(+350)은 입력하지 않습니다.</b> 현재 스탯창 공격력에 이미 반영된 강화 수치라 다시 더하면 중복 계산됩니다.<br><span style="color:#8fa6bd">가더의 169(+350), 공격력 150·38 등도 별도 입력하지 않습니다. 현재 총 공격력에 이미 포함된 값으로 처리합니다.</span><br><span style="color:#8fa6bd">※ 현재 BUSON2에서는 ‘완벽’을 <b>무기 최대 공격력</b> 기반으로 계산하며, 가더 공격력은 최대값 기준에 별도로 합산하지 않고 주무기 범위만 사용합니다.</span></div>
-          <div class="breakthrough-box">
-            <label>장비 돌파 단계별 부위 수 <span class="muted">돌파 단계만큼 공격력 % 적용</span></label>
-            <div class="breakthrough-grid">
-              <label><span>+5 돌파</span><input id="sp_break5" value="0"><small>개</small></label>
-              <label><span>+4 돌파</span><input id="sp_break4" value="0"><small>개</small></label>
-              <label><span>+3 돌파</span><input id="sp_break3" value="0"><small>개</small></label>
-              <label><span>+2 돌파</span><input id="sp_break2" value="0"><small>개</small></label>
-              <label><span>+1 돌파</span><input id="sp_break1" value="0"><small>개</small></label>
-            </div>
-            <div id="sp_break_summary" class="breakthrough-summary">돌파 공격력 보너스 +0%</div>
+          <div style="grid-column:1/-1"><label>그 외 공격력 증가 % <span class="muted">데바니온 + 장비 각인 · 파괴와 위력 몫은 빼고 · 기본 12 = 데바니온 유스티엘 6% + 루미엘 6%</span></label><input id="sp_atk_inc" value="12">
+            <div class="sp-break-note"><b>돌파는 따로 입력하지 않습니다.</b> 11/11 패치로 돌파 효과가 공격력 증가에서 피해 증폭(무기·가더·장신구 단계당 +1%)으로 바뀌었고, 이 값은 게임 스탯창의 피해 증폭에 이미 들어 있습니다.</div>
           </div>
         </div>
 
@@ -603,7 +595,7 @@ main.wrap{
           <div><label>수호성 버프</label>
             <select id="sp_party_dmg">
               <option value="0">없음</option>
-              <option value="33.75">격앙 Lv35(고결의 갑주) 피해 증폭 +33.75%</option>
+              <option value="26.25">격앙 Lv35(고결의 갑주) 피해 증폭 +26.25%</option>
             </select>
           </div>
         </div>
@@ -853,6 +845,7 @@ main.wrap{
             <div><label>완벽 %</label><input id="gc_a_perfect" value="0"></div>
             <div><label>PVE 피해 증폭 %</label><input id="gc_a_pve" value="0"></div>
             <div><label>보스 피해 증폭 %</label><input id="gc_a_boss" value="0"></div>
+            <div><label>공격력 증가 %</label><input id="gc_a_atkinc" value="0"></div>
           </div>
         </div>
 
@@ -873,6 +866,7 @@ main.wrap{
             <div><label>완벽 %</label><input id="gc_b_perfect" value="0"></div>
             <div><label>PVE 피해 증폭 %</label><input id="gc_b_pve" value="0"></div>
             <div><label>보스 피해 증폭 %</label><input id="gc_b_boss" value="0"></div>
+            <div><label>공격력 증가 %</label><input id="gc_b_atkinc" value="0"></div>
           </div>
         </div>
       </div>
@@ -1444,7 +1438,7 @@ main.wrap{
       <div id="rc_expect"></div>
       <div class="rc-editor" id="rc_editor"></div>
       <div class="note" style="margin-top:14px;">
-        출처: <a href="https://probability.plaync.com/aion2/view?probCategoryId=68f1f99f57c8986afe4405d7" target="_blank" rel="noopener" style="color:#91a7ff">NC 아이온2 확률정보 &gt; 펫 종족 이해도</a>(2026-09-23 갱신본). LV10 등급 확률(영웅 5% · 유일 15% · 전승 30% · 희귀 30% · 일반 20%), 슬롯별 옵션 목록, 수치 범위, 옵션 확률을 공식 표와 모두 대조해 일치함을 확인했습니다. 공식 규칙대로 등급이 먼저 정해진 뒤 그 등급의 옵션이 같은 확률로 나오고, 수치는 범위 안에서 균등하게 정해집니다(수치 단위는 % 옵션 0.1, 그 외 1로 계산). 목표는 옵션별 "최소 등급 이상 + 최소 수치 이상"으로 판정합니다.
+        출처: <a href="https://probability.plaync.com/aion2/view?probCategoryId=68f1f99f57c8986afe4405d7" target="_blank" rel="noopener" style="color:#91a7ff">NC 아이온2 확률정보 &gt; 펫 종족 이해도</a>(2026-12-09 갱신본). LV10 등급 확률(영웅 5% · 유일 15% · 전승 30% · 희귀 30% · 일반 20%), 슬롯별 옵션 목록, 수치 범위, 옵션 확률을 공식 표와 모두 대조해 일치함을 확인했습니다. 공식 규칙대로 등급이 먼저 정해진 뒤 그 등급의 옵션이 같은 확률로 나오고, 수치는 범위 안에서 균등하게 정해집니다(수치 단위는 % 옵션 0.1, 그 외 1로 계산). 목표는 옵션별 "최소 등급 이상 + 최소 수치 이상"으로 판정합니다.
         분석 비용은 공식 확률정보에 없는 항목이라 특수 종족 LV10 인게임 화면에서 확인한 값(잠금 0~8개: 결정 45·50·55·75·120·215·310·405·500, 골드는 결정×200)을 쓰며, 다른 종족도 같다고 가정했습니다.
         지성·야성·자연·변형은 옵션 구성이 같고 "○○족" 이름만 다릅니다. 기대값은 "목표를 달성한 슬롯은 바로 잠근다"는 전략 기준입니다.
       </div>
@@ -1469,6 +1463,7 @@ main.wrap{
         <div><label>현재 강화</label><select id="en_from" onchange="enSetRange()"></select></div>
         <div><label>목표 강화</label><select id="en_to" onchange="enSetRange()"></select></div>
         <div style="display:none"><label id="en_price_label">돌파석 시세 (개당 키나, 선택)</label><input id="en_price" type="text" class="num-comma" inputmode="numeric" placeholder="입력하면 총 비용에 환산" oninput="enCalc()"></div>
+        <div style="display:none"><label>상급 돌파석 시세 (개당 키나, 선택)</label><input id="en_price2" type="text" class="num-comma" inputmode="numeric" placeholder="입력하면 총 비용에 환산" oninput="enCalc()"></div>
       </div>
       <div id="en_result"></div>
       <div class="en-sim">
@@ -1483,8 +1478,9 @@ main.wrap{
         <div id="en_log" class="en-log"></div>
       </div>
       <div class="note" style="margin-top:14px;">
-        기준: NC 아이온2 확률정보 &gt; 장비 강화 확률·돌파 강화 확률(2026-09-23 갱신본). 각 단계의 강화 확률에 "강화 실패 시 보정 확률"이 실패 횟수만큼 더해지며, 실패 시 패널티는 모두 "유지"입니다.
-        시도마다 키나와 재료(강화석, 용족의 정수, 돌파석 등 공식 표의 재료)가 소모된다고 계산합니다. 강화석은 거래할 수 없어 시세 환산 없이 개수로만 보여줍니다. 돌파 강화는 장비 레벨과 관계없이 등급(유일·영웅)별로 정해진 표를 씁니다. 확률이 바뀌면 결과도 달라질 수 있습니다.
+        기준: NC 아이온2 확률정보 &gt; 장비 강화 확률·특수 강화·돌파 강화 확률(2026-12-09 갱신본, 전체 대조). 각 단계의 강화 확률에 "강화 실패 시 보정 확률"이 실패 횟수만큼 더해지며, 실패 시 패널티는 모두 "유지"입니다.
+        시도마다 키나와 재료(강화석, 용족의 정수, 돌파석 등 공식 표의 재료)가 소모된다고 계산합니다. 강화석은 거래할 수 없어 시세 환산 없이 개수로만 보여줍니다. 돌파 강화는 장비 레벨과 관계없이 등급(유일·영웅)과 부위별로 정해진 표를 씁니다. 영웅 무기·가더·방어구·목걸이·귀걸이·반지는 +7까지 돌파할 수 있고, +6·+7에는 원정·초월 재료와 기존 돌파석으로 만드는 상급 돌파석이 듭니다. 아뮬렛 강화 주문서는 계시·격전 아뮬렛이 서로 다른 아이템이지만 수량이 같아 한 이름으로 표시했습니다. 확률이 바뀌면 결과도 달라질 수 있습니다.
+        <br><b>돌파 1단계 효과(11/11 패치 이후)</b>: 무기·가더 공격력 30 + 피해 증폭 1% · 목걸이·귀걸이·반지·팔찌·브로치 공격력 20 + 방어력 40 + 피해 증폭 1% · 인장 무기 피해 증폭 1% · 아뮬렛 PVE 피해 증폭 1% · 방어구·망토 방어력 80 + 생명력 80 + 생명력 증가 1% + 피해 내성 1% · 허리띠 피해 내성 1%.
       </div>
       </div>
       <div id="ms_main" style="display:none">
@@ -1509,7 +1505,7 @@ main.wrap{
           <div id="ms_log" class="en-log"></div>
         </div>
         <div class="note" style="margin-top:14px;">
-          기준: NC 아이온2 확률정보 &gt; 마석/영석 확률(2026-09-23 갱신본)의 옵션별 "획득 확률". 마석과 영석, 각인 여부에 따라 확률표가 같아서 한 목록으로 묶었습니다.
+          기준: NC 아이온2 확률정보 &gt; 마석/영석 확률(2026-12-09 갱신본)의 옵션별 "획득 확률". 마석과 영석, 각인 여부에 따라 확률표가 같아서 한 목록으로 묶었습니다.
           수치는 공식 표에 적힌 값 그대로이며, 결과는 확률 기반 예상치라 실제와 다를 수 있습니다.
         </div>
       </div>
@@ -2113,7 +2109,7 @@ main.wrap{
           line-height:1.6;
         ">
           격앙·불패의 진언·보호의 빛·질풍의 권능·대지의 축복 수치를
-          인게임 툴팁 기준으로 정리했습니다.
+          11/11 하향 패치 기준으로 정리했습니다.
         </p>
 
         <span style="
@@ -2157,7 +2153,7 @@ main.wrap{
           font-size:13px;
           line-height:1.6;
         ">
-          영웅 장비 +20과 돌파 +5에 드는 평균·최악 비용을
+          영웅 장비 +20과 돌파 +7까지 드는 평균·최악 비용을
           NC 공식 확률로 계산했습니다.
         </p>
 
@@ -3275,47 +3271,18 @@ main.wrap{
 }
 
 
-/* ===== 돌파 단계 입력 / 맥옵 효율 ===== */
-.breakthrough-box{
-  grid-column:1/-1;
-  padding:12px;
-  border:1px solid #2a3a51;
-  border-radius:12px;
-  background:#0d1520;
-}
-.breakthrough-grid{
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:8px;
+/* ===== 돌파 안내 / 맥옵 효율 ===== */
+.sp-break-note{
   margin-top:8px;
+  padding:10px 12px;
+  border:1px solid #2a3a51;
+  border-radius:10px;
+  background:#0d1520;
+  color:#9fb2c8;
+  font-size:12.5px;
+  line-height:1.65;
 }
-.breakthrough-grid label{
-  position:relative;
-  margin:0;
-}
-.breakthrough-grid label span{
-  display:block;
-  margin-bottom:5px;
-  color:#8fa6c0;
-  font-size:10px;
-  font-weight:800;
-}
-.breakthrough-grid input{
-  padding-right:30px;
-}
-.breakthrough-grid small{
-  position:absolute;
-  right:10px;
-  bottom:12px;
-  color:#657a95;
-  font-size:10px;
-}
-.breakthrough-summary{
-  margin-top:9px;
-  color:#8df0bd;
-  font-size:11px;
-  font-weight:900;
-}
+.sp-break-note b{color:#8df0bd}
 .max-roll{
   display:inline-block;
   margin-left:4px;
@@ -3393,7 +3360,6 @@ main.wrap{
   line-height:1.5;
 }
 @media(max-width:760px){
-  .breakthrough-grid{grid-template-columns:repeat(2,1fr)}
   .maxroll-grid{grid-template-columns:repeat(2,1fr)}
 }
 
@@ -5611,36 +5577,42 @@ async function loadOfficialNews(force=false){
 
 
 const SPEC_IDS=[
- 'sp_attack_on','sp_destroy','sp_power','sp_weapon_min','sp_weapon_max','sp_break5','sp_break4','sp_break3','sp_break2','sp_break1',
+ 'sp_attack_on','sp_destroy','sp_power','sp_weapon_min','sp_weapon_max','sp_atk_inc',
  'sp_dmg','sp_weapon','sp_critdmg','sp_front','sp_back','sp_smash','sp_perfect','sp_multihit','sp_pve','sp_boss',
  'sp_crit_rate','sp_direction','sp_fb_rate','sp_smash_resist','sp_party_healer','sp_party_dmg','sp_target_crit_resist','sp_target_dmg_resist','sp_target_critdmg_resist','sp_target_perfect_resist','sp_guaranteed_crit_share'
 ];
 const SIM_IDS=['sim_attack','sim_weapon','sim_dmg','sim_critdmg','sim_fb','sim_smash'];
-// 파티 버프 (인게임 툴팁 기준)
-// - 격앙 파티 PVE 피해 증폭 = 5% + 레벨당 0.5% (Lv35 22.5%), 수호성은 고결의 갑주를 항상 켜므로 1.5배 33.75%로 본다
-// - 불패의 진언·보호의 빛 Lv25: PVE 피해 증폭 22.5%, 완벽 10% (둘은 중복되지 않는다)
+// 파티 버프 (9/27 인게임 툴팁 + 11/11 공식 업데이트 노트의 변화량)
+// - 격앙 파티 PVE 피해 증폭 = 레벨당 0.5% (Lv35 17.5%), 수호성은 고결의 갑주를 항상 켜므로 1.5배 26.25%로 본다
+// - 불패의 진언·보호의 빛 Lv25: PVE 피해 증폭 17.5% (5% + 레벨당 0.5%), 완벽 10% (둘은 중복되지 않는다)
 // - 불패의 진언: 강타 5%, 치명타 피해 증폭 5%
 //   질풍의 권능: 파티원 공격력 10%, 무기 피해 증폭 5% (22.5초 유지·재시전 1분 30초 → 평균 25%로 반영)
 // - 보호의 빛 Lv25 특화: 강타 5%
 //   대지의 축복(대지의 징벌 적중, 유지 30초·재시전 30초): 파티원 강타 5%, 공격력 5%
 const PARTY_HEALER_BUFF={
  none:{dmg:0,smash:0,perfect:0,critDmg:0,atk:0,weapon:0,note:''},
- hobeop:{dmg:22.5,smash:5,perfect:10,critDmg:5,atk:10*0.25,weapon:5*0.25,
-  note:'피해 증폭 22.5% · 강타 5% · 완벽 10% · 치명타 피해 증폭 5% + 질풍의 권능 공격력 10% · 무기 피해 증폭 5% (22.5초/1분 30초라 평균 25%로 반영)'},
- chiyu:{dmg:22.5,smash:10,perfect:10,critDmg:0,atk:5,weapon:0,
-  note:'피해 증폭 22.5% · 강타 10% (보호의 빛 5% + 대지의 축복 5%) · 완벽 10% · 공격력 5%'}
+ hobeop:{dmg:17.5,smash:5,perfect:10,critDmg:5,atk:10*0.25,weapon:5*0.25,
+  note:'피해 증폭 17.5% · 강타 5% · 완벽 10% · 치명타 피해 증폭 5% + 질풍의 권능 공격력 10% · 무기 피해 증폭 5% (22.5초/1분 30초라 평균 25%로 반영)'},
+ chiyu:{dmg:17.5,smash:10,perfect:10,critDmg:0,atk:5,weapon:0,
+  note:'피해 증폭 17.5% · 강타 10% (보호의 빛 5% + 대지의 축복 5%) · 완벽 10% · 공격력 5%'}
 };
 function partyHealerBuff(){return PARTY_HEALER_BUFF[$('#sp_party_healer')?.value]||PARTY_HEALER_BUFF.none}
 // 예전 저장값(파티 강타 / 파티 피해증폭 선택)을 힐러 버프 / 격앙 버프로 바꿔 불러온다
 const SPEC_OLD_GYEOK=['40','28','33.75','65','53','47.5','56.25','58.75'];
 const SPEC_OLD_HEALER_DMG=['25','22.5','65','53','47.5','56.25','58.75'];
 function specMigrate(d){
- if(!d||typeof d!=='object'||'sp_party_healer' in d)return d;
- if(!('sp_party_smash' in d)&&!('sp_party_dmg' in d))return d;
- const sm=String(d.sp_party_smash??'0'),dm=String(d.sp_party_dmg??'0');
- d.sp_party_healer=sm==='5'?'hobeop':(sm==='10'||sm==='12')?'chiyu':SPEC_OLD_HEALER_DMG.includes(dm)?'hobeop':'none';
- d.sp_party_dmg=SPEC_OLD_GYEOK.includes(dm)?'33.75':'0';
+ if(!d||typeof d!=='object')return d;
+ const dm=String(d.sp_party_dmg??'0');
+ if(!('sp_party_healer' in d)&&('sp_party_smash' in d||'sp_party_dmg' in d)){
+  const sm=String(d.sp_party_smash??'0');
+  d.sp_party_healer=sm==='5'?'hobeop':(sm==='10'||sm==='12')?'chiyu':SPEC_OLD_HEALER_DMG.includes(dm)?'hobeop':'none';
+ }
  delete d.sp_party_smash;
+ // 격앙 하향(11/11) 전 값은 현재 값으로 바꾼다
+ if('sp_party_dmg' in d)d.sp_party_dmg=(dm==='26.25'||SPEC_OLD_GYEOK.includes(dm))?'26.25':'0';
+ // 돌파 부위 수 입력칸은 없어졌다 (돌파 효과가 스탯창 피해 증폭으로 이동)
+ ['sp_break','sp_break5','sp_break4','sp_break3','sp_break2','sp_break1'].forEach(k=>{delete d[k]});
+ if('sp_attack_on' in d&&!('sp_atk_inc' in d))d.sp_atk_inc='12';
  return d;
 }
 
@@ -5652,13 +5624,7 @@ function getSpec(){
  return {
   // 펫 이해도 옵션 때문에 "모든 장비 해제 시 공격력"을 정확히 알 수 없어 입력을 없애고, 스탯창 공격력 전체를 장비 공격력으로 본다
   attackOn:sv('sp_attack_on'), attackOff:0,
-  destroy:sv('sp_destroy'), power:sv('sp_power'), atkExtra:6, weaponMin:sv('sp_weapon_min'), weaponMax:sv('sp_weapon_max'), weaponEnhance:0,
-  breakthroughBonus:
-    sv('sp_break5')*5 +
-    sv('sp_break4')*4 +
-    sv('sp_break3')*3 +
-    sv('sp_break2')*2 +
-    sv('sp_break1')*1,
+  destroy:sv('sp_destroy'), power:sv('sp_power'), atkExtra:Math.max(0,sv('sp_atk_inc')), weaponMin:sv('sp_weapon_min'), weaponMax:sv('sp_weapon_max'), weaponEnhance:0,
   dmg:sv('sp_dmg'), weapon:sv('sp_weapon'), critDmg:sv('sp_critdmg'),
 front:sv('sp_front'), back:sv('sp_back'), smash:sv('sp_smash'),
 perfect:sv('sp_perfect'),
@@ -5678,9 +5644,8 @@ boss:sv('sp_boss'),
 }
 
 // 공개된 계산 구조를 참고한 독립 구현.
-// 공격력 증가는 파괴 0.2%p + 위력 0.1%p + 장비 돌파 단계 합산.
-// 예: +5돌 1부위 = +5%, +3돌 2부위 = +6%.
-// 돌파분은 장비 귀속으로 보고 장비 해제 공격력에는 제외.
+// 공격력 증가는 파괴 0.1%p + 위력 0.1%p + 그 외 공격력 증가(데바니온·장비 각인) 합산.
+// 돌파는 11/11 패치로 피해 증폭이 되어 스탯창 피해 증폭에 포함되므로 여기서 더하지 않는다.
 // 완벽 계산의 무기 범위에는 주무기 최소/최대만 사용한다.
 // 가더 공격력은 attackOn에 이미 포함되므로 완벽 최대값 기준에는 별도로 중복 반영하지 않는다.
 function perfectData(s){
@@ -5761,12 +5726,11 @@ function multihitGain(statPercent, addPercent = 1){
   return (after / before - 1) * 100;
 }
 
-  // 공격력 증가는 파괴 0.2%p + 위력 0.1%p + 장비 돌파 단계 합산.
   // 추가 공격력은 공격력 증가 효과를 받고, 최대 공격력은 현재 완벽 확률과 추가피해 5%를 반영해 계산.
 function deriveAttack(s, flatGearAdd=0, extraAdditionalAttack=0, extraMaxAttack=0){
- // 공격력 증가 % = 파괴 0.2 + 위력 0.1 + 돌파 단계 합 + 데바니온 공격력 증가 6% (거의 모든 캐릭터가 찍어서 고정값으로 넣음)
- const wornInc=1+(s.destroy*0.2+s.power*0.1+s.breakthroughBonus+(s.atkExtra||0))/100;
- const offInc=1+(s.destroy*0.2+s.power*0.1+(s.atkExtra||0))/100;
+ // 공격력 증가 % = 파괴 0.1 + 위력 0.1 + 그 외(데바니온·장비 각인, 입력값)
+ const wornInc=1+(s.destroy*0.1+s.power*0.1+(s.atkExtra||0))/100;
+ const offInc=wornInc;
 
  const baseRaw=offInc>0 ? s.attackOff/offInc : s.attackOff;
  const wornRaw=wornInc>0 ? s.attackOn/wornInc : s.attackOn;
@@ -5850,18 +5814,11 @@ function calcSpec(){
  const partyNote=$('#sp_party_note');
  if(partyNote)partyNote.textContent=partyHealerBuff().note;
 
- const breakParts=
-   sv('sp_break5')+sv('sp_break4')+sv('sp_break3')+sv('sp_break2')+sv('sp_break1');
- const breakSummary=$('#sp_break_summary');
- if(breakSummary){
-   breakSummary.textContent=
-     '장착 '+nf(breakParts)+'부위 · 돌파 공격력 보너스 +'+s.breakthroughBonus.toFixed(1)+'%';
- }
 
  $('#sp_base_attack').textContent=nf(Math.round(s.attackOn));
  $('#sp_gear_attack').textContent=nf(Math.round(base.attack.gearAttack*(1+s.weapon/100)));
  $('#sp_effective_attack').textContent=nf(Math.round(base.attack.effectiveAttack));
- $('#sp_base_mult').textContent='공격력 증가 × '+base.attack.wornInc.toFixed(2)+' (데바니온 6% 포함)';
+ $('#sp_base_mult').textContent='공격력 증가 × '+base.attack.wornInc.toFixed(2)+' (파괴+위력 '+((s.destroy+s.power)*0.1).toFixed(1)+'% · 그 외 '+s.atkExtra.toFixed(1)+'%)';
  $('#sp_gear_mult').textContent='무피증 × '+(1+s.weapon/100).toFixed(2);
 
  $('#sp_normal_score').textContent=nf(Math.round(base.normalTotal));
@@ -6101,7 +6058,8 @@ const GEAR_COMPARE_FIELDS=[
  ['attack','공격력',''],['addatk','추가 공격력',''],['maxatk','최대 공격력',''],
  ['dmg','피해 증폭','%'],['weapon','무기 피해 증폭','%'],['critdmg','치명타 피해 증폭','%'],
  ['front','전방 피해 증폭','%'],['back','후방 피해 증폭','%'],['smash','강타','%'],
- ['perfect','완벽','%'],['pve','PVE 피해 증폭','%'],['boss','보스 피해 증폭','%']
+ ['perfect','완벽','%'],['pve','PVE 피해 증폭','%'],['boss','보스 피해 증폭','%'],
+ ['atkinc','공격력 증가','%']
 ];
 
 
@@ -6147,8 +6105,11 @@ function gearCompareRead(side){
 function gearCompareAdjustedSpec(base,a,b){
  const d={};
  GEAR_COMPARE_FIELDS.forEach(([key])=>d[key]=(b[key]||0)-(a[key]||0));
+ // 공격력 증가 %가 바뀌면 스탯창 공격력도 같은 비율로 바뀐다
+ const inc=1+(base.destroy*0.1+base.power*0.1+(base.atkExtra||0))/100;
+ const nextInc=Math.max(0.01,inc+d.atkinc/100);
  return {
-   spec:{...base,dmg:base.dmg+d.dmg,weapon:base.weapon+d.weapon,critDmg:base.critDmg+d.critdmg,
+   spec:{...base,attackOn:base.attackOn*nextInc/inc,atkExtra:(base.atkExtra||0)+d.atkinc,dmg:base.dmg+d.dmg,weapon:base.weapon+d.weapon,critDmg:base.critDmg+d.critdmg,
      front:base.front+d.front,back:base.back+d.back,smash:base.smash+d.smash,
      perfect:base.perfect+d.perfect,pve:base.pve+d.pve,boss:base.boss+d.boss},
    delta:d
@@ -6196,6 +6157,7 @@ function calcGearCompare(){
  if(a.perfect!==b.perfect&&!(baseSpec.weaponMax>baseSpec.weaponMin&&baseSpec.weaponMin>0))
    notes.push('완벽 효율은 주무기 최소/최대 공격력 범위가 없으면 차이가 반영되지 않습니다.');
  notes.push('공격력·추가 공격력·최대 공격력도 현재 A 장비 수치를 다시 더하지 않고 B−A 차이만 반영합니다.');
+ if(gearCompareType==='gear')notes.push('돌파 단계가 다르면 무기·가더·장신구는 단계마다 피해 증폭 1%(인장은 무기 피해 증폭, 아뮬렛은 PVE 피해 증폭)를 위 칸에 더해 주세요. 무기·가더는 공격력 30, 목걸이·귀걸이·반지·팔찌·브로치는 공격력 20도 단계마다 오릅니다.');
  notes.push('현재 입력된 보스 저항, 전/후방 유지율, 치명 조건과 딜사이클을 그대로 사용합니다.');
  $('#gc_note').innerHTML=notes.map(x=>'• '+escapeHtml(x)).join('<br>');
 }
@@ -6295,11 +6257,7 @@ const AB_DIFF_FIELDS=[
  {id:'sp_power',label:'위력',type:'number',digits:0},
  {id:'sp_weapon_min',label:'무기 최소 공격력',type:'number',digits:0},
  {id:'sp_weapon_max',label:'무기 최대 공격력',type:'number',digits:0},
- {id:'sp_break5',label:'+5 돌파',type:'count',digits:0},
- {id:'sp_break4',label:'+4 돌파',type:'count',digits:0},
- {id:'sp_break3',label:'+3 돌파',type:'count',digits:0},
- {id:'sp_break2',label:'+2 돌파',type:'count',digits:0},
- {id:'sp_break1',label:'+1 돌파',type:'count',digits:0},
+ {id:'sp_atk_inc',label:'그 외 공증',type:'percent',digits:1},
  {id:'sp_dmg',label:'피증',type:'percent',digits:1},
  {id:'sp_weapon',label:'무피증',type:'percent',digits:1},
  {id:'sp_critdmg',label:'치피증',type:'percent',digits:1},
@@ -6591,7 +6549,7 @@ function loadSpecSlot(slot){
 
  Object.entries(d).forEach(([id,v])=>{if($('#'+id))$('#'+id).value=v});
   if($('#sp_multihit')) $('#sp_multihit').value = d.sp_multihit ?? '0';
- if(d.sp_break!=null && !d.sp_break5 && $('#sp_break5'))$('#sp_break5').value=d.sp_break;
+
 
  $('#sp_saved').textContent='저장 '+slot+' · "'+name+'" 스펙을 불러왔습니다.';
  calcSpec();
@@ -7634,7 +7592,7 @@ const ARCANA_SKILLS={
     passive:['따뜻한 가호','주신의 가호','주신의 은총','치유력 강화','불사의 장막','회복 차단','집중의 기도','대지의 은총','생존 의지','찬란한 가호']
   },
   '호법성':{
-    active:['격파쇄','백열격','돌진 격파','타격쇄','암격쇄','질풍 난타','열파격','쾌유의 주문','진동쇄','파동격','회전격','충격 해제'],
+    active:['격파쇄','백열격','돌진 격파','타격쇄','암격쇄','질풍 난무','열파격','쾌유의 주문','진동쇄','파동격','회전격','충격 해제'],
     passive:['생명의 축복','십자 방어','보호진','고취의 주문','공격 준비','충격 적중','격노의 주문','대지의 약속','생존 의지','바람의 약속']
   },
   '궁성':{
@@ -7745,7 +7703,7 @@ const ARCANA_SKILL_ICONS={
     '돌진 격파':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19a9166f7fb-bcb054ee-fb14-48f9-ad5a-b48e5f25fdcb',
     '타격쇄':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19acd11622b-58016f94-b255-4bce-ab7f-e2fc008cd25f',
     '암격쇄':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19acd11afcc-fe4e8077-8a30-41c4-8a69-21edb55f96b8',
-    '질풍 난타':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19acd11ea28-ededf247-460c-41d3-a53e-d19831a0372d',
+    '질풍 난무':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19acd11ea28-ededf247-460c-41d3-a53e-d19831a0372d',
     '열파격':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19acd120ed5-3d043158-4e59-462f-a565-36147b788963',
     '쾌유의 주문':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19acd123094-80d9be0a-f760-4f0c-a1e9-646d1ccf1763',
     '진동쇄':'https://fizz-download.playnccdn.com/download/v2/buckets/guidebook/files/19acd125a4f-593575ec-2202-4429-8d5c-1cf3741d33af',
@@ -7898,6 +7856,13 @@ const RING_PARTS=['반지 1','반지 2'];
 
 let AN_CURRENT_JOB = ARCANA_JOBS[0];
 let AN_TYPE_FILTER = 'all';
+// 호법성 '질풍 난타' → 공식 표기 '질풍 난무' (예전에 저장한 카드·장비·목표의 이름을 한 번 바꿔준다)
+try{
+  Object.keys(localStorage).filter(k=>k.startsWith('buson2-arcana-')).forEach(k=>{
+    const v=localStorage.getItem(k);
+    if(v&&v.includes('질풍 난타'))localStorage.setItem(k,v.split('질풍 난타').join('질풍 난무'));
+  });
+}catch(e){}
 let AN_CARDS = [];
 let AN_EDIT_ID = null;
 let AN_INITED = false;
@@ -7990,7 +7955,7 @@ const ARCANA_TYPE_SKILL_MODE={ grail:'all', parchment:'active', compass:'active'
 function anTypeSkillMode(typeKey){ return ARCANA_TYPE_SKILL_MODE[typeKey] || 'all'; }
 
 /* 양피지/나침반(액티브 6개씩)·종/거울(패시브 5개씩)로 실제 게임처럼 고정 분배됩니다.
-   권성은 참고 자료가 없어 아직 고정 목록이 없고, 기존처럼 액티브/패시브 전체 중에서 고를 수 있습니다. */
+   2026-12-09 NC 확률정보 "아르카나 옵션 부여 확률"과 전 직업(권성 포함)을 대조했습니다. */
 const ARCANA_CARD_SKILL_POOL={
   '마도성':{
     parchment:['불꽃 화살','불꽃 작살','불꽃 폭발','빙결 폭발','집중의 기원','지옥의 화염'],
@@ -8030,7 +7995,7 @@ const ARCANA_CARD_SKILL_POOL={
   },
   '호법성':{
     parchment:['암격쇄','격파쇄','회전격','돌진 격파','파동격','열파격'],
-    compass:['백열격','쾌유의 주문','타격쇄','질풍 난타','진동쇄','충격 해제'],
+    compass:['백열격','쾌유의 주문','타격쇄','질풍 난무','진동쇄','충격 해제'],
     bell:['공격 준비','생명의 축복','생존 의지','보호진','격노의 주문'],
     mirror:['충격 적중','고취의 주문','대지의 약속','바람의 약속','십자 방어']
   },
@@ -8039,6 +8004,12 @@ const ARCANA_CARD_SKILL_POOL={
     compass:['심판의 번개','재생의 빛','치유의 빛','신성한 기운','벼락 난사','충격 해제'],
     bell:['주신의 은총','불사의 장막','따뜻한 가호','생존 의지','집중의 기도'],
     mirror:['치유력 강화','대지의 은총','찬란한 가호','주신의 가호','회복 차단']
+  },
+  '권성':{
+    parchment:['연격','폭주','연환권','회전각','폭렬권','승천타'],
+    compass:['비각','질풍격','태풍 연타','지면 강타','철산고','충격 해제'],
+    bell:['정신 전환','정면 돌파','폭주 증폭','충격타','회생의 계약'],
+    mirror:['전선 유지','위세','충격 적중','거대한 분노','경량화']
   }
 };
 
@@ -9030,7 +9001,7 @@ const EN={mode:'enh',group:'무기',cat:'',grade:'영웅',lv:'',from:0,to:0};
 let EN_SIM={lv:0,fails:0,tries:0,kina:0,mats:{},log:[]};
 function enLoad(){
   if(EN_DATA) return Promise.resolve(EN_DATA);
-  if(!EN_LOADING) EN_LOADING=fetch('/data/enhance.json?v=20260925b').then(r=>r.json()).then(d=>EN_DATA=d).catch(()=>{EN_LOADING=null;return null});
+  if(!EN_LOADING) EN_LOADING=fetch('/data/enhance.json?v=20261213').then(r=>r.json()).then(d=>EN_DATA=d).catch(()=>{EN_LOADING=null;return null});
   return EN_LOADING;
 }
 function enOpts(el,arr,sel){ el.innerHTML=arr.map(v=>`<option value="${v}" ${String(v)===String(sel)?'selected':''}>${v}</option>`).join(''); }
@@ -9038,7 +9009,22 @@ function enOpts(el,arr,sel){ el.innerHTML=arr.map(v=>`<option value="${v}" ${Str
 function enMats(r){ const out=[]; for(let i=3;i+1<r.length;i+=2) out.push([EN_DATA.mn[r[i+1]]||'재료',r[i]]); return out; }
 function enAddMats(acc,r,mul){ enMats(r).forEach(([n,q])=>{ acc[n]=(acc[n]||0)+q*mul; }); }
 function enMatsText(acc,sep){ const ks=Object.keys(acc); return ks.length?ks.map(k=>`${k} ${rcNum(acc[k])}개`).join(sep||' · '):'-'; }
-function enBrkMat(acc){ return Object.keys(acc).find(k=>k.startsWith('돌파석')); }
+// 돌파석·상급 돌파석을 입력한 시세로 환산한 비용 (재료가 없으면 null)
+function enBrkCost(acc){
+  let cost=0, priced=0; const names=[], missing=[];
+  Object.keys(acc).forEach(k=>{
+    const id=k.startsWith('상급 돌파석')?'en_price2':k.startsWith('돌파석')?'en_price':''; if(!id) return;
+    const p=parseNum($('#'+id).value); names.push(k);
+    if(p>0){ cost+=acc[k]*p; priced++; } else missing.push(k);
+  });
+  return names.length?{cost,priced,missing,label:names.length>1?'돌파석':names[0]}:null;
+}
+function enShowPrices(){
+  const t=EN.mode==='brk'?enTable():null;
+  const has=s=>!!t&&t.slice(EN.from,EN.to).some(r=>enMats(r).some(([n])=>n.startsWith(s)));
+  $('#en_price').parentElement.style.display=has('돌파석')?'':'none';
+  $('#en_price2').parentElement.style.display=has('상급 돌파석')?'':'none';
+}
 function enCatsOf(group){ const all=EN_DATA.groups[group]; return EN.mode==='brk'?all.filter(c=>EN_DATA.b.m[c]):all.filter(c=>EN_DATA.m[c]&&Object.keys(EN_DATA.m[c]).length); }
 function enGradesOf(cat){ return EN.mode==='brk'?EN_DATA.grades.filter(g=>EN_DATA.b.m[cat]&&EN_DATA.b.m[cat][g]!==undefined):EN_DATA.grades.filter(g=>EN_DATA.m[cat][g]&&Object.keys(EN_DATA.m[cat][g]).length); }
 function enSetMode(m){
@@ -9046,13 +9032,12 @@ function enSetMode(m){
   $('#en_main').style.display=m==='ms'?'none':''; $('#ms_main').style.display=m==='ms'?'':'none';
   if(m==='ms'){ enLoad().then(d=>{ if(d) msInit(); }); return; }
   EN.mode=m; EN.from=0; EN.to=0;
-  $('#en_price').parentElement.style.display=m==='brk'?'':'none';
   if(EN_DATA) enSetGroup(EN.group);
 }
 function enTable(){ if(EN.mode==='brk'){ const b=EN_DATA.b, i=b.m[EN.cat]&&b.m[EN.cat][EN.grade]; return i===undefined?null:b.t[i]; } const m=EN_DATA.m[EN.cat]&&EN_DATA.m[EN.cat][EN.grade]; const i=m&&m[EN.lv]; return i===undefined?null:EN_DATA.t[i]; }
 async function enInit(){
   const d=await enLoad(); if(!d||!d.mn){ $('#en_result').innerHTML='<div class="note">데이터를 불러오지 못했습니다. 새로고침(Ctrl+F5) 후 다시 시도해주세요.</div>'; return; }
-  if(!$('#en_group').options.length){ enOpts($('#en_group'),Object.keys(d.groups),EN.group); $('#en_price').parentElement.style.display=EN.mode==='brk'?'':'none'; enSetGroup(EN.group); }
+  if(!$('#en_group').options.length){ enOpts($('#en_group'),Object.keys(d.groups),EN.group); enSetGroup(EN.group); }
 }
 function enSetGroup(v){ EN.group=v; const cats=enCatsOf(v); if(!cats.includes(EN.cat)) EN.cat=cats[0]; enOpts($('#en_cat'),cats,EN.cat); enSetCat(EN.cat); }
 function enSetCat(v){ EN.cat=v; const gs=enGradesOf(v); if(!gs.includes(EN.grade)) EN.grade=gs[0]; enOpts($('#en_grade'),gs,EN.grade); enSetGrade(EN.grade); }
@@ -9091,6 +9076,7 @@ function enStage(row){
 function enRoll(row,fails){ return Math.random()<Math.min(1,row[0]/100+fails*row[1]/100); }
 function enCalc(){
   const t=enTable(); if(!t) return;
+  enShowPrices();
   const from=EN.from,to=EN.to; let tries=0,kina=0; const mats={}, rows=[];
   for(let s=from+1;s<=to;s++){
     const r=t[s-1], st=enStage(r);
@@ -9105,12 +9091,12 @@ function enCalc(){
     for(let s=from+1;s<=to;s++){ const r=t[s-1]; let f=0; for(;;){ tt++; kk+=r[2]; if(enRoll(r,f)) break; f++; } }
     T[k]=tt;K[k]=kk; }
   T.sort();K.sort(); const q=(a,f)=>a[Math.min(N-1,Math.floor(N*f))];
-  const bm=EN.mode==='brk'?enBrkMat(mats):null, price=bm?parseNum($('#en_price').value):0;
+  const bc=EN.mode==='brk'?enBrkCost(mats):null;
   $('#en_result').innerHTML=`<div class="rc-stats">
       <div class="rc-stat"><span>평균 시도 횟수</span><b>${rcNum(tries)}회</b></div>
       <div class="rc-stat"><span>평균 키나</span><b>${rcNum(kina)}</b></div>
       <div class="rc-stat"><span>평균 재료</span><b style="font-size:13.5px">${enMatsText(mats,'<br>')}</b></div>
-      <div class="rc-stat"><span>${bm?(price?bm+' 환산 총 비용':bm+' 시세 입력 시 총 비용'):'운이 나쁠 때(상위 10%) 키나'}</span><b>${bm?(price?rcNum(kina+mats[bm]*price):'-'):rcNum(q(K,.9))}</b></div>
+      <div class="rc-stat"><span>${bc?(bc.priced?bc.label+' 환산 총 비용'+(bc.missing.length?' ('+bc.missing.join(', ')+' 시세 제외)':''):bc.label+' 시세 입력 시 총 비용'):'운이 나쁠 때(상위 10%) 키나'}</span><b>${bc?(bc.priced?rcNum(kina+bc.cost):'-'):rcNum(q(K,.9))}</b></div>
     </div>
     <div class="rc-expect-sub" style="margin:0 0 12px">시도 횟수 — 운이 보통일 때(중앙값) ${rcNum(q(T,.5))}회 · 나쁠 때(상위 10%) ${rcNum(q(T,.9))}회 · 매우 나쁠 때(상위 5%) ${rcNum(q(T,.95))}회 · 최악 근처(상위 1%) ${rcNum(q(T,.99))}회 / 키나 상위 5% ${rcNum(q(K,.95))} (시뮬레이션 2만 회)</div>
     <div class="an-calc-wrap"><table class="rc-table" style="min-width:860px"><thead><tr><th>목표 단계</th><th>기본 확률</th><th>실패 시 보정</th><th>확정(천장)</th><th class="en-per">1회 키나</th><th class="en-per">1회 재료</th><th>평균 시도</th><th>평균 키나</th><th>평균 재료</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
@@ -9134,11 +9120,11 @@ function enSimRender(){
   const box=$('#en_sim_stats'); if(!box) return; const t=enTable(); if(!t) return;
   const done=EN_SIM.lv>=EN.to;
   const next=done?null:t[EN_SIM.lv], p=next?Math.min(1,next[0]/100+EN_SIM.fails*next[1]/100):null;
-  const bm=EN.mode==='brk'?enBrkMat(EN_SIM.mats):null, price=bm?parseNum($('#en_price').value):0;
+  const bc=EN.mode==='brk'?enBrkCost(EN_SIM.mats):null;
   box.innerHTML=`<div class="rc-stats">
     <div class="rc-stat"><span>현재 강화${done?' (목표 달성!)':''}</span><b>+${EN_SIM.lv}</b></div>
     <div class="rc-stat"><span>다음 성공 확률 (실패 ${EN_SIM.fails}회 보정)</span><b>${p===null?'-':(p*100).toFixed(1)+'%'}</b>${next?`<div class="en-next-cost">1회 비용: 키나 ${rcNum(next[2])} · ${(()=>{const m={};enAddMats(m,next,1);return enMatsText(m,' · ');})()}</div>`:''}</div>
-    <div class="rc-stat"><span>누적 시도 / 키나${price?' (돌파석 환산 포함)':''}</span><b>${rcNum(EN_SIM.tries)}회 / ${rcNum(EN_SIM.kina+(bm?(EN_SIM.mats[bm]||0)*price:0))}</b></div>
+    <div class="rc-stat"><span>누적 시도 / 키나${bc&&bc.priced?' (돌파석 환산 포함)':''}</span><b>${rcNum(EN_SIM.tries)}회 / ${rcNum(EN_SIM.kina+(bc?bc.cost:0))}</b></div>
     <div class="rc-stat"><span>누적 재료</span><b style="font-size:13.5px">${enMatsText(EN_SIM.mats,'<br>')}</b></div>
   </div>`;
   $('#en_log').innerHTML=EN_SIM.log.join('');
@@ -9288,7 +9274,8 @@ async function charLoadBasics(c) {
   return { cid, sid, info, list: eq.equipment?.equipmentList || [], skills: eq.skill?.skillList || [], petwing: eq.petwing || null };
 }
 function charItemDetail(b, it) {
-  return charApi({ mode: 'item', id: it.id, enchantLevel: it.enchantLevel, characterId: b.cid, serverId: b.sid, slotPos: it.slotPos });
+  // 공식 API는 강화 + 돌파를 더한 값을 enchantLevel로 받아야 돌파 효과까지 알려준다
+  return charApi({ mode: 'item', id: it.id, enchantLevel: (Number(it.enchantLevel) || 0) + (Number(it.exceedLevel) || 0), characterId: b.cid, serverId: b.sid, slotPos: it.slotPos });
 }
 function charBusy(btn, on, text) {
   if (on) { btn.dataset.label = btn.textContent; btn.textContent = text || '불러오는 중...'; btn.disabled = true; }
@@ -9313,6 +9300,9 @@ async function specCollectStats(c, b, onProgress) {
     sum[stat] = sum[stat] || { total: 0, src: {} };
     sum[stat].total += v; sum[stat].src[src] = (sum[stat].src[src] || 0) + v;
   };
+  // 파괴·위력을 뺀 '공격력 증가 %' (데바니온 + 장비 각인 + 칭호)
+  const atk = { total: 0, src: {} };
+  const addAtk = (src, v) => { if (!v) return; atk.total += v; atk.src[src] = (atk.src[src] || 0) + v; };
   const skipped = [];
   const gear = b.list.filter(it => Number(it.slotPos) < 40);
   const arcana = b.list.filter(it => Number(it.slotPos) >= 41);
@@ -9320,17 +9310,31 @@ async function specCollectStats(c, b, onProgress) {
   const details = await charMapLimit([...gear, ...arcana], 6, async it => { const d = await charItemDetail(b, it); onProgress && onProgress(++done, total); return d; });
   gear.forEach((it, i) => {
     const d = details[i]; if (!d) return;
-    (d.mainStats || []).forEach(m => { if (String(m.value).includes('%') || String(m.extra).includes('%')) add(m.name, '장비 기본', specNum(m.value) + specNum(m.extra)); });
-    (d.subStats || []).forEach(m => { if (String(m.value).includes('%')) add(m.name, '영혼 각인', specNum(m.value)); });
+    (d.mainStats || []).forEach(m => {
+      if (!String(m.value).includes('%') && !String(m.extra).includes('%')) return;
+      const v = specNum(m.value) + specNum(m.extra);
+      if (m.name === '공격력 증가') addAtk('장비 기본', v);
+      else add(m.name, m.exceed ? '돌파' : '장비 기본', v);
+    });
+    (d.surpassStats || []).forEach(m => { if (String(m.value).includes('%')) add(m.name, '잠재력', specNum(m.value)); });
+    (d.subStats || []).forEach(m => {
+      if (!String(m.value).includes('%')) return;
+      if (m.name === '공격력 증가') addAtk('영혼 각인', specNum(m.value));
+      else add(m.name, '영혼 각인', specNum(m.value));
+    });
     // 마석의 증폭 계열 수치는 +100 = 1%
     (d.magicStoneStat || []).forEach(m => { if (/증폭/.test(m.name)) add(m.name, '마석', specNum(m.value) / 100); });
   });
+  // 열쇠·모래시계·주사위·등불에 붙은 스탯 옵션
+  arcana.forEach((it, i) => (details[gear.length + i]?.mainStats || []).forEach(m => {
+    if (String(m.value).includes('%') || String(m.extra).includes('%')) add(m.name, '아르카나 옵션', specNum(m.value) + specNum(m.extra));
+  }));
   const sets = new Map();
   arcana.forEach((it, i) => { const s = details[gear.length + i]?.set; if (s && s.id && !sets.has(s.id)) sets.set(s.id, s); });
   sets.forEach(s => (s.bonuses || []).forEach(bn => {
     if (Number(bn.degree) > Number(s.equippedCount)) return;
     (bn.descriptions || []).join(', ').split(',').map(x => x.trim()).forEach(part => {
-      const m = part.match(/^(.*?)\s*([\d.]+)%\s*증가$/);
+      const m = part.match(/^(.*?)\s*(-?[\d.]+)%(?:\s*증가)?$/);
       if (!m) return;
       if (/때|동안|시 /.test(m[1])) {
         const stat = m[1].replace(/^.*(?:때|동안)\s*/, '').trim();
@@ -9343,14 +9347,19 @@ async function specCollectStats(c, b, onProgress) {
       add(m[1].trim(), '아르카나 세트', specNum(m[2]));
     });
   }));
-  (b.info.title?.titleList || []).forEach(t => [...(t.equipStatList || []), ...(t.statList || [])].forEach(e => { const p = specParsePlus(e.desc); if (p) add(p[0], '칭호', p[1]); }));
+  (b.info.title?.titleList || []).forEach(t => [...(t.equipStatList || []), ...(t.statList || [])].forEach(e => { const p = specParsePlus(e.desc); if (!p) return; if (p[0] === '공격력 증가') addAtk('칭호', p[1]); else add(p[0], '칭호', p[1]); }));
   (b.info.stat?.statList || []).forEach(st => (st.statSecondList || []).forEach(x => { const p = specParsePlus(x); if (p) add(p[0], '주신 스탯', p[1]); }));
   try {
     const dv = await charFetchDaevanion(c, b.info.daevanion?.boardList || []);
-    if (dv) Object.entries(dv.stats).forEach(([k, v]) => { if (k.endsWith(' (%)')) add(k.replace(' (%)', ''), '데바니온', v); });
-    else skipped.push('데바니온 효과 (불러오기 실패)');
+    if (dv) {
+      Object.entries(dv.stats).forEach(([k, v]) => {
+        if (!k.endsWith(' (%)')) return;
+        if (k === '공격력 증가 (%)') addAtk('데바니온', v); else add(k.replace(' (%)', ''), '데바니온', v);
+      });
+      atk.ok = true;
+    } else skipped.push('데바니온 효과 (불러오기 실패)');
   } catch (e) { skipped.push('데바니온 효과 (불러오기 실패)'); }
-  return { sum, skipped };
+  return { sum, atk, skipped };
 }
 
 function specRenderImportReport(name, r) {
@@ -9361,12 +9370,13 @@ function specRenderImportReport(name, r) {
     const detail = s ? Object.entries(s.src).map(([k, v]) => `<span>${k} ${round(v)}%</span>`).join('') : '<span class="none">해당 없음</span>';
     return `<tr><th>${stat}</th><td><b>${s ? round(s.total) : 0}%</b></td><td class="sp-imp-src">${detail}</td></tr>`;
   }).join('');
+  const atkRow = r.atk?.ok ? `<tr><th>공격력 증가<br><small style="color:#8fa6bd;font-weight:600">파괴·위력 제외</small></th><td><b>${round(r.atk.total)}%</b></td><td class="sp-imp-src">${Object.entries(r.atk.src).map(([k, v]) => `<span>${k} ${round(v)}%</span>`).join('') || '<span class="none">해당 없음</span>'}<span>→ 입력칸에 자동으로 넣음</span></td></tr>` : '';
   box.innerHTML = `<div class="sp-imp">
     <div class="sp-imp-head"><b>📋 ${charDvEsc(name)} % 스탯 참고표 (공식 정보 합산)</b><button type="button" onclick="document.getElementById('sp_import_report').innerHTML=''">닫기</button></div>
-    <div class="an-calc-wrap"><table class="sp-imp-table"><thead><tr><th>스탯</th><th>공식 정보 합계</th><th>출처별 내역</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="an-calc-wrap"><table class="sp-imp-table"><thead><tr><th>스탯</th><th>공식 정보 합계</th><th>출처별 내역</th></tr></thead><tbody>${atkRow}${rows}</tbody></table></div>
     <div class="sp-imp-note">
       <b>% 입력칸에는 게임 스탯창(스탯 정보 → 세부 스탯) 값을 그대로 넣어주세요.</b> 이 표는 공식 캐릭터 정보로 모은 값이라 <b>스킬 패시브 효과, 펫(종족 이해도) 옵션, 날개 효과, 장착하지 않은 칭호의 보유 효과</b>가 빠져 실제보다 낮습니다. 게임 값과의 차이가 곧 이 출처들의 몫이니, 어디서 올랐는지 확인하는 용도로 쓰세요.<br>
-      마석의 증폭 수치는 +100 = 1%로 계산했습니다. 아르카나 세트의 "생명력 N% 이상일 때" 효과는 포함했고, 신석 효과(확률 발동)는 제외했습니다.
+      돌파 효과(11/11부터 피해 증폭)와 잠재력도 출처별로 나눠 보여줍니다. 마석의 증폭 수치는 +100 = 1%로 계산했습니다. 아르카나 세트의 "생명력 N% 이상일 때" 효과는 포함했고, 신석 효과(확률 발동)는 제외했습니다.
       ${r.skipped.length ? '<br>제외: ' + r.skipped.map(charDvEsc).join(' · ') : ''}
     </div></div>`;
 }
@@ -9381,24 +9391,23 @@ async function charImportToSpec(c, btn) {
     const weapon = b.list.find(it => Number(it.slotPos) === 1);
     if (weapon) {
       const d = await charItemDetail(b, weapon);
-      const w = (d?.mainStats || []).find(m => m.id === 'WeaponFixingDamage');
+      const w = (d?.mainStats || []).find(m => m.id === 'WeaponFixingDamage' && !m.exceed);
       if (w) { wmin = parseNum(w.minValue); wmax = parseNum(w.value); }
     }
-    const breaks = [0, 0, 0, 0, 0, 0];
-    b.list.filter(it => Number(it.slotPos) < 40).forEach(it => { const e = Number(it.exceedLevel) || 0; if (e >= 1 && e <= 5) breaks[e]++; });
+
     const r = await specCollectStats(c, b, (d, t) => { btn.textContent = '장비 옵션 모으는 중... (' + d + '/' + t + ')'; });
     const put = (id, v) => { const el = document.getElementById(id); if (el) { el.value = String(v); if (el.classList.contains('num-comma') || el.classList.contains('money')) formatMoneyInput(el); } };
     put('sp_power', statOf('STR'));
     put('sp_destroy', statOf('Destruction'));
     if (wmin) put('sp_weapon_min', wmin);
     if (wmax) put('sp_weapon_max', wmax);
-    for (let k = 1; k <= 5; k++) put('sp_break' + k, breaks[k]);
+    if (r.atk?.ok) put('sp_atk_inc', Math.round(r.atk.total * 10) / 10);
     const name = cleanCharName(c.name);
     specRenderImportReport(name, r);
     document.querySelector('.tab[data-page="spec"]')?.click();
     try { if (typeof calcSpec === 'function') calcSpec(); } catch (e) { console.warn(e); }
     document.getElementById('sp_import_report')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    alert(name + '의 위력·파괴·주무기 공격력·돌파 부위 수를 스펙 계산기에 넣었습니다.\n\n' +
+    alert(name + '의 위력·파괴·주무기 공격력' + (r.atk?.ok ? '·그 외 공격력 증가 %' : '') + '를 스펙 계산기에 넣었습니다.\n\n' +
       '스탯창 공격력과 피해 증폭·강타 같은 % 스탯은 게임 스탯창(세부 스탯) 값을 직접 넣어주세요. 위쪽 참고표에서 장비·마석·데바니온 등 출처별 몫을 확인할 수 있습니다.');
   } catch (e) {
     console.error(e);
@@ -9411,7 +9420,7 @@ const CHAR_ARCANA_TYPES = [['성배', 'grail'], ['양피지', 'parchment'], ['�
 const CHAR_GEAR_SLOTS = { 3: ['armor', 0], 4: ['armor', 1], 5: ['armor', 2], 6: ['armor', 3], 7: ['armor', 4], 19: ['armor', 5], 8: ['armor', 6], 10: ['accessory', 0], 11: ['accessory', 1], 12: ['accessory', 2], 13: ['ring', 0], 14: ['ring', 1] };
 /* ===== 캐릭터 비교 ===== */
 const CC = { a: null, b: null };
-const CC_SLOT_LABEL = { MainHand: '주무기', SubHand: '보조무기', Helmet: '투구', Shoulder: '견갑', Torso: '흉갑', Pants: '각반', Gloves: '장갑', Boots: '장화', Cape: '망토', Necklace: '목걸이', Earring1: '귀걸이 1', Earring2: '귀걸이 2', Ring1: '반지 1', Ring2: '반지 2', Bracelet1: '팔찌 1', Bracelet2: '팔찌 2', Brooch1: '브로치 1', Brooch2: '브로치 2', Belt: '허리띠', Pendant: '펜던트', Amulet: '아뮬렛', Rune1: '룬 1', Rune2: '룬 2' };
+const CC_SLOT_LABEL = { MainHand: '주무기', SubHand: '보조무기', Helmet: '투구', Shoulder: '견갑', Torso: '흉갑', Pants: '각반', Gloves: '장갑', Boots: '장화', Cape: '망토', Necklace: '목걸이', Earring1: '귀걸이 1', Earring2: '귀걸이 2', Ring1: '반지 1', Ring2: '반지 2', Bracelet1: '팔찌 1', Bracelet2: '팔찌 2', Brooch1: '브로치 1', Brooch2: '브로치 2', Belt: '허리띠', Pendant: '펜던트', Amulet: '아뮬렛', Rune1: '룬 1', Rune2: '룬 2', Seal1: '인장 1', Seal2: '인장 2' };
 const CC_MAIN_STATS = [['STR', '위력'], ['DEX', '민첩'], ['AGI', '정확'], ['WIS', '의지'], ['INT', '지식'], ['CON', '체력']];
 const CC_GOD_STATS = [['Justice', '정의[네자칸]'], ['Freedom', '자유[바이젤]'], ['Illusion', '환상[카이시넬]'], ['Life', '생명[유스티엘]'], ['Time', '시간[시엘]'], ['Destruction', '파괴[지켈]'], ['Death', '죽음[트리니엘]'], ['Wisdom', '지혜[루미엘]'], ['Destiny', '운명[마르쿠탄]'], ['Space', '공간[이스라펠]']];
 
@@ -10483,7 +10492,9 @@ const accessorySlots = [
   'Rune1',
   'Rune2',
   'Amulet',
-  'Pendant'
+  'Pendant',
+  'Seal1',
+  'Seal2'
 ];
 
 const armorEquipment = normalEquipment.filter(
@@ -10519,6 +10530,8 @@ function getEquipmentSlotName(slotPosName) {
     Rune2: '룬',
     Amulet: '아뮬렛',
     Pendant: '펜던트',
+    Seal1: '인장',
+    Seal2: '인장',
     Arcana1: '아르카나',
 Arcana2: '아르카나',
 Arcana3: '아르카나',
@@ -10547,12 +10560,12 @@ function buildEquipmentHtml(list) {
             color:#68b5ff;
             margin-left:5px;
           ">
-            초월 ${item.exceedLevel}
+            돌파 ${item.exceedLevel}
           </span>`
         : '';
 
     // 공식 아이템 상세 API는
-    // 강화 20 + 초월 5 = enchantLevel 25 형태로 요청함
+    // 강화 20 + 돌파 5 = enchantLevel 25 형태로 요청함
     const detailEnchantLevel =
       Number(item.enchantLevel || 0) +
       Number(item.exceedLevel || 0);
@@ -11019,7 +11032,7 @@ ${
         font-size:12px;
         font-weight:700;
       ">
-        초월 ${
+        돌파 ${
           Number(item.enchantLevel || 0) -
           Number(item.maxEnchantLevel || 0)
         }
@@ -11079,6 +11092,7 @@ ${
             </div>
 
             ${mainStats || '<div style="color:#71849c;">없음</div>'}
+            ${(item.surpassStats || []).length ? `<div style="margin-top:9px;padding-top:9px;border-top:1px dashed #263d59;color:#8df0bd;font-size:12px;font-weight:800;">잠재력</div>${item.surpassStats.map(stat => `<div style="display:flex;justify-content:space-between;gap:14px;margin-top:6px;"><span style="color:#aebed1;">${stat.name}</span><span style="color:#8df0bd;font-weight:700;">${stat.value}</span></div>`).join('')}` : ''}
           </div>
 ${item.subSkills?.length ? `
   <div style="
@@ -11742,7 +11756,7 @@ const INFO_PAGES={
 
     <h3>1. 스펙 계산기</h3>
     <p>현재 캐릭터의 공격력, 증폭 스탯, 강타, 완벽, 전·후방 유지율 및 대상 저항 수치 등을 입력하면 예상 효율을 비교할 수 있습니다.</p>
-    <p>홈 화면의 캐릭터 검색에서 불러오면 위력·파괴·주무기 공격력·돌파 부위가 자동으로 채워지고, 힐러(호법성·치유성)와 수호성 격앙 파티 버프를 켠 상태로도 계산할 수 있습니다.</p>
+    <p>홈 화면의 캐릭터 검색에서 불러오면 위력·파괴·주무기 공격력·그 외 공격력 증가(데바니온·장비 각인)가 자동으로 채워지고, 힐러(호법성·치유성)와 수호성 격앙 파티 버프를 켠 상태로도 계산할 수 있습니다.</p>
     <p>장비를 변경하거나 스펙업하기 전에 여러 옵션을 입력하여 어떤 선택이 현재 캐릭터에 더 효율적인지 비교하는 용도로 활용할 수 있습니다.</p>
 
     <h3>2. 장비 및 펫 옵션 비교</h3>
