@@ -363,7 +363,7 @@
   </div>
 
   <h1>아이온2 12월 9일(수) 업데이트 요약</h1>
-  <p class="updated">최종 업데이트 2026-12-13 · 작성 BUSON2 운영자 · 출처 AION2 공식 업데이트 노트 · CM 아지트 · 가이드북</p>
+  <p class="updated">최종 업데이트 2026-12-13 · 작성 BUSON2 운영자 · 출처 AION2 공식 업데이트 노트 · NC 확률 정보 · CM 아지트 · 가이드북</p>
 
   <p class="intro">
     12/9 정기점검 업데이트를 버스 기사·파밍 효율을 계산하는 입장에서 다시 정리했습니다.
@@ -400,7 +400,7 @@
       </thead>
       <tbody>
         <tr class="top"><td>성역</td><td class="l">모든 성역에서 오드 에너지 소모 제거</td><td class="l">성역은 더 이상 오드를 쓰지 않음 → 오드 1당 효율 비교에서 빠짐</td></tr>
-        <tr class="top"><td>초월</td><td class="l">노이란의 숨겨진 유산: 1인 모드 추가, 오드 60 → 80, 보상 상향</td><td class="l">한 판 오드와 키나가 함께 늘어남 → 노이란 수치 갱신 필요</td></tr>
+        <tr class="top"><td>초월</td><td class="l">노이란의 숨겨진 유산: 1인 모드 추가, 오드 60 → 80, 보상 상향</td><td class="l">한 판 오드와 키나가 함께 늘어남 → 3단 80오드 280만, 오드 1당 35,000</td></tr>
         <tr><td>성역</td><td class="l">무스펠의 성배 보통·어려움 보스 패턴 완화</td><td class="l">실수 한 번에 전멸하는 일이 줄어 판당 시간 단축 기대</td></tr>
         <tr><td>클래스</td><td class="l">검성 격노 폭발: 자기 피해 증폭 → 대상 피해 내성 감소</td><td class="l">파티 전체 딜에 기여 (수호성 위축과는 중복 안 됨)</td></tr>
         <tr><td>클래스</td><td class="l">권성·궁성·마도성 상향, 수호성·살성 연출 조정</td><td class="l">권성 PVE 주력기 피해 10% 상향</td></tr>
@@ -431,13 +431,31 @@
     <ul>
       <li>성역은 이제 "오드를 어디에 쓸까"를 고르는 대상이 아닙니다. 주간 보상 횟수만큼은 오드 걱정 없이 돌면 됩니다.</li>
       <li>그동안 성역 한 곳마다 쓰던 오드(80~160)를 원정·초월에 돌릴 수 있어서, 같은 오드로 버는 주간 키나가 그만큼 늘어납니다.</li>
-      <li>오드 1당 효율 순위에서 성역(비탄의 설원·무스펠)이 위쪽을 차지하던 <a href="/guide/od-efficiency/">오드 효율 가이드</a>의 표는 패치 전 기준이 됐습니다.</li>
+      <li>오드 1당 효율 순위에서 성역(비탄의 설원·무스펠)을 빼고 <a href="/guide/od-efficiency/">오드 효율 가이드</a>를 다시 계산했습니다.</li>
     </ul>
   </div>
 
+  <h3>성역별 키나 (큐브 1회)</h3>
+  <p>
+    NC가 공개하는 <a href="https://probability.plaync.com/aion2/view?probCategoryId=6a7139aa9bb1696f4bf77337" rel="noopener">오드 에너지 큐브 보상 확률</a>(2026-12-09 05:26 갱신)에서 보스별 확정 키나를 더한 값입니다.
+    패치 전 BUSON2에 등록돼 있던 비탄의 설원·무스펠의 성배 1회 금액과 같아서, <b>두 성역의 1회 보상 키나는 그대로이고 오드 소모만 사라졌습니다</b>.
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th class="l">성역</th><th>쉬움</th><th>보통</th><th>어려움</th><th>키나 종류</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="l">비탄의 설원</td><td>500만</td><td>700만</td><td>800만</td><td>비각인</td></tr>
+        <tr><td class="l">무스펠의 성배</td><td>350만</td><td>500만</td><td>600만</td><td>비각인</td></tr>
+        <tr><td class="l">침식의 정화소</td><td colspan="3">400만</td><td>각인</td></tr>
+        <tr><td class="l">심연의 재련: 루드라</td><td colspan="3">200만</td><td>각인</td></tr>
+      </tbody>
+    </table>
+  </div>
   <p class="src">
-    공식 업데이트 노트에는 오드 제거만 적혀 있고 성역 보상 키나가 바뀐다는 언급은 없습니다.
-    예전에 오드를 두 번 주입해 받던 몫이 어떻게 처리되는지는 아직 공식 안내가 없어서, BUSON2는 인게임 보상 화면을 확인한 뒤 계산기 값을 고칠 예정입니다.
+    큐브 1회 기준입니다. 가이드북(11/17)에는 콰이링 특급 멤버십이면 2회 주입할 수 있다고 나와 있지만,
+    오드 소모가 사라진 뒤에도 2회 개봉이 그대로인지는 공식 안내가 없습니다. 계산기에는 1회와 2회 선택지를 모두 넣어두었으니 게임 안 큐브 화면에 맞춰 골라주세요.
   </p>
 
   <h3>무스펠의 성배 보통·어려움 보스 패턴 완화</h3>
@@ -476,23 +494,35 @@
   </div>
 
   <p>
-    CM 아지트 '12월 2주차 업데이트 뉴스'의 3단 화면을 보면 입장 조건은 Lv50 · 전투력 600K · 1~5명이고,
-    "모든 보스 처치 시 획득 예상 키나량"에 두 종류의 키나가 각각 <b>1,400,000</b>으로 표시돼 있습니다.
+    단계별 키나는 NC <a href="https://probability.plaync.com/aion2/view?probCategoryId=6a7139aa9bb1696f4bf77337" rel="noopener">오드 에너지 큐브 보상 확률</a>(2026-12-09 갱신)의 보스별 확정 키나를 더한 값입니다.
+    각인 키나와 비각인 키나가 절반씩 나옵니다. CM 아지트 '12월 2주차 업데이트 뉴스'의 3단 화면(두 종류 각 1,400,000)과도 일치합니다.
   </p>
 
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>단계</th><th>소비 오드</th><th>한 판 키나</th><th>각인 / 비각인</th><th>오드 1당</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1단계</td><td>80</td><td>200만</td><td>100만 / 100만</td><td>25,000</td></tr>
+        <tr><td>2단계</td><td>80</td><td>240만</td><td>120만 / 120만</td><td>30,000</td></tr>
+        <tr class="top"><td>3단계</td><td>80</td><td>280만</td><td>140만 / 140만</td><td>35,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="box example">
-    <p><b>3단 기준 계산</b></p>
+    <p><b>다른 던전과 비교하면</b></p>
     <p>
-      표시된 두 키나를 더하면 한 판 <b>280만</b>, 오드 80으로 나누면 <b>오드 1당 3만 5천 키나</b>입니다.
-      BUSON2에 등록된 초월 던전 중 가장 높았던 값(패치 전 4단, 오드 1당 3만 5천)과 같은 수준이라, 1인 모드로 혼자 돌 수 있게 된 것까지 합치면
-      버스 없이 오드를 소화하는 선택지로도 볼 만합니다. 다만 1인 모드는 혼자 잡는 만큼 판당 시간이 길어서
-      <b>시간당 효율</b>은 내 클리어 시간을 넣어 따로 비교해야 합니다.
+      3단계의 오드 1당 35,000은 원정 광신의 우루구구 협곡 보통(60오드·210만)과 같고, 어려움(40,000)보다는 낮습니다.
+      초월에서 가장 높은 곳은 에라쿠스 유적(60,000~72,500)이지만 전투력 800K부터 들어갈 수 있고 최종 보스를 주 5회까지만 잡을 수 있습니다.
+      그래서 전투력 600K대 캐릭터에게는 노이란 3단계가 오드를 쓰기 가장 좋은 곳입니다.
+      다만 1인 모드는 혼자 잡는 만큼 판당 시간이 길어지니 <b>시간당 효율</b>은 내 클리어 시간을 넣어 따로 비교해야 합니다.
     </p>
   </div>
 
   <p class="src">
-    1·2·4단계의 새 키나와 1인 모드 보상이 파티와 같은지는 아직 공식 수치를 확인하지 못했습니다.
-    BUSON2 던전 DB와 버스 계산기의 노이란 값은 패치 전 기준이니, 실제 판당 키나는 던전 입장 화면의 예상 키나량을 기준으로 봐주세요.
+    3단계 입장 조건은 Lv50 · 전투력 600K · 1~5명입니다(CM 아지트 화면). 1인 모드 보상이 파티와 같은지는 공식 자료에 따로 적혀 있지 않습니다.
   </p>
 
 
@@ -660,14 +690,14 @@
   <h2 id="buson2">11. BUSON2 계산기 반영 현황</h2>
   <ul>
     <li><span class="tag done">반영</span> 이 패치 요약 페이지 추가, <a href="/patch/">패치 요약 모음</a> 신설</li>
-    <li><span class="tag done">반영</span> 버스 기사 · 부캐 버스 · 던전 DB · 오드 효율 관련 페이지에 12/9 변경 안내 표시</li>
-    <li><span class="tag wait">확인 중</span> 성역 오드 제거 후 보상 키나 → 버스 계산기 성역 선택지 갱신</li>
-    <li><span class="tag wait">확인 중</span> 노이란의 숨겨진 유산 1~4단 새 키나 → 던전 DB · 버스 계산기 · 오드 효율 가이드 갱신</li>
+    <li><span class="tag done">반영</span> 버스 기사 · 부캐 버스 계산기: 성역 오드 0, 노이란 1~3단 새 키나, 11/11에 바뀐 원정·초월 던전 목록 (12/13)</li>
+    <li><span class="tag done">반영</span> <a href="/dungeon/">던전 DB</a>: 성역 추가, 각인·비각인 키나 구분, 입장 조건을 아이템 레벨에서 전투력으로 변경 (12/13)</li>
+    <li><span class="tag done">반영</span> <a href="/guide/od-efficiency/">오드 효율</a> · <a href="/guide/dungeon-efficiency/">던전 파밍 효율</a> · 버스 수익 · 부캐 버스 가이드 재계산 (12/13)</li>
+    <li><span class="tag wait">확인 중</span> 성역 2회 개봉 유지 여부, 공식 자료에 없는 일부 던전의 입장 전투력</li>
     <li><span class="tag wait">12/23 이후</span> 전후방 피해 증폭 통합 → 스펙 계산기 갱신</li>
   </ul>
   <p>
-    인게임에서 확인한 새 보상 화면(던전 입장 화면의 예상 키나량, 성역 보상 큐브)을 <a href="/contact/">문의</a>로 보내주시면
-    확인 후 계산기에 바로 반영하겠습니다.
+    게임 안 수치와 다른 값이 있으면 <a href="/contact/">문의</a>로 알려주세요. 확인 후 고치겠습니다.
   </p>
 
   <p class="src">
@@ -675,7 +705,8 @@
     <a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b181c7e2882fec9dc91af86" rel="noopener">[안내] 12/9(수) 업데이트 노트</a> ·
     <a href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1a0ce7dbff951f89b406a4" rel="noopener">[안내] 12/10(목) 무점검 패치 안내</a> ·
     <a href="https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b17e330321f23071b285bb5" rel="noopener">AION2 12월 2주차 업데이트 뉴스 (CM 아지트)</a> ·
-    <a href="https://aion2.plaync.com/ko-kr/guidebook/view?title=%EC%84%B1%EC%97%AD" rel="noopener">공식 가이드북: 성역</a>.
+    <a href="https://aion2.plaync.com/ko-kr/guidebook/view?title=%EC%84%B1%EC%97%AD" rel="noopener">공식 가이드북: 성역</a> ·
+    <a href="https://probability.plaync.com/aion2/view?probCategoryId=6a7139aa9bb1696f4bf77337" rel="noopener">NC 확률 정보: 오드 에너지 큐브 보상 확률</a>.
     내용은 BUSON2가 요약한 것이며, 정확한 문구와 전체 내용은 공식 원문을 확인해주세요.
   </p>
 

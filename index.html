@@ -491,30 +491,32 @@ main.wrap{
   <div class="card">
     <div class="head">
       <h2>🗺️ 던전 · 파밍 DB</h2>
-      <p>원정·초월을 선택한 뒤 던전별 오드, 기본 키나, 시간당 수익과 오드 효율을 비교하세요.</p>
-      <p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/9 패치: 성역 오드 소모 제거 · 노이란 오드 60→80(보상 상향). 성역·노이란 선택지는 패치 전 수치라 확인 후 고칠 예정입니다. <a href="/patch/2026-12-09/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p>
+      <p>원정·초월·성역을 선택한 뒤 던전별 오드, 기본 키나, 시간당 수익과 오드 효율을 비교하세요.</p>
+      <p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/9 패치 반영: 원정 오드 60 · 노이란·에라쿠스 80 · 성역은 오드 소모 없음. 보상은 NC 공식 확률 정보 기준입니다. <a href="/patch/2026-12-09/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p>
     </div>
     <div class="body">
       <div class="dungeon-toolbar">
         <select id="dg_type">
           <option value="expedition" selected>원정</option>
           <option value="transcendence">초월</option>
+          <option value="sanctuary">성역</option>
         </select>
         <select id="dg_filter">
           <option value="all">원정 전체</option>
-          <option value="푸섬">푸섬</option>
-          <option value="환영">환영</option>
-          <option value="타데바">타데바</option>
-          <option value="데우스">데우스</option>
+        </select>
+        <select id="dg_cube" aria-label="큐브 개봉 횟수">
+          <option value="1">큐브 1회</option>
+          <option value="2">큐브 2회 (멤버십)</option>
         </select>
         <select id="dg_sort">
+
           <option value="kina">한 판 키나순</option>
           <option value="ode">오드 효율순</option>
           <option value="hour">시간당 수익순</option>
         </select>
         <div class="iwrap"><input id="dg_minutes" value="7"><span class="unit">분/판</span></div>
       </div>
-      <div class="note">공식 업데이트에서 확인된 정보는 '공식 확인'으로 표시하고, 나머지는 현재 BUSON2 설정값으로 표시합니다. 평균 클리어 시간과 추가 보상 메모는 직접 입력해 저장할 수 있습니다.</div>
+      <div class="note">키나는 NC 공식 확률 정보(12/9 갱신)의 보스별 확정 키나를 더한 값이고, 오드는 공식 업데이트 노트 기준입니다. 초월 에라쿠스 유적은 최종 보스를 주 5회까지만 잡을 수 있습니다. 평균 클리어 시간과 추가 보상 메모는 직접 입력해 저장할 수 있습니다.</div>
       <div class="dungeon-grid" id="dungeonGrid"></div>
     </div>
   </div>
@@ -922,7 +924,7 @@ main.wrap{
 </section>
 <section id="page-driver" class="hidden">
 <div class="grid2">
-<div class="card"><div class="head"><h2>🚌 버스 기사 설정</h2><p>던전과 한 판 소비 오드를 고르면 한 판 기본 획득 키나가 자동으로 정해집니다.</p><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/9 패치: 성역 오드 소모 제거 · 노이란 오드 60→80(보상 상향). 성역·노이란 선택지는 패치 전 수치라 확인 후 고칠 예정입니다. <a href="/patch/2026-12-09/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body">
+<div class="card"><div class="head"><h2>🚌 버스 기사 설정</h2><p>던전과 한 판 소비 오드를 고르면 한 판 기본 획득 키나가 자동으로 정해집니다.</p><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/9 패치 반영: 원정 오드 60 · 노이란·에라쿠스 80 · 성역은 오드 소모 없음. 보상은 NC 공식 확률 정보 기준입니다. <a href="/patch/2026-12-09/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body">
 <div class="fields">
 <div><label>콘텐츠 유형</label><select id="d_content_type">
 <option value="expedition" selected>원정</option>
@@ -930,48 +932,65 @@ main.wrap{
 <option value="sanctuary">성역</option>
 </select></div>
 <div><label>던전</label><select id="d_dungeon"></select><div id="d_income_view" class="income-view"></div><select id="d_income" style="display:none" aria-hidden="true">
-<option value="1005000" data-ode="40" selected>데우스 보통 - 100.5만</option>
-<option value="2010000" data-ode="80">데우스 보통 - 201만</option>
+<option value="2100000" data-ode="60" selected>광신 우루구구 보통 - 210만</option>
+<option value="4200000" data-ode="120">광신 우루구구 보통 - 420만</option>
+<option value="2400000" data-ode="60">광신 우루구구 어려움 - 240만</option>
+<option value="4800000" data-ode="120">광신 우루구구 어려움 - 480만</option>
+<option value="1500000" data-ode="60">데우스 보통 - 150만</option>
+<option value="3000000" data-ode="120">데우스 보통 - 300만</option>
 <option value="1800000" data-ode="60">데우스 어려움 - 180만</option>
 <option value="3600000" data-ode="120">데우스 어려움 - 360만</option>
-<option value="1005000" data-ode="40">타데바 보통 - 100.5만</option>
-<option value="2010000" data-ode="80">타데바 보통 - 201만</option>
+<option value="1500000" data-ode="60">타데바 보통 - 150만</option>
+<option value="3000000" data-ode="120">타데바 보통 - 300만</option>
 <option value="1800000" data-ode="60">타데바 어려움 - 180만</option>
 <option value="3600000" data-ode="120">타데바 어려움 - 360만</option>
-<option value="810000" data-ode="40">푸섬, 환영 보통 - 81만</option>
-<option value="2010000" data-ode="80">푸섬, 환영 어려움 - 201만</option>
-<option value="855000" data-ode="40">노이란 1단 - 85.5만</option>
-<option value="1710000" data-ode="80">노이란 1단 - 171만</option>
-<option value="1005000" data-ode="40">노이란 2단 - 100.5만</option>
-<option value="2010000" data-ode="80">노이란 2단 - 201만</option>
-<option value="1200000" data-ode="40">노이란 3단 - 120만</option>
-<option value="2400000" data-ode="80">노이란 3단 - 240만</option>
-<option value="2100000" data-ode="60">노이란 4단 - 210만</option>
-<option value="4200000" data-ode="120">노이란 4단 - 420만</option>
-<option value="855000" data-ode="40">심연의 뿔 암굴 1단 - 85.5만</option>
-<option value="1710000" data-ode="80">심연의 뿔 암굴 1단 - 171만</option>
-<option value="1005000" data-ode="40">심연의 뿔 암굴 2단 - 100.5만</option>
-<option value="2010000" data-ode="80">심연의 뿔 암굴 2단 - 201만</option>
-<option value="1200000" data-ode="40">심연의 뿔 암굴 3단 - 120만</option>
-<option value="2400000" data-ode="80">심연의 뿔 암굴 3단 - 240만</option>
-<option value="2100000" data-ode="60">심연의 뿔 암굴 4단 - 210만</option>
-<option value="4200000" data-ode="120">심연의 뿔 암굴 4단 - 420만</option>
-<option value="750000" data-ode="40">붉은 연심의 거울 1단 - 75만</option>
-<option value="1500000" data-ode="80">붉은 연심의 거울 1단 - 150만</option>
-<option value="855000" data-ode="40">붉은 연심의 거울 2단 - 85.5만</option>
-<option value="1710000" data-ode="80">붉은 연심의 거울 2단 - 171만</option>
-<option value="1005000" data-ode="40">붉은 연심의 거울 3단 - 100.5만</option>
-<option value="2010000" data-ode="80">붉은 연심의 거울 3단 - 201만</option>
-<option value="1200000" data-ode="40">붉은 연심의 거울 4단 - 120만</option>
-<option value="2400000" data-ode="80">붉은 연심의 거울 4단 - 240만</option>
-<option value="5000000" data-ode="80">비탄의 설원 쉬움 - 500만</option>
-<option value="10000000" data-ode="160">비탄의 설원 쉬움 - 1000만</option>
-<option value="7000000" data-ode="80">비탄의 설원 보통 - 700만</option>
-<option value="14000000" data-ode="160">비탄의 설원 보통 - 1400만</option>
-<option value="8000000" data-ode="80">비탄의 설원 어려움 - 800만</option>
-<option value="16000000" data-ode="160">비탄의 설원 어려움 - 1600만</option>
-<option value="10000000" data-ode="160">무스펠 보통 - 1000만</option>
-<option value="12000000" data-ode="160">무스펠 어려움 - 1200만</option>
+<option value="1200000" data-ode="60">푸른 숨의 섬 - 120만</option>
+<option value="2400000" data-ode="120">푸른 숨의 섬 - 240만</option>
+<option value="900000" data-ode="60">무의 요람 - 90만</option>
+<option value="1800000" data-ode="120">무의 요람 - 180만</option>
+<option value="765000" data-ode="60">불의 신전 - 76.5만</option>
+<option value="1530000" data-ode="120">불의 신전 - 153만</option>
+<option value="600000" data-ode="60">우루구구 협곡 - 60만</option>
+<option value="1200000" data-ode="120">우루구구 협곡 - 120만</option>
+<option value="450000" data-ode="60">드라웁니르 - 45만</option>
+<option value="900000" data-ode="120">드라웁니르 - 90만</option>
+<option value="4800000" data-ode="80">에라쿠스 유적 1단 - 480만</option>
+<option value="9600000" data-ode="160">에라쿠스 유적 1단 - 960만</option>
+<option value="5300000" data-ode="80">에라쿠스 유적 2단 - 530만</option>
+<option value="10600000" data-ode="160">에라쿠스 유적 2단 - 1060만</option>
+<option value="5800000" data-ode="80">에라쿠스 유적 3단 - 580만</option>
+<option value="11600000" data-ode="160">에라쿠스 유적 3단 - 1160만</option>
+<option value="2000000" data-ode="80">노이란 1단 - 200만</option>
+<option value="4000000" data-ode="160">노이란 1단 - 400만</option>
+<option value="2400000" data-ode="80">노이란 2단 - 240만</option>
+<option value="4800000" data-ode="160">노이란 2단 - 480만</option>
+<option value="2800000" data-ode="80">노이란 3단 - 280만</option>
+<option value="5600000" data-ode="160">노이란 3단 - 560만</option>
+<option value="400000" data-ode="60">가라앉은 신전 1단 - 40만</option>
+<option value="800000" data-ode="120">가라앉은 신전 1단 - 80만</option>
+<option value="600000" data-ode="60">가라앉은 신전 2단 - 60만</option>
+<option value="1200000" data-ode="120">가라앉은 신전 2단 - 120만</option>
+<option value="900000" data-ode="60">가라앉은 신전 3단 - 90만</option>
+<option value="1800000" data-ode="120">가라앉은 신전 3단 - 180만</option>
+<option value="1200000" data-ode="60">가라앉은 신전 4단 - 120만</option>
+<option value="2400000" data-ode="120">가라앉은 신전 4단 - 240만</option>
+<option value="5000000" data-ode="0">비탄의 설원 쉬움 - 500만</option>
+<option value="10000000" data-ode="0">비탄의 설원 쉬움 (큐브 2회) - 1000만</option>
+<option value="7000000" data-ode="0">비탄의 설원 보통 - 700만</option>
+<option value="14000000" data-ode="0">비탄의 설원 보통 (큐브 2회) - 1400만</option>
+<option value="8000000" data-ode="0">비탄의 설원 어려움 - 800만</option>
+<option value="16000000" data-ode="0">비탄의 설원 어려움 (큐브 2회) - 1600만</option>
+<option value="3500000" data-ode="0">무스펠 쉬움 - 350만</option>
+<option value="7000000" data-ode="0">무스펠 쉬움 (큐브 2회) - 700만</option>
+<option value="5000000" data-ode="0">무스펠 보통 - 500만</option>
+<option value="10000000" data-ode="0">무스펠 보통 (큐브 2회) - 1000만</option>
+<option value="6000000" data-ode="0">무스펠 어려움 - 600만</option>
+<option value="12000000" data-ode="0">무스펠 어려움 (큐브 2회) - 1200만</option>
+<option value="4000000" data-ode="0">침식의 정화소 - 400만</option>
+<option value="8000000" data-ode="0">침식의 정화소 (큐브 2회) - 800만</option>
+<option value="2000000" data-ode="0">심연의 재련: 루드라 - 200만</option>
+<option value="4000000" data-ode="0">심연의 재련: 루드라 (큐브 2회) - 400만</option>
+
 </select></div>
 <div><label>한 판 소비 오드</label><select id="d_ode">
 <option value="0" selected>0 오드</option>
@@ -1143,55 +1162,72 @@ main.wrap{
 
 <section id="page-sub" class="hidden">
 <div class="grid2">
-<div class="card"><div class="head"><h2>🎒 부캐 버스 설정</h2><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/9 패치: 성역 오드 소모 제거 · 노이란 오드 60→80(보상 상향). 성역·노이란 선택지는 패치 전 수치라 확인 후 고칠 예정입니다. <a href="/patch/2026-12-09/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body"><div class="fields">
+<div class="card"><div class="head"><h2>🎒 부캐 버스 설정</h2><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/9 패치 반영: 원정 오드 60 · 노이란·에라쿠스 80 · 성역은 오드 소모 없음. 보상은 NC 공식 확률 정보 기준입니다. <a href="/patch/2026-12-09/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body"><div class="fields">
 <div><label>콘텐츠 유형</label><select id="s_content_type">
 <option value="expedition" selected>원정</option>
 <option value="transcendence">초월</option>
 <option value="sanctuary">성역</option>
 </select></div>
 <div><label>던전</label><select id="s_dungeon"></select><div id="s_income_view" class="income-view"></div><select id="s_income" style="display:none" aria-hidden="true">
-<option value="1005000" data-ode="40" selected>데우스 보통 - 100.5만</option>
-<option value="2010000" data-ode="80">데우스 보통 - 201만</option>
+<option value="2100000" data-ode="60" selected>광신 우루구구 보통 - 210만</option>
+<option value="4200000" data-ode="120">광신 우루구구 보통 - 420만</option>
+<option value="2400000" data-ode="60">광신 우루구구 어려움 - 240만</option>
+<option value="4800000" data-ode="120">광신 우루구구 어려움 - 480만</option>
+<option value="1500000" data-ode="60">데우스 보통 - 150만</option>
+<option value="3000000" data-ode="120">데우스 보통 - 300만</option>
 <option value="1800000" data-ode="60">데우스 어려움 - 180만</option>
 <option value="3600000" data-ode="120">데우스 어려움 - 360만</option>
-<option value="1005000" data-ode="40">타데바 보통 - 100.5만</option>
-<option value="2010000" data-ode="80">타데바 보통 - 201만</option>
+<option value="1500000" data-ode="60">타데바 보통 - 150만</option>
+<option value="3000000" data-ode="120">타데바 보통 - 300만</option>
 <option value="1800000" data-ode="60">타데바 어려움 - 180만</option>
 <option value="3600000" data-ode="120">타데바 어려움 - 360만</option>
-<option value="810000" data-ode="40">푸섬, 환영 보통 - 81만</option>
-<option value="2010000" data-ode="80">푸섬, 환영 어려움 - 201만</option>
-<option value="855000" data-ode="40">노이란 1단 - 85.5만</option>
-<option value="1710000" data-ode="80">노이란 1단 - 171만</option>
-<option value="1005000" data-ode="40">노이란 2단 - 100.5만</option>
-<option value="2010000" data-ode="80">노이란 2단 - 201만</option>
-<option value="1200000" data-ode="40">노이란 3단 - 120만</option>
-<option value="2400000" data-ode="80">노이란 3단 - 240만</option>
-<option value="2100000" data-ode="60">노이란 4단 - 210만</option>
-<option value="4200000" data-ode="120">노이란 4단 - 420만</option>
-<option value="855000" data-ode="40">심연의 뿔 암굴 1단 - 85.5만</option>
-<option value="1710000" data-ode="80">심연의 뿔 암굴 1단 - 171만</option>
-<option value="1005000" data-ode="40">심연의 뿔 암굴 2단 - 100.5만</option>
-<option value="2010000" data-ode="80">심연의 뿔 암굴 2단 - 201만</option>
-<option value="1200000" data-ode="40">심연의 뿔 암굴 3단 - 120만</option>
-<option value="2400000" data-ode="80">심연의 뿔 암굴 3단 - 240만</option>
-<option value="2100000" data-ode="60">심연의 뿔 암굴 4단 - 210만</option>
-<option value="4200000" data-ode="120">심연의 뿔 암굴 4단 - 420만</option>
-<option value="750000" data-ode="40">붉은 연심의 거울 1단 - 75만</option>
-<option value="1500000" data-ode="80">붉은 연심의 거울 1단 - 150만</option>
-<option value="855000" data-ode="40">붉은 연심의 거울 2단 - 85.5만</option>
-<option value="1710000" data-ode="80">붉은 연심의 거울 2단 - 171만</option>
-<option value="1005000" data-ode="40">붉은 연심의 거울 3단 - 100.5만</option>
-<option value="2010000" data-ode="80">붉은 연심의 거울 3단 - 201만</option>
-<option value="1200000" data-ode="40">붉은 연심의 거울 4단 - 120만</option>
-<option value="2400000" data-ode="80">붉은 연심의 거울 4단 - 240만</option>
-<option value="5000000" data-ode="80">비탄의 설원 쉬움 - 500만</option>
-<option value="10000000" data-ode="160">비탄의 설원 쉬움 - 1000만</option>
-<option value="7000000" data-ode="80">비탄의 설원 보통 - 700만</option>
-<option value="14000000" data-ode="160">비탄의 설원 보통 - 1400만</option>
-<option value="8000000" data-ode="80">비탄의 설원 어려움 - 800만</option>
-<option value="16000000" data-ode="160">비탄의 설원 어려움 - 1600만</option>
-<option value="10000000" data-ode="160">무스펠 보통 - 1000만</option>
-<option value="12000000" data-ode="160">무스펠 어려움 - 1200만</option>
+<option value="1200000" data-ode="60">푸른 숨의 섬 - 120만</option>
+<option value="2400000" data-ode="120">푸른 숨의 섬 - 240만</option>
+<option value="900000" data-ode="60">무의 요람 - 90만</option>
+<option value="1800000" data-ode="120">무의 요람 - 180만</option>
+<option value="765000" data-ode="60">불의 신전 - 76.5만</option>
+<option value="1530000" data-ode="120">불의 신전 - 153만</option>
+<option value="600000" data-ode="60">우루구구 협곡 - 60만</option>
+<option value="1200000" data-ode="120">우루구구 협곡 - 120만</option>
+<option value="450000" data-ode="60">드라웁니르 - 45만</option>
+<option value="900000" data-ode="120">드라웁니르 - 90만</option>
+<option value="4800000" data-ode="80">에라쿠스 유적 1단 - 480만</option>
+<option value="9600000" data-ode="160">에라쿠스 유적 1단 - 960만</option>
+<option value="5300000" data-ode="80">에라쿠스 유적 2단 - 530만</option>
+<option value="10600000" data-ode="160">에라쿠스 유적 2단 - 1060만</option>
+<option value="5800000" data-ode="80">에라쿠스 유적 3단 - 580만</option>
+<option value="11600000" data-ode="160">에라쿠스 유적 3단 - 1160만</option>
+<option value="2000000" data-ode="80">노이란 1단 - 200만</option>
+<option value="4000000" data-ode="160">노이란 1단 - 400만</option>
+<option value="2400000" data-ode="80">노이란 2단 - 240만</option>
+<option value="4800000" data-ode="160">노이란 2단 - 480만</option>
+<option value="2800000" data-ode="80">노이란 3단 - 280만</option>
+<option value="5600000" data-ode="160">노이란 3단 - 560만</option>
+<option value="400000" data-ode="60">가라앉은 신전 1단 - 40만</option>
+<option value="800000" data-ode="120">가라앉은 신전 1단 - 80만</option>
+<option value="600000" data-ode="60">가라앉은 신전 2단 - 60만</option>
+<option value="1200000" data-ode="120">가라앉은 신전 2단 - 120만</option>
+<option value="900000" data-ode="60">가라앉은 신전 3단 - 90만</option>
+<option value="1800000" data-ode="120">가라앉은 신전 3단 - 180만</option>
+<option value="1200000" data-ode="60">가라앉은 신전 4단 - 120만</option>
+<option value="2400000" data-ode="120">가라앉은 신전 4단 - 240만</option>
+<option value="5000000" data-ode="0">비탄의 설원 쉬움 - 500만</option>
+<option value="10000000" data-ode="0">비탄의 설원 쉬움 (큐브 2회) - 1000만</option>
+<option value="7000000" data-ode="0">비탄의 설원 보통 - 700만</option>
+<option value="14000000" data-ode="0">비탄의 설원 보통 (큐브 2회) - 1400만</option>
+<option value="8000000" data-ode="0">비탄의 설원 어려움 - 800만</option>
+<option value="16000000" data-ode="0">비탄의 설원 어려움 (큐브 2회) - 1600만</option>
+<option value="3500000" data-ode="0">무스펠 쉬움 - 350만</option>
+<option value="7000000" data-ode="0">무스펠 쉬움 (큐브 2회) - 700만</option>
+<option value="5000000" data-ode="0">무스펠 보통 - 500만</option>
+<option value="10000000" data-ode="0">무스펠 보통 (큐브 2회) - 1000만</option>
+<option value="6000000" data-ode="0">무스펠 어려움 - 600만</option>
+<option value="12000000" data-ode="0">무스펠 어려움 (큐브 2회) - 1200만</option>
+<option value="4000000" data-ode="0">침식의 정화소 - 400만</option>
+<option value="8000000" data-ode="0">침식의 정화소 (큐브 2회) - 800만</option>
+<option value="2000000" data-ode="0">심연의 재련: 루드라 - 200만</option>
+<option value="4000000" data-ode="0">심연의 재련: 루드라 (큐브 2회) - 400만</option>
+
 </select></div>
 <div>
   <label>총 버스비</label>
@@ -1718,7 +1754,7 @@ main.wrap{
 <p>
   아이온2 원정과 초월 던전의 기본 획득 키나와 소비 오드를 기준으로
   던전별 파밍 효율을 비교할 수 있습니다.
-  데우스, 노이란 등 신규 던전도 BUSON2의 던전 데이터와 계산기를 통해
+  광신의 우루구구 협곡, 에라쿠스 유적 등 신규 던전도 BUSON2의 던전 데이터와 계산기를 통해
   키나 수익과 오드 효율을 확인할 수 있습니다.
 </p>
 </div>
@@ -5054,7 +5090,7 @@ const isSanctuary=$('#d_content_type')?.value==='sanctuary';
  const avg=runs?total/runs:0,perOde=ode?avg/ode:0,hour=mins?avg*60/mins:0;
  $('#d_avg').textContent=money(avg);$('#d_avg_short').textContent=short(avg);
  $('#d_total').textContent=money(total);$('#d_total_short').textContent=short(total);
- $('#d_perOde').textContent=money(perOde);
+ $('#d_perOde').textContent=ode?money(perOde):'오드 소모 없음';
  $('#d_hour').textContent=money(hour);$('#d_hour_short').textContent=short(hour)+'/시간';
  $('#d_paidRuns').textContent=nf(paidPassengers)+' 명';
  $('#d_fareTotal').textContent=money(netFareTotal);
@@ -5168,21 +5204,21 @@ function calcSimple(p){
    <div class="metric"><div class="k">버스 총 지출</div><div class="v">${money(busSpend)}</div><div class="s">${x.runs}판 × ${money(x.cost)}</div></div>
    <div class="metric"><div class="k">같은 던전 본부 총 순수익</div><div class="v">${money(mainTotalForSameRuns)}</div><div class="s">${x.runs}판 · 버스비 지출 0 기준</div></div>
    <div class="metric"><div class="k">본부 대비 손익</div><div class="v ${diff>0?'spec-bad':diff<0?'spec-ok':''}">${diff>0?'- ':diff<0?'+ ':''}${money(Math.abs(diff))}</div><div class="s">${diff>0?'같은 던전을 본부로 돌았을 때보다 손해':diff<0?'같은 던전을 본부로 돌았을 때보다 이득':'본부와 동일'}</div></div>
-   <div class="metric"><div class="k">같은 던전 오드 기준</div><div class="v">${nf(sameDungeonOde)} 오드</div><div class="s">부캐 버스에서 선택한 던전 기준</div></div>`;
+   <div class="metric"><div class="k">같은 던전 오드 기준</div><div class="v">${sameDungeonOde?nf(sameDungeonOde)+' 오드':'오드 소모 없음'}</div><div class="s">부캐 버스에서 선택한 던전 기준</div></div>`;
  }
- $('#'+p+'_metrics').innerHTML=`<div class="metric"><div class="k">한 판 순수익</div><div class="v green">${money(x.net)}</div><div class="s">${short(x.net)}</div></div><div class="metric"><div class="k">오드 1당 순수익</div><div class="v">${money(x.perOde)}</div><div class="s">오드 효율</div></div><div class="metric"><div class="k">시간당 순수익</div><div class="v gold">${money(x.hour)}</div><div class="s">${short(x.hour)}/시간</div></div><div class="metric"><div class="k">${x.runs}판 총 순수익</div><div class="v">${money(x.total)}</div><div class="s">${short(x.total)}</div></div><div class="metric"><div class="k">보유 오드로 가능한 판수</div><div class="v">${nf(x.possible)} 판</div><div class="s">오드 ${nf(x.owned)}</div></div><div class="metric"><div class="k">보유 오드 예상 순수익</div><div class="v">${money(x.possibleProfit)}</div><div class="s">${short(x.possibleProfit)}</div></div>${extra}`
+ $('#'+p+'_metrics').innerHTML=`<div class="metric"><div class="k">한 판 순수익</div><div class="v green">${money(x.net)}</div><div class="s">${short(x.net)}</div></div><div class="metric"><div class="k">오드 1당 순수익</div><div class="v">${x.ode?money(x.perOde):'오드 소모 없음'}</div><div class="s">오드 효율</div></div><div class="metric"><div class="k">시간당 순수익</div><div class="v gold">${money(x.hour)}</div><div class="s">${short(x.hour)}/시간</div></div><div class="metric"><div class="k">${x.runs}판 총 순수익</div><div class="v">${money(x.total)}</div><div class="s">${short(x.total)}</div></div><div class="metric"><div class="k">보유 오드로 가능한 판수</div><div class="v">${x.ode?nf(x.possible)+' 판':'오드 소모 없음'}</div><div class="s">오드 ${nf(x.owned)}</div></div><div class="metric"><div class="k">보유 오드 예상 순수익</div><div class="v">${x.ode?money(x.possibleProfit):'-'}</div><div class="s">${x.ode?short(x.possibleProfit):'오드를 쓰지 않는 던전'}</div></div>${extra}`
 }
 
 function fieldsFor(tab){
  if(tab==='driver'){
-const arr=['d_content_type','d_income','d_ode','d_minutes','d_fare','d_fare_runs','d_passengers','d_driverCount','d_myDriver'];
+const arr=['d_content_type','d_dungeon','d_income','d_ode','d_minutes','d_fare','d_fare_runs','d_passengers','d_driverCount','d_myDriver'];
    if(Number($('#d_driverCount').value)===2){
      arr.push('d_block1','d_block2');
    }
    return arr;
  }
  if(tab==='main')return['m_content_type','m_income','m_cost','m_ode','m_minutes','m_runs','m_ownedOde'];
- return['s_content_type','s_income','s_cost','s_ode','s_minutes','s_runs','s_ownedOde'];
+ return['s_content_type','s_dungeon','s_income','s_cost','s_ode','s_minutes','s_runs','s_ownedOde'];
 }
   /* ===== 손님 수금 문구 저장 / 복원 ===== */
 function captureFareCopyRows(){
@@ -5235,9 +5271,10 @@ function loadTab(tab){try{const raw=localStorage.getItem('buson2-v5-'+tab),msg=$
      renderDrivers(true);
      Object.entries(d).forEach(([id,v])=>{if($('#'+id))$('#'+id).value=v});
    }
+   restoreIncome('d',d);
    syncDriverPartySettings();
    calcDriver();
- }else{Object.entries(d).forEach(([id,v])=>{if($('#'+id))$('#'+id).value=v});calcSimple(tab==='main'?'m':'s')}
+ }else{Object.entries(d).forEach(([id,v])=>{if($('#'+id))$('#'+id).value=v});if(tab!=='main')restoreIncome('s',d);calcSimple(tab==='main'?'m':'s')}
  document.querySelectorAll('.money').forEach(formatMoneyInput);msg.textContent='✓ 저장된 설정을 불러왔습니다.';setTimeout(()=>msg.textContent='',3000)}catch(e){$('#msg_'+tab).textContent='불러오기에 실패했습니다.'}}
 
 const TAB_SLOT_COUNT=5;
@@ -5295,6 +5332,7 @@ function applyTabSlotSettings(tab,data){
    syncDriverPartySettings();renderDrivers(false);
    Object.entries(data).forEach(([id,value])=>{if($('#'+id))$('#'+id).value=value});
    if(Number($('#d_driverCount').value)===2){renderDrivers(true);Object.entries(data).forEach(([id,value])=>{if($('#'+id))$('#'+id).value=value})}
+restoreIncome('d',data);
 syncDriverPartySettings();
 syncSanctuaryRunLock();
 calcDriver();
@@ -5306,6 +5344,7 @@ if(data.fareCopyRows){
    const prefix=tab==='main'?'m':'s';
    if(data[prefix+'_content_type']){$('#'+prefix+'_content_type').value=data[prefix+'_content_type'];updateIncomeOptions(prefix)}
    Object.entries(data).forEach(([id,value])=>{if($('#'+id))$('#'+id).value=value});
+   restoreIncome(prefix,data);
    calcSimple(prefix);
  }
  document.querySelectorAll('.money').forEach(formatMoneyInput);
@@ -5498,7 +5537,7 @@ function buildCompare(){
         </td>
 
         <td class="${invalidOde?'compare-muted':''}">
-          ${invalidOde?'-':`${nf(x.ode)} 오드`}
+          ${invalidOde?'오드 소모 없음':`${nf(x.ode)} 오드`}
         </td>
 
         <td class="${invalidOde?'compare-muted':''}">
@@ -6600,51 +6639,46 @@ function migrateOldSpecSave(){
 }
 
 
+/* 큐브 1회 기준. 보상: NC 확률 정보 '오드 에너지 큐브'(2026-12-09 갱신), 오드: 11/11·12/9 업데이트 노트, bound=각인 키나 */
 const DUNGEONS=[
- {id:'tadeba-n-40',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'보통',reward:1005000,ode:40,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
- {id:'tadeba-n-80',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'보통',reward:2010000,ode:80,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
- {id:'tadeba-h-60',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'어려움',reward:1800000,ode:60,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
- {id:'tadeba-h-120',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'어려움',reward:3600000,ode:120,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
- {id:'pusum-n-40',group:'푸섬',contentType:'expedition',name:'푸른 숨의 섬',difficulty:'보통',reward:810000,ode:40,source:'official',entryLevel:45,itemLevel:3000,extra:''},
- {id:'pusum-h-80b',group:'푸섬',contentType:'expedition',name:'푸른 숨의 섬',difficulty:'어려움',reward:2010000,ode:80,source:'buson2',entryLevel:45,itemLevel:3500,extra:''},
- {id:'hall-n-40',group:'환영',contentType:'expedition',name:'환영의 회랑',difficulty:'보통',reward:810000,ode:40,source:'official',entryLevel:45,itemLevel:3000,extra:''},
- {id:'hall-h-80b',group:'환영',contentType:'expedition',name:'환영의 회랑',difficulty:'어려움',reward:2010000,ode:80,source:'buson2',entryLevel:45,itemLevel:3500,extra:''},
- {id:'redmirror-1-40',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'1단',reward:750000,ode:40,source:'buson2',entryLevel:50,itemLevel:3200,extra:''},
- {id:'redmirror-1-80',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'1단',reward:1500000,ode:80,source:'buson2',entryLevel:50,itemLevel:3200,extra:''},
- {id:'redmirror-2-40',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'2단',reward:855000,ode:40,source:'buson2',entryLevel:50,itemLevel:3500,extra:''},
- {id:'redmirror-2-80',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'2단',reward:1710000,ode:80,source:'buson2',entryLevel:50,itemLevel:3500,extra:''},
- {id:'redmirror-3-40',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'3단',reward:1005000,ode:40,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
- {id:'redmirror-3-80',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'3단',reward:2010000,ode:80,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
- {id:'redmirror-4-40',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'4단',reward:1200000,ode:40,source:'buson2',entryLevel:50,itemLevel:4000,extra:''},
- {id:'redmirror-4-80',group:'연심',contentType:'transcendence',name:'붉은 연심의 거울',difficulty:'4단',reward:2400000,ode:80,source:'buson2',entryLevel:50,itemLevel:4000,extra:''},
- {id:'abyss-horn-1-40',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'1단',reward:855000,ode:40,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
- {id:'abyss-horn-1-80',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'1단',reward:1710000,ode:80,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
- {id:'abyss-horn-2-40',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'2단',reward:1005000,ode:40,source:'buson2',entryLevel:50,itemLevel:4100,extra:''},
- {id:'abyss-horn-2-80',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'2단',reward:2010000,ode:80,source:'buson2',entryLevel:50,itemLevel:4100,extra:''},
- {id:'abyss-horn-3-40',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'3단',reward:1200000,ode:40,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
- {id:'abyss-horn-3-80',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'3단',reward:2400000,ode:80,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
- {id:'abyss-horn-4-40',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'4단',reward:2100000,ode:60,source:'buson2',entryLevel:50,itemLevel:4800,extra:''},
- {id:'abyss-horn-4-80',group:'암굴',contentType:'other',name:'심연의 뿔 암굴',difficulty:'4단',reward:4200000,ode:120,source:'buson2',entryLevel:50,itemLevel:4800,extra:''},
-  {id:'deus-n-40',group:'데우스',contentType:'expedition',name:'데우스',difficulty:'보통',reward:1005000,ode:40,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
-{id:'deus-n-80',group:'데우스',contentType:'expedition',name:'데우스',difficulty:'보통',reward:2010000,ode:80,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
-{id:'deus-h-60',group:'데우스',contentType:'expedition',name:'데우스',difficulty:'어려움',reward:1800000,ode:60,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
-{id:'deus-h-120',group:'데우스',contentType:'expedition',name:'데우스',difficulty:'어려움',reward:3600000,ode:120,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
-{id:'noiran-1-40',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'1단',reward:855000,ode:40,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
-{id:'noiran-1-80',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'1단',reward:1710000,ode:80,source:'buson2',entryLevel:50,itemLevel:3800,extra:''},
-{id:'noiran-2-40',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'2단',reward:1005000,ode:40,source:'buson2',entryLevel:50,itemLevel:4100,extra:''},
-{id:'noiran-2-80',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'2단',reward:2010000,ode:80,source:'buson2',entryLevel:50,itemLevel:4100,extra:''},
-{id:'noiran-3-40',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'3단',reward:1200000,ode:40,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
-{id:'noiran-3-80',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'3단',reward:2400000,ode:80,source:'buson2',entryLevel:50,itemLevel:4500,extra:''},
-{id:'noiran-4-60',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'4단',reward:2100000,ode:60,source:'buson2',entryLevel:50,itemLevel:4800,extra:''},
-{id:'noiran-4-120',group:'노이란',contentType:'transcendence',name:'노이란',difficulty:'4단',reward:4200000,ode:120,source:'buson2',entryLevel:50,itemLevel:4800,extra:''}
+  {id:'fanatic-n',group:'광신',contentType:'expedition',name:'광신의 우루구구 협곡',difficulty:'보통',reward:2100000,ode:60,bound:0,source:'official',entryLevel:55,cp:'800K',extra:''},
+  {id:'fanatic-h',group:'광신',contentType:'expedition',name:'광신의 우루구구 협곡',difficulty:'어려움',reward:2400000,ode:60,bound:0,source:'official',entryLevel:55,cp:'1.0M',extra:''},
+  {id:'deus-n-40',group:'데우스',contentType:'expedition',name:'잠식된 데우스 연구기지',difficulty:'보통',reward:1500000,ode:60,bound:750000,source:'official',entryLevel:50,cp:'',extra:''},
+  {id:'deus-h-60',group:'데우스',contentType:'expedition',name:'잠식된 데우스 연구기지',difficulty:'어려움',reward:1800000,ode:60,bound:900000,source:'official',entryLevel:50,cp:'',extra:''},
+  {id:'tadeba-n-40',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'보통',reward:1500000,ode:60,bound:750000,source:'official',entryLevel:50,cp:'',extra:''},
+  {id:'tadeba-h-60',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'어려움',reward:1800000,ode:60,bound:900000,source:'official',entryLevel:50,cp:'',extra:''},
+  {id:'pusum-n-40',group:'푸섬',contentType:'expedition',name:'푸른 숨의 섬',difficulty:'보통',reward:1200000,ode:60,bound:1200000,source:'official',entryLevel:45,cp:'',extra:''},
+  {id:'cradle-n',group:'무의 요람',contentType:'expedition',name:'무의 요람',difficulty:'보통',reward:900000,ode:60,bound:900000,source:'official',entryLevel:0,cp:'',extra:''},
+  {id:'fire-n',group:'불의 신전',contentType:'expedition',name:'불의 신전',difficulty:'보통',reward:765000,ode:60,bound:765000,source:'official',entryLevel:0,cp:'',extra:''},
+  {id:'urugugu-n',group:'우루구구',contentType:'expedition',name:'우루구구 협곡',difficulty:'보통',reward:600000,ode:60,bound:600000,source:'official',entryLevel:0,cp:'',extra:''},
+  {id:'draupnir-n',group:'드라웁니르',contentType:'expedition',name:'드라웁니르',difficulty:'보통',reward:450000,ode:60,bound:450000,source:'official',entryLevel:0,cp:'',extra:''},
+  {id:'erakus-1',group:'에라쿠스',contentType:'transcendence',name:'에라쿠스 유적',difficulty:'1단',reward:4800000,ode:80,bound:0,source:'official',entryLevel:55,cp:'800K',extra:''},
+  {id:'erakus-2',group:'에라쿠스',contentType:'transcendence',name:'에라쿠스 유적',difficulty:'2단',reward:5300000,ode:80,bound:0,source:'official',entryLevel:55,cp:'1.0M',extra:''},
+  {id:'erakus-3',group:'에라쿠스',contentType:'transcendence',name:'에라쿠스 유적',difficulty:'3단',reward:5800000,ode:80,bound:0,source:'official',entryLevel:55,cp:'1.2M',extra:''},
+  {id:'noiran-1-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'1단',reward:2000000,ode:80,bound:1000000,source:'official',entryLevel:50,cp:'',extra:''},
+  {id:'noiran-2-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'2단',reward:2400000,ode:80,bound:1200000,source:'official',entryLevel:50,cp:'',extra:''},
+  {id:'noiran-3-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'3단',reward:2800000,ode:80,bound:1400000,source:'official',entryLevel:50,cp:'600K',extra:''},
+  {id:'sunken-1',group:'가라앉은 신전',contentType:'transcendence',name:'가라앉은 생명의 신전',difficulty:'1단',reward:400000,ode:60,bound:400000,source:'official',entryLevel:45,cp:'100K',extra:''},
+  {id:'sunken-2',group:'가라앉은 신전',contentType:'transcendence',name:'가라앉은 생명의 신전',difficulty:'2단',reward:600000,ode:60,bound:600000,source:'official',entryLevel:45,cp:'200K',extra:''},
+  {id:'sunken-3',group:'가라앉은 신전',contentType:'transcendence',name:'가라앉은 생명의 신전',difficulty:'3단',reward:900000,ode:60,bound:900000,source:'official',entryLevel:45,cp:'280K',extra:''},
+  {id:'sunken-4',group:'가라앉은 신전',contentType:'transcendence',name:'가라앉은 생명의 신전',difficulty:'4단',reward:1200000,ode:60,bound:1200000,source:'official',entryLevel:45,cp:'350K',extra:''},
+  {id:'bitan-e',group:'비탄의 설원',contentType:'sanctuary',name:'비탄의 설원',difficulty:'쉬움',reward:5000000,ode:0,bound:0,source:'official',entryLevel:0,cp:'700K',extra:''},
+  {id:'bitan-n',group:'비탄의 설원',contentType:'sanctuary',name:'비탄의 설원',difficulty:'보통',reward:7000000,ode:0,bound:0,source:'official',entryLevel:0,cp:'750K',extra:''},
+  {id:'bitan-h',group:'비탄의 설원',contentType:'sanctuary',name:'비탄의 설원',difficulty:'어려움',reward:8000000,ode:0,bound:0,source:'official',entryLevel:0,cp:'800K',extra:''},
+  {id:'muspel-e',group:'무스펠',contentType:'sanctuary',name:'무스펠의 성배',difficulty:'쉬움',reward:3500000,ode:0,bound:0,source:'official',entryLevel:0,cp:'380K',extra:''},
+  {id:'muspel-n',group:'무스펠',contentType:'sanctuary',name:'무스펠의 성배',difficulty:'보통',reward:5000000,ode:0,bound:0,source:'official',entryLevel:0,cp:'400K',extra:''},
+  {id:'muspel-h',group:'무스펠',contentType:'sanctuary',name:'무스펠의 성배',difficulty:'어려움',reward:6000000,ode:0,bound:0,source:'official',entryLevel:0,cp:'450K',extra:''},
+  {id:'purify-n',group:'침식의 정화소',contentType:'sanctuary',name:'침식의 정화소',difficulty:'보통',reward:4000000,ode:0,bound:4000000,source:'official',entryLevel:0,cp:'200K',extra:''},
+  {id:'rudra-n',group:'루드라',contentType:'sanctuary',name:'심연의 재련: 루드라',difficulty:'보통',reward:2000000,ode:0,bound:2000000,source:'official',entryLevel:0,cp:'150K',extra:''}
 ];
 
 
 const CONTENT_DUNGEON_GROUPS={
-  expedition:['푸섬','환영','타데바','데우스'],
-transcendence:['연심','암굴','노이란'],
-  sanctuary:['무스펠','비탄의 설원']
+  expedition:['광신','데우스','타데바','푸섬','무의 요람','불의 신전','우루구구','드라웁니르'],
+  transcendence:['에라쿠스','노이란','가라앉은 신전'],
+  sanctuary:['비탄의 설원','무스펠','침식의 정화소','루드라']
 };
+
 
 const CONTENT_LABELS={
   expedition:'원정',
@@ -6682,9 +6716,21 @@ const INCOME_OPTION_CACHE={};
 /* 던전 선택 + 소비 오드 → 한 판 기본 키나 자동 결정
    (실제 계산은 숨겨진 *_income 선택값을 그대로 사용) */
 function incomeDungeonName(t){ return String(t||'').split(' - ')[0].trim(); }
+function restoreIncome(prefix,data){
+  const inc=$('#'+prefix+'_income'); if(!inc||!inc.options.length) return;
+  const opts=[...inc.options], n=data[prefix+'_dungeon']||'', v=String(data[prefix+'_income']??''), o=String(data[prefix+'_ode']??'');
+  // 2026-12-13 이전에 저장된 값(던전 이름 없음)은 같은 던전의 새 수치로 연결
+  const LEGACY={expedition:{1005000:'데우스 보통',2010000:'데우스 보통',810000:'푸른 숨의 섬'},transcendence:{750000:'노이란 1단',1500000:'노이란 1단',855000:'노이란 1단',1710000:'노이란 1단',1005000:'노이란 2단',2010000:'노이란 2단',1200000:'노이란 3단',2400000:'노이란 3단',2100000:'노이란 3단',4200000:'노이란 3단'}};
+  const want=n||(LEGACY[$('#'+prefix+'_content_type')?.value]||{})[v]||'';
+  const named=want?opts.filter(x=>incomeDungeonName(x.textContent)===want):[];
+  const pick=named.find(x=>x.value===v)||named.find(x=>x.dataset.ode===o)||named[0]
+    ||opts.find(x=>x.value===v&&x.dataset.ode===o)||opts.find(x=>x.value===v)||opts[0];
+  inc.selectedIndex=opts.indexOf(pick);
+}
 function dgSync(prefix){
   const inc=$('#'+prefix+'_income'), dg=$('#'+prefix+'_dungeon'), ode=$('#'+prefix+'_ode'), view=$('#'+prefix+'_income_view');
   if(!inc||!dg||!ode) return;
+  if(inc.selectedIndex<0&&inc.options.length) inc.selectedIndex=0;
   const opts=[...inc.options], cur=inc.options[inc.selectedIndex]; if(!cur) return;
   const names=[...new Set(opts.map(o=>incomeDungeonName(o.textContent)))];
   const sig=names.join('|');
@@ -6713,15 +6759,9 @@ document.addEventListener('change',e=>{
 
 function incomeOptionType(label){
   const t=String(label||'');
-  if(t.includes('타데바')||t.includes('푸섬')||t.includes('환영')||t.includes('데우스')){
-    return 'expedition';
-  }
-if(t.includes('연심')||t.includes('암굴')||t.includes('노이란')){
-  return 'transcendence';
-}
-  if(t.includes('무스펠')||t.includes('비탄')){
-    return 'sanctuary';
-  }
+  if(/무스펠|비탄|정화소|루드라/.test(t)) return 'sanctuary';
+  if(/에라쿠스|노이란|가라앉은/.test(t)) return 'transcendence';
+  if(/우루구구|데우스|타데바|푸른 숨|무의 요람|불의 신전|드라웁니르/.test(t)) return 'expedition';
   return 'other';
 }
 
@@ -6802,13 +6842,14 @@ function renderDungeonDB(){
  const filter=$('#dg_filter')?.value||'all';
  const sort=$('#dg_sort')?.value||'kina';
  const defaultMins=Math.max(1,val('dg_minutes')||7);
+ const cube=Number($('#dg_cube')?.value)||1;
  let items=DUNGEONS
    .filter(x=>x.contentType===contentType)
    .filter(x=>filter==='all'||x.group===filter)
    .map(x=>{
    const saved=getDungeonSaved(x.id);
    const mins=Math.max(1,Number(saved.minutes||defaultMins));
-   return {...x,minutes:mins,note:saved.note||'',perOde:x.ode?x.reward/x.ode:0,perHour:x.reward*60/mins};
+   return {...x,reward:x.reward*cube,ode:x.ode*cube,bound:x.bound*cube,minutes:mins,note:saved.note||'',perOde:x.ode?x.reward/x.ode:0,perHour:x.reward*cube*60/mins};
  });
  if(sort==='ode')items.sort((a,b)=>b.perOde-a.perOde);
  else if(sort==='hour')items.sort((a,b)=>b.perHour-a.perHour);
@@ -6821,16 +6862,16 @@ function renderDungeonDB(){
  if(!items.length){grid.innerHTML='<div class="dungeon-empty">조건에 맞는 던전이 없습니다.</div>';return}
  grid.innerHTML=items.map(x=>{
    const best=[];
-   if(x.perOde===maxOde)best.push('오드 효율 최고');
+   if(maxOde>0&&x.perOde===maxOde)best.push('오드 효율 최고');
    if(x.perHour===maxHour)best.push('시간당 최고');
    const badge=x.source==='official'?'<span class="source-badge">공식 확인</span>':'<span class="source-badge user">BUSON2 설정값</span>';
    return `<div class="dungeon-card">
      <h3>${escapeHtml(x.name)} · ${escapeHtml(x.difficulty)} ${badge}</h3>
-     <div class="dungeon-tags"><span class="dungeon-tag">${escapeHtml(x.group)}</span><span class="dungeon-tag">입장 Lv.${x.entryLevel}</span><span class="dungeon-tag">아이템 Lv.${escapeHtml(x.itemLevel)}</span></div>
+     <div class="dungeon-tags"><span class="dungeon-tag">${escapeHtml(x.group)}</span>${x.entryLevel?`<span class="dungeon-tag">입장 Lv.${x.entryLevel}</span>`:''}${x.cp?`<span class="dungeon-tag">전투력 ${escapeHtml(x.cp)}</span>`:''}<span class="dungeon-tag">${x.bound===0?'비각인 키나':x.bound===x.reward?'각인 키나':'각인·비각인 반반'}</span></div>
      <div class="dungeon-stats">
        <div class="dungeon-stat"><div class="k">한 판 기본 키나</div><div class="v">${money(x.reward)}</div></div>
-       <div class="dungeon-stat"><div class="k">소비 오드</div><div class="v">${nf(x.ode)} 오드</div></div>
-       <div class="dungeon-stat"><div class="k">오드 1당 키나</div><div class="v">${money(x.perOde)}</div></div>
+       <div class="dungeon-stat"><div class="k">소비 오드</div><div class="v">${x.ode?nf(x.ode)+' 오드':'없음'}</div></div>
+       <div class="dungeon-stat"><div class="k">오드 1당 키나</div><div class="v">${x.ode?money(x.perOde):'오드 소모 없음'}</div></div>
        <div class="dungeon-stat"><div class="k">시간당 키나</div><div class="v">${money(x.perHour)}</div></div>
      </div>
      <div class="dungeon-extra">
@@ -6945,7 +6986,7 @@ SIM_IDS.forEach(id=>$('#'+id)?.addEventListener('input',calcSimulator));
 calcSpec();
 calcGearCompare();
 $('#cmp_ode_budget')?.addEventListener('input',buildCompare);
-$('#dg_type')?.addEventListener('change',()=>{updateDungeonFilterOptions();renderDungeonDB()});$('#dg_filter')?.addEventListener('change',renderDungeonDB);$('#dg_sort')?.addEventListener('change',renderDungeonDB);$('#dg_minutes')?.addEventListener('input',renderDungeonDB);initContentTypeSelectors();renderDungeonDB();syncDriverPartySettings();renderDrivers(false);syncOdeFromDungeon('d');syncOdeFromDungeon('s');calcDriver();calcSimple('s');buildCompare();
+$('#dg_type')?.addEventListener('change',()=>{updateDungeonFilterOptions();renderDungeonDB()});$('#dg_filter')?.addEventListener('change',renderDungeonDB);$('#dg_sort')?.addEventListener('change',renderDungeonDB);$('#dg_cube')?.addEventListener('change',renderDungeonDB);$('#dg_minutes')?.addEventListener('input',renderDungeonDB);initContentTypeSelectors();renderDungeonDB();syncDriverPartySettings();renderDrivers(false);syncOdeFromDungeon('d');syncOdeFromDungeon('s');calcDriver();calcSimple('s');buildCompare();
 loadOfficialNews();
 </script>
   <script>
@@ -7013,6 +7054,7 @@ function applySharedTabState(tab, data){
     const el=document.getElementById(id);
     if(el) el.value=v;
   });
+  restoreIncome(prefix,data);
 
   document.querySelectorAll('.money').forEach(formatMoneyInput);
 
