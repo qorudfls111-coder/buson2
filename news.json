@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 08:08 KST",
+  "updated_at": "2026-12-14 19:43 KST",
   "update": [
     {
       "title": "[안내] 12/9(수) 업데이트 노트",
@@ -151,6 +151,27 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] LGU+ 휴대폰 결제서비스 일시 중단 안내 (퍼플-PC)",
+      "date": "2026-12-14",
+      "time": "08:21",
+      "datetime": "2026-12-14 08:21",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1fa70c4e6662e14249ee17"
+    },
+    {
+      "title": "[안내] AION2 정기점검 사전 안내",
+      "date": "2026-12-14",
+      "time": "08:00",
+      "datetime": "2026-12-14 08:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1fa2001661b6444b4d88b6"
+    },
+    {
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [362차]",
+      "date": "2026-12-14",
+      "time": "05:00",
+      "datetime": "2026-12-14 05:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=677a6f181661b6444b4d88c7"
+    },
+    {
       "title": "[안내] 크리스마스 특집 라이브 방송 안내",
       "date": "2026-12-12",
       "time": "03:00",
@@ -247,27 +268,6 @@
       "time": "09:00",
       "datetime": "2026-12-04 09:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1281104acdd7e9ce42c1e5"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [357차]",
-      "date": "2026-12-02",
-      "time": "08:30",
-      "datetime": "2026-12-02 08:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0f4a68aeebab965ff06b3f"
-    },
-    {
-      "title": "[안내] 12/2(수) AION2 임시점검 안내 (완료)",
-      "date": "2026-12-02",
-      "time": "02:30",
-      "datetime": "2026-12-02 02:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0f89b02f6f863e479f6d8d"
-    },
-    {
-      "title": "[안내] 12월 1주차 알려진 이슈 및 조치 안내 (수정 12/3 14:32)",
-      "date": "2026-12-01",
-      "time": "22:40",
-      "datetime": "2026-12-01 22:40",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b0f51702f6f863e479f6cf5"
     }
   ],
   "cm": [
