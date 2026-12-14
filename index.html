@@ -339,6 +339,7 @@ main.wrap{
 <button class="tab" data-page="noticehub">공지</button>
 <button class="tab" data-page="dungeon" style="display:none">던전</button>
 <button class="tab" data-page="spec">스펙 계산기</button>
+<button class="tab" data-page="upgrade">스펙업 추천</button>
 <button class="tab" data-page="driver">버스 기사</button>
 <button class="tab" data-page="sub">부캐 버스</button>
 <button class="tab" data-page="compare" style="display:none">파밍 비교</button>
@@ -575,6 +576,14 @@ main.wrap{
 
         <div class="subhead">전투 환경 가정</div>
         <div class="fields">
+          <div style="grid-column:1/-1">
+            <div class="sp-mode" role="group" aria-label="콘텐츠 종류">
+              <button type="button" class="sp-mode-btn active" data-sp-mode="party" aria-pressed="true">👥 파티</button>
+              <button type="button" class="sp-mode-btn" data-sp-mode="solo" aria-pressed="false">🙋 1인 모드 · 악몽</button>
+            </div>
+            <input type="hidden" id="sp_mode" value="party">
+            <div class="sp-mode-note" id="sp_mode_note"></div>
+          </div>
           <div><label>일반 스킬 예상 치명타율 % <span class="muted">최대 80%</span></label><input id="sp_crit_rate" value="80"></div>
           <div><label>주 공격 방향</label>
             <select id="sp_direction">
@@ -1512,6 +1521,40 @@ main.wrap{
     </div>
   </div>
 </section>
+<section id="page-upgrade" class="hidden">
+  <div class="card">
+    <div class="head">
+      <h2>📈 다음 스펙업 추천</h2>
+      <p>캐릭터를 불러오면 장비마다 다음 강화·돌파 한 단계의 평균 비용과 예상 딜 상승을 계산해서, 같은 비용으로 딜이 많이 오르는 순서로 보여줍니다.</p>
+    </div>
+    <div class="body">
+      <div class="up-top">
+        <div class="cc-slot">
+          <div class="cc-slot-title">1. 캐릭터 불러오기</div>
+          <div class="cc-search"><select id="up_race" aria-label="종족"><option value="1">천족</option><option value="2">마족</option></select><input id="up_kw" placeholder="닉네임 (전체 서버 검색)" aria-label="캐릭터 닉네임" onkeydown="if(event.key==='Enter')upSearch()"><button type="button" onclick="upSearch()">검색</button></div>
+          <div class="cc-results" id="up_results"></div>
+          <div class="cc-picked" id="up_picked"><div class="cc-empty">캐릭터를 검색해서 고르세요.</div></div>
+        </div>
+        <div class="cc-slot">
+          <div class="cc-slot-title">2. 계산 기준</div>
+          <div class="up-fields">
+            <div class="wide"><label>내 스탯</label><select id="up_basis" onchange="upRender()"></select></div>
+            <div><label>돌파석(유일) 시세</label><input id="up_p_u" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
+            <div><label>돌파석(영웅) 시세</label><input id="up_p_e" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
+            <div><label>상급 돌파석 시세</label><input id="up_p_h" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
+            <div class="wide"><label>정렬</label><select id="up_sort" onchange="upRender()"><option value="per">비용 대비 딜 상승 순 (추천)</option><option value="gain">딜이 많이 오르는 순</option><option value="cost">평균 비용이 싼 순</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div id="up_out"></div>
+      <div class="note" style="margin-top:14px;">
+        <b>계산 방법</b>: 다음 단계의 능력치는 공식 캐릭터 정보에서 한 단계 올린 장비를 조회해 가져오고, 비용은 NC 공식 확률표(2026-12-09 갱신본)의 확률·실패 보정으로 구한 평균입니다. 예상 딜은 스펙 계산기와 같은 식이며, 주 공격 방향·치명타율·보스 저항·파티 버프·1인 모드는 스펙 계산기에서 고른 설정을 씁니다.
+        <br><b>들어가지 않는 것</b>: 관통·치명타·명중·봉혼석 추가 피해, 방어 능력치의 가치, 장비 교체·계승, 영혼 각인, 마석. 강화석과 각인 재료는 거래할 수 없어 개수만 보여주고 비용에는 넣지 않습니다.
+        <br><b>딱 한 단계만 비교합니다.</b> 지금 단계는 효율이 낮아도 그다음 돌파가 좋을 수 있으니, 강화가 덜 된 장비는 최대 강화 후의 돌파까지 같이 생각하세요.
+      </div>
+    </div>
+  </div>
+</section>
 <section id="page-charcmp" class="hidden">
   <div class="card">
     <div class="head">
@@ -1568,6 +1611,16 @@ main.wrap{
         현재 세팅의 효율을 비교할 수 있습니다.
       </p>
       <span class="buson-link purple">바로가기 →</span>
+    </a>
+
+    <a href="/upgrade/" class="buson-tool-card">
+      <div class="buson-icon icon-orange">📈</div>
+      <h3>아이온2 다음 스펙업 추천</h3>
+      <p>
+        닉네임만 넣으면 장비별 다음 강화·돌파 비용과 예상 딜을 계산해
+        같은 키나로 딜이 많이 오르는 순서를 보여줍니다.
+      </p>
+      <span class="buson-link orange">바로가기 →</span>
     </a>
 
     <a href="/driver/" class="buson-tool-card">
@@ -1703,6 +1756,15 @@ main.wrap{
   </p>
   <p>
     <a href="/spec/">아이온2 스펙 계산기 바로가기 →</a>
+  </p>
+
+  <h3>아이온2 다음 스펙업 추천</h3>
+  <p>
+    캐릭터를 불러와 장비마다 다음 강화·돌파 한 단계의 평균 비용과 예상 딜 상승을 계산하고,
+    비용 대비 딜이 많이 오르는 순서로 보여줍니다.
+  </p>
+  <p>
+    <a href="/upgrade/">아이온2 다음 스펙업 추천 바로가기 →</a>
   </p>
 
   <h3>아이온2 버스 수익 계산기</h3>
@@ -4303,6 +4365,43 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .rc-table .en-per{background:rgba(77,161,255,.06);color:#bcd6ff}
 .rc-table thead th.en-per{color:#7fc4ff}
 .en-ok{color:#8df0bd;font-weight:800}.en-fail{color:#ff8d8d;font-weight:800}
+/* ===== 다음 스펙업 추천 ===== */
+.up-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.up-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.up-fields .wide{grid-column:1/-1}
+.up-fields label{min-height:0}
+.up-base{margin-top:14px;padding:11px 13px;border:1px solid #29405d;border-radius:11px;background:#0b1625;color:#b8c8db;font-size:12.5px;line-height:1.7}
+.up-base b{color:#eef4ff}
+.up-warn{margin-top:10px;padding:10px 13px;border:1px solid #5b4a24;border-radius:11px;background:#1b160b;color:#ffd980;font-size:12.5px;line-height:1.6}
+.up-list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.up-row{display:grid;grid-template-columns:38px minmax(0,1.5fr) 92px minmax(0,1.25fr) 128px auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid #263043;border-radius:13px;background:#0d131c}
+.up-row.best{border-color:#39795a;background:linear-gradient(180deg,#12251c,#0d1813)}
+.up-rank{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#1a2537;color:#c9d6ea;font-weight:900;font-size:14px}
+.up-row.best .up-rank{background:#1f5a3d;color:#c9ffe2}
+.up-slot{font-size:11.5px;color:#8fa3c4;font-weight:700}
+.up-name{font-size:14.5px;font-weight:900;margin:1px 0 3px;overflow-wrap:anywhere}
+.up-step{font-size:12.5px;color:#dbe4f3}
+.up-step .tag{display:inline-block;margin-right:5px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;background:#16233a;border:1px solid #2c3a55;color:#9db8ff}
+.up-step .tag.brk{background:#2a1a10;border-color:#6a4426;color:#ffb98a}
+.up-step i{font-style:normal;color:#7f8ca3}
+.up-row small{display:block;font-size:11px;color:#8fa3c4;font-weight:700;margin-bottom:2px}
+.up-gain b{font-size:18px;color:#8df0bd}
+.up-cost b,.up-per b{font-size:14px;color:#eef4ff}
+.up-cost span{display:block;font-size:11.5px;color:#9fb0c7;line-height:1.55;margin-top:2px}
+.up-per b{color:#ffd980}
+.up-sim{padding:7px 10px;border:1px solid #365b8a;border-radius:8px;background:#132844;color:#9ec5ff;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+.up-more{margin-top:12px;border:1px solid #263043;border-radius:12px;background:#0d131c;padding:10px 14px}
+.up-more summary{cursor:pointer;font-size:13px;font-weight:800;color:#c9d6ea}
+.up-more ul{margin:9px 0 2px;padding-left:18px;color:#aab8cc;font-size:12.5px;line-height:1.8}
+.up-more li b{color:#e6ecf7}
+@media(max-width:980px){.up-row{grid-template-columns:38px minmax(0,1fr) auto}.up-cost{grid-column:2/-1}.up-per{grid-column:2/3}.up-sim{grid-column:3/4}}
+@media(max-width:860px){.up-top{grid-template-columns:1fr}}
+@media(max-width:560px){.up-fields{grid-template-columns:1fr}.up-row{gap:8px 10px;padding:11px 12px}.up-gain b{font-size:16px}}
+/* 스펙 계산기 파티 / 1인 모드 */
+.sp-mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sp-mode-btn{padding:11px 10px;border:1px solid #2c3a55;border-radius:10px;background:#0b1018;color:#aab5c7;font-weight:800;font-size:13.5px;cursor:pointer}
+.sp-mode-btn.active{border-color:#5574a7;background:#1d2940;color:#fff}
+.sp-mode-note{margin-top:7px;font-size:12px;line-height:1.65;color:#9fb0c7}
 @media(max-width:860px){.en-fields{grid-template-columns:1fr 1fr}}
 .ms-help{font-size:13px;color:#a9b6cc;margin:-2px 0 10px;line-height:1.6}
 .ms-table{border:1px solid #2c3a55;border-radius:12px;overflow:hidden}
@@ -5579,7 +5678,7 @@ async function loadOfficialNews(force=false){
 const SPEC_IDS=[
  'sp_attack_on','sp_destroy','sp_power','sp_weapon_min','sp_weapon_max','sp_atk_inc',
  'sp_dmg','sp_weapon','sp_critdmg','sp_front','sp_back','sp_smash','sp_perfect','sp_multihit','sp_pve','sp_boss',
- 'sp_crit_rate','sp_direction','sp_fb_rate','sp_smash_resist','sp_party_healer','sp_party_dmg','sp_target_crit_resist','sp_target_dmg_resist','sp_target_critdmg_resist','sp_target_perfect_resist','sp_guaranteed_crit_share'
+ 'sp_mode','sp_crit_rate','sp_direction','sp_fb_rate','sp_smash_resist','sp_party_healer','sp_party_dmg','sp_target_crit_resist','sp_target_dmg_resist','sp_target_critdmg_resist','sp_target_perfect_resist','sp_guaranteed_crit_share'
 ];
 const SIM_IDS=['sim_attack','sim_weapon','sim_dmg','sim_critdmg','sim_fb','sim_smash'];
 // 파티 버프 (9/27 인게임 툴팁 + 11/11 공식 업데이트 노트의 변화량)
@@ -5613,6 +5712,8 @@ function specMigrate(d){
  // 돌파 부위 수 입력칸은 없어졌다 (돌파 효과가 스탯창 피해 증폭으로 이동)
  ['sp_break','sp_break5','sp_break4','sp_break3','sp_break2','sp_break1'].forEach(k=>{delete d[k]});
  if('sp_attack_on' in d&&!('sp_atk_inc' in d))d.sp_atk_inc='12';
+ // 1인 모드 버튼이 생기기 전 저장값은 파티 기준
+ if('sp_attack_on' in d&&d.sp_mode!=='solo')d.sp_mode='party';
  return d;
 }
 
@@ -5631,6 +5732,7 @@ perfect:sv('sp_perfect'),
 multihit:sv('sp_multihit'),
 pve:sv('sp_pve'),
 boss:sv('sp_boss'),
+  solo:$('#sp_mode')?.value==='solo',
   critRate:clamp(sv('sp_crit_rate'),0,80), direction:($('#sp_direction')?.value||'back'), fbRate:clamp(sv('sp_fb_rate'),0,100),
   smashResist:clamp(sv('sp_smash_resist'),0,100),
   partySmash:healer.smash, partyDmg:healer.dmg+sv('sp_party_dmg'),
@@ -5765,6 +5867,33 @@ const maxDelta=extraMaxAttack*wornInc*buffScale*maxWeight*weaponMul;
    coreAttack,effectiveAttack,additionalDelta,maxDelta,perfect
  };
 }
+// 1인 모드(11/25)와 악몽(12/2): 후방 피해 증폭의 50%가 전방 피해 증폭에 더해진다
+function specFrontAmp(s){return s.front+(s.solo?s.back*0.5:0)}
+let SP_MODE_PREV=null;
+function spSetMode(mode){
+ const now=$('#sp_mode').value==='solo'?'solo':'party';
+ if(mode===now)return;
+ const ids=['sp_direction','sp_party_healer','sp_party_dmg'];
+ if(mode==='solo'){
+  // 혼자 들어가므로 전방 기준·파티 버프 없음으로 바꾸고, 파티로 돌아오면 되돌린다
+  SP_MODE_PREV=Object.fromEntries(ids.map(id=>[id,$('#'+id).value]));
+  $('#sp_direction').value='front';$('#sp_party_healer').value='none';$('#sp_party_dmg').value='0';
+ }else if(SP_MODE_PREV){
+  ids.forEach(id=>{$('#'+id).value=SP_MODE_PREV[id]});
+  SP_MODE_PREV=null;
+ }else $('#sp_direction').value='back';
+ $('#sp_mode').value=mode;
+ calcSpec();
+}
+function spRenderMode(s){
+ document.querySelectorAll('.sp-mode-btn').forEach(b=>{const on=(b.dataset.spMode==='solo')===!!s.solo;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});
+ const note=$('#sp_mode_note');if(!note)return;
+ const f=v=>Number(v.toFixed(2));
+ note.innerHTML=s.solo
+  ?`후방 피해 증폭의 50%를 전방에 더해 계산합니다: 전방 ${f(s.front)}% + 후방 ${f(s.back)}%의 절반 ${f(s.back*0.5)}% = <b style="color:#8df0bd">전방 ${f(specFrontAmp(s))}%</b>. 위 전방 칸에는 스탯창 값을 그대로 두세요. 누르면 주 공격 방향은 전방, 파티 버프는 없음으로 바뀝니다. 내가 호법성·치유성·수호성이면 내 버프는 아래에서 다시 고르세요.`
+  :'원정·초월 1인 모드나 악몽 기준으로 보려면 "1인 모드 · 악몽"을 누르세요. 후방 피해 증폭의 50%가 전방에 더해지는 효과가 자동으로 들어갑니다.';
+}
+document.querySelectorAll('.sp-mode-btn').forEach(b=>b.addEventListener('click',()=>spSetMode(b.dataset.spMode)));
 function totalMultiplier(s, flatGearAdd=0, extraAdditionalAttack=0, extraMaxAttack=0){
  const a=deriveAttack(s,flatGearAdd,extraAdditionalAttack,extraMaxAttack);
 
@@ -5782,7 +5911,7 @@ function totalMultiplier(s, flatGearAdd=0, extraAdditionalAttack=0, extraMaxAtta
  const mainDirChance=clamp(s.fbRate,0,100)/100;
  const frontChance=s.direction==='front' ? mainDirChance : (1-mainDirChance);
  const backChance=s.direction==='back' ? mainDirChance : (1-mainDirChance);
- const fbExpected=1+(s.front/100)*frontChance+(s.back/100)*backChance;
+ const fbExpected=1+(specFrontAmp(s)/100)*frontChance+(s.back/100)*backChance;
 
  const smashChance=clamp(s.smash+s.partySmash-s.smashResist,0,100)/100;
  const smashExpected=1+smashChance;
@@ -5813,6 +5942,7 @@ function calcSpec(){
  const base=totalMultiplier(s);
  const partyNote=$('#sp_party_note');
  if(partyNote)partyNote.textContent=partyHealerBuff().note;
+ spRenderMode(s);
 
 
  $('#sp_base_attack').textContent=nf(Math.round(s.attackOn));
@@ -5832,7 +5962,7 @@ function calcSpec(){
    `확정 치명 × ${base.guaranteedCritExpected.toFixed(3)}`,
    `강타 × ${base.smashExpected.toFixed(3)} (실발동 ${(base.smashChance*100).toFixed(1)}%)`,
    `완벽 × ${base.perfectExpected.toFixed(3)} (실발동 ${(base.perfectChance*100).toFixed(1)}%)`,
-   `방향피증 × ${base.fbExpected.toFixed(3)} (${s.direction==='back'?'후방':'전방'} ${s.fbRate.toFixed(0)}%)`
+   `방향피증 × ${base.fbExpected.toFixed(3)} (${s.direction==='back'?'후방':'전방'} ${s.fbRate.toFixed(0)}%${s.solo?' · 1인 모드':''})`
  ].map(x=>`<span class="pill">${x}</span>`).join('');
 
  renderRankings();
@@ -6305,6 +6435,12 @@ function renderABDifferences(aData,bData){
     changes.push(
       `<span class="ab-diff-chip change">방향 ${name(dirA)} → ${name(dirB)}</span>`
     );
+  }
+
+  /* 파티 / 1인 모드가 바뀐 경우 */
+  const modeA=aData?.sp_mode==='solo',modeB=bData?.sp_mode==='solo';
+  if(modeA!==modeB){
+    changes.push(`<span class="ab-diff-chip change">콘텐츠 ${modeA?'1인 모드':'파티'} → ${modeB?'1인 모드':'파티'}</span>`);
   }
 
   /* 힐러 버프가 바뀐 경우 */
@@ -6870,7 +7006,7 @@ function escapeHtml(text){
  return String(text??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
-document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['home','noticehub','dungeon','spec','driver','sub','compare','party','arcana','race','enh','charcmp'].forEach(p=>$('#page-'+p).classList.toggle('hidden',p!==b.dataset.page));if(b.dataset.page==='compare')buildCompare();if(b.dataset.page==='noticehub')loadOfficialNews();if(b.dataset.page==='dungeon')renderDungeonDB();if(b.dataset.page==='party'&&typeof renderPartyRoster==='function')renderPartyRoster();if(b.dataset.page==='arcana'&&typeof anInit==='function')anInit();if(b.dataset.page==='race'&&typeof rcInit==='function')rcInit();if(b.dataset.page==='enh'&&typeof enInit==='function')enInit()}));
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['home','noticehub','dungeon','spec','upgrade','driver','sub','compare','party','arcana','race','enh','charcmp'].forEach(p=>$('#page-'+p).classList.toggle('hidden',p!==b.dataset.page));if(b.dataset.page==='compare')buildCompare();if(b.dataset.page==='noticehub')loadOfficialNews();if(b.dataset.page==='dungeon')renderDungeonDB();if(b.dataset.page==='party'&&typeof renderPartyRoster==='function')renderPartyRoster();if(b.dataset.page==='arcana'&&typeof anInit==='function')anInit();if(b.dataset.page==='race'&&typeof rcInit==='function')rcInit();if(b.dataset.page==='enh'&&typeof enInit==='function')enInit();if(b.dataset.page==='upgrade'&&typeof upOpen==='function')upOpen()}));
 $('#d_driverCount').addEventListener('change',()=>{syncDriverPartySettings();renderDrivers(true)});$('#d_myDriver').addEventListener('change',calcDriver);
 function openTabFromHash(){
   const page = location.hash.replace("#", "");
@@ -9001,7 +9137,7 @@ const EN={mode:'enh',group:'무기',cat:'',grade:'영웅',lv:'',from:0,to:0};
 let EN_SIM={lv:0,fails:0,tries:0,kina:0,mats:{},log:[]};
 function enLoad(){
   if(EN_DATA) return Promise.resolve(EN_DATA);
-  if(!EN_LOADING) EN_LOADING=fetch('/data/enhance.json?v=20261213').then(r=>r.json()).then(d=>EN_DATA=d).catch(()=>{EN_LOADING=null;return null});
+  if(!EN_LOADING) EN_LOADING=fetch('/data/enhance.json?v=20261214').then(r=>r.json()).then(d=>EN_DATA=d).catch(()=>{EN_LOADING=null;return null});
   return EN_LOADING;
 }
 function enOpts(el,arr,sel){ el.innerHTML=arr.map(v=>`<option value="${v}" ${String(v)===String(sel)?'selected':''}>${v}</option>`).join(''); }
@@ -9221,10 +9357,31 @@ if(document.querySelector('.tab[data-page="enh"]')?.classList.contains('active')
 /* ===== BUSON2 공식 AION2 캐릭터 검색 ===== */
 
 const CHAR_API = 'https://gdunbidwaksdddgfkbcw.supabase.co/functions/v1/smooth-api';
-async function charApi(params) {
-  const r = await fetch(CHAR_API + '?' + new URLSearchParams(params).toString());
-  if (!r.ok) throw new Error('캐릭터 조회 실패');
-  return r.json();
+// 공식 서버는 짧은 시간에 요청이 몰리면 조회를 막는다(429).
+// 같은 조회는 5분 동안 다시 보내지 않고, 연속으로 막히면 20초 동안은 요청을 더 보내지 않는다
+const CHAR_API_CACHE = new Map(), CHAR_API_TTL = 5 * 60 * 1000;
+let CHAR_LIMIT_HITS = 0, CHAR_BLOCK_UNTIL = 0;
+function charLimitError() { const e = new Error('캐릭터 조회 제한'); e.limited = true; return e; }
+function charErrText(e, fallback) { return e?.limited ? '공식 캐릭터 서버에 요청이 몰려 잠시 조회가 막혔습니다. 몇 분 뒤에 다시 시도해주세요.' : fallback; }
+async function charFetchJson(query) {
+  if (Date.now() < CHAR_BLOCK_UNTIL) throw charLimitError();
+  const r = await fetch(CHAR_API + '?' + query);
+  const j = await r.json().catch(() => null);
+  if (r.status === 429 || j?.status === 429) {
+    if (++CHAR_LIMIT_HITS >= 3) CHAR_BLOCK_UNTIL = Date.now() + 20000;
+    throw charLimitError();
+  }
+  if (!r.ok || !j) throw new Error('캐릭터 조회 실패');
+  CHAR_LIMIT_HITS = 0;
+  return j;
+}
+function charApi(params) {
+  const q = new URLSearchParams(params); q.sort();
+  const key = q.toString(), hit = CHAR_API_CACHE.get(key);
+  if (hit && Date.now() - hit.t < CHAR_API_TTL) return hit.p;
+  const p = charFetchJson(key).then(j => { if (j.success === false) CHAR_API_CACHE.delete(key); return j; }, e => { CHAR_API_CACHE.delete(key); throw e; });
+  CHAR_API_CACHE.set(key, { t: Date.now(), p });
+  return p;
 }
 async function charMapLimit(arr, limit, fn) {
   const out = new Array(arr.length); let next = 0;
@@ -9244,7 +9401,7 @@ async function charSearchAllServers(keyword, race, allServers, onProgress) {
   try {
     const json = await charApi({ keyword, race });
     if (json.success && Array.isArray(json.data?.list)) return charSortResults(json.data.list, keyword);
-  } catch (e) {}
+  } catch (e) { if (e.limited) throw e; }
   const servers = allServers.filter(s => s.race === Number(race));
   let done = 0;
   const lists = await charMapLimit(servers, 7, async s => {
@@ -9252,7 +9409,7 @@ async function charSearchAllServers(keyword, race, allServers, onProgress) {
     onProgress && onProgress(++done, servers.length);
     return list;
   });
-  if (lists.every(l => l === null)) throw new Error('캐릭터 조회 실패');
+  if (lists.every(l => l === null)) throw Date.now() < CHAR_BLOCK_UNTIL ? charLimitError() : new Error('캐릭터 조회 실패');
   return charSortResults(lists.flat().filter(Boolean), keyword);
 }
 function charSortResults(list, keyword) {
@@ -9303,7 +9460,7 @@ async function specCollectStats(c, b, onProgress) {
   // 파괴·위력을 뺀 '공격력 증가 %' (데바니온 + 장비 각인 + 칭호)
   const atk = { total: 0, src: {} };
   const addAtk = (src, v) => { if (!v) return; atk.total += v; atk.src[src] = (atk.src[src] || 0) + v; };
-  const skipped = [];
+  const skipped = []; let dvStats = null;
   const gear = b.list.filter(it => Number(it.slotPos) < 40);
   const arcana = b.list.filter(it => Number(it.slotPos) >= 41);
   let done = 0; const total = gear.length + arcana.length;
@@ -9356,10 +9513,10 @@ async function specCollectStats(c, b, onProgress) {
         if (!k.endsWith(' (%)')) return;
         if (k === '공격력 증가 (%)') addAtk('데바니온', v); else add(k.replace(' (%)', ''), '데바니온', v);
       });
-      atk.ok = true;
+      atk.ok = true; dvStats = dv.stats;
     } else skipped.push('데바니온 효과 (불러오기 실패)');
   } catch (e) { skipped.push('데바니온 효과 (불러오기 실패)'); }
-  return { sum, atk, skipped };
+  return { sum, atk, skipped, gear, arcana, details, dvStats };
 }
 
 function specRenderImportReport(name, r) {
@@ -9411,7 +9568,7 @@ async function charImportToSpec(c, btn) {
       '스탯창 공격력과 피해 증폭·강타 같은 % 스탯은 게임 스탯창(세부 스탯) 값을 직접 넣어주세요. 위쪽 참고표에서 장비·마석·데바니온 등 출처별 몫을 확인할 수 있습니다.');
   } catch (e) {
     console.error(e);
-    alert('캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
+    alert(charErrText(e, '캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'));
   } finally { charBusy(btn, false); }
 }
 
@@ -9438,7 +9595,7 @@ async function ccSearch(slot) {
       <b>${charDvEsc(cleanCharName(c.name))}</b><span>${charDvEsc(c.serverName)} · Lv.${c.level ?? '-'}</span></button>`).join('');
   } catch (e) {
     console.error(e);
-    box.innerHTML = '<div class="cc-empty">캐릭터를 검색하지 못했습니다. 잠시 후 다시 시도해주세요.</div>';
+    box.innerHTML = `<div class="cc-empty">${charErrText(e, '캐릭터를 검색하지 못했습니다. 잠시 후 다시 시도해주세요.')}</div>`;
   }
 }
 
@@ -9460,7 +9617,7 @@ async function ccPick(slot, c) {
   } catch (e) {
     console.error(e);
     CC[slot] = null;
-    box.innerHTML = '<div class="cc-empty">캐릭터 정보를 불러오지 못했습니다.</div>';
+    box.innerHTML = `<div class="cc-empty">${charErrText(e, '캐릭터 정보를 불러오지 못했습니다.')}</div>`;
   }
   ccRender();
 }
@@ -9809,7 +9966,7 @@ async function charImportToArcana(c, btn) {
       (mismatch ? '\n\n※ ' + mismatch + '개 스킬은 장비·아르카나 외의 효과(칭호·기타 장비 등)가 있어 합계가 실제 레벨과 다를 수 있습니다.' : ''));
   } catch (e) {
     console.error(e);
-    alert('캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
+    alert(charErrText(e, '캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'));
   } finally { charBusy(btn, false); }
 }
 
@@ -10151,6 +10308,7 @@ card.style.display = 'flex';
         </div>
         <div class="char-import-btns">
           <button type="button" id="char-to-spec">📊 스펙 계산기로 보내기</button>
+          <button type="button" id="char-to-upgrade">📈 다음 스펙업 추천</button>
           <button type="button" id="char-to-arcana">🔮 아르카나 계산기로 불러오기</button>
           <button type="button" id="char-to-compare">⚖️ 비교에 추가</button>
         </div>
@@ -10206,6 +10364,7 @@ if (shareBtn) {
 }
 
   document.getElementById('char-to-spec')?.addEventListener('click', function () { charImportToSpec(character, this); });
+  document.getElementById('char-to-upgrade')?.addEventListener('click', function () { upFromDetail(character); });
   document.getElementById('char-to-arcana')?.addEventListener('click', function () { charImportToArcana(character, this); });
   document.getElementById('char-to-compare')?.addEventListener('click', function () { ccAddFromDetail(character); });
 
@@ -10218,23 +10377,11 @@ if (shareBtn) {
       characterId = decodeURIComponent(characterId);
     } catch (e) {}
 
-    const params = new URLSearchParams({
+    const data = await charApi({
       mode: 'info',
       characterId: characterId,
       serverId: String(character.serverId)
     });
-
-    const response = await fetch(
-      'https://gdunbidwaksdddgfkbcw.supabase.co/functions/v1/smooth-api?' +
-      params.toString()
-    );
-
-    if (!response.ok) {
-      throw new Error('상세 정보 조회 실패');
-    }
-
-    const data = await response.json();
-    console.log(data);
 
     const profile = data.profile || {};
     const statList = data.stat?.statList || [];
@@ -10441,19 +10588,13 @@ ${stat.value}
     const firstDvTab = document.querySelector('.char-dv-tab:not([disabled])');
     if (firstDvTab) charShowDaevanionBoard(character, firstDvTab.dataset.board);
     // ===== 캐릭터 장비 정보 =====
-    const equipmentParams = new URLSearchParams({
+    const equipmentData = await charApi({
       mode: 'equipment',
       characterId: characterId,
       serverId: String(character.serverId)
-    });
+    }).catch(() => null);
 
-    const equipmentResponse = await fetch(
-      'https://gdunbidwaksdddgfkbcw.supabase.co/functions/v1/smooth-api?' +
-      equipmentParams.toString()
-    );
-
-    if (equipmentResponse.ok) {
-      const equipmentData = await equipmentResponse.json();
+    if (equipmentData) {
 
       const equipmentList =
         equipmentData.equipment?.equipmentList || [];
@@ -10806,7 +10947,7 @@ tooltip.addEventListener('mouseleave', function (event) {
       if (equipmentTooltipCache.has(cacheKey)) {
         item = equipmentTooltipCache.get(cacheKey);
       } else {
-        const params = new URLSearchParams({
+        item = await charApi({
           mode: 'item',
           id: itemId,
           enchantLevel: enchantLevel,
@@ -10814,17 +10955,6 @@ tooltip.addEventListener('mouseleave', function (event) {
           serverId: String(character.serverId),
           slotPos: slotPos
         });
-
-        const response = await fetch(
-          'https://gdunbidwaksdddgfkbcw.supabase.co/functions/v1/smooth-api?' +
-          params.toString()
-        );
-
-        if (!response.ok) {
-          throw new Error('아이템 상세 조회 실패');
-        }
-
-        item = await response.json();
         equipmentTooltipCache.set(cacheKey, item);
       }
 
@@ -11409,7 +11539,7 @@ document.addEventListener('click', function (event) {
 
     dataEl.innerHTML = `
       <div style="color:#ff8181;">
-        캐릭터 상세 정보를 불러오지 못했습니다.
+        ${charErrText(error, '캐릭터 상세 정보를 불러오지 못했습니다.')}
       </div>
     `;
   }
@@ -11595,7 +11725,7 @@ async function searchCharacter() {
 
     resultsEl.innerHTML = '';
     statusEl.textContent =
-      '캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.';
+      charErrText(error, '캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.');
 
   } finally {
     searchBtn.disabled = false;
@@ -11933,6 +12063,285 @@ function openInfoFromHash(){
 window.addEventListener('hashchange',openInfoFromHash);
 setTimeout(openInfoFromHash,0);
 
+</script>
+<script>
+/* ===== 다음 스펙업 추천 =====
+   장비마다 '다음 한 단계'의 능력치 차이를 구하고(강화는 공식 캐릭터 API 조회, 돌파는 고정값),
+   강화 시뮬레이터의 공식 확률표로 평균 비용을, 스펙 계산기의 식으로 예상 딜 상승을 계산한다. */
+const UP = { c: null, name: '', rows: [], runes: [], done: [], failed: [], est: null, skipped: [], token: 0 };
+// 공식 스탯 이름 → 장비 비교 계산기의 입력 키 (여기 없는 스탯은 딜 계산에 넣지 않는다)
+const UP_STAT_KEY = {
+  '공격력': 'attack', '추가 공격력': 'addatk', '최대 공격력': 'maxatk',
+  '피해 증폭%': 'dmg', '무기 피해 증폭%': 'weapon', '치명타 피해 증폭%': 'critdmg', '전방 피해 증폭%': 'front', '후방 피해 증폭%': 'back',
+  '강타%': 'smash', '완벽%': 'perfect', 'PVE 피해 증폭%': 'pve', '보스 피해 증폭%': 'boss', '공격력 증가%': 'atkinc', '다단 히트 적중%': 'multihit'
+};
+// 돌파 한 단계의 능력치는 부위마다 고정이라 조회하지 않고 이 값을 쓴다 (11/11 업데이트 노트)
+const UP_BRK = (() => {
+  const o = {}, put = (cats, v) => cats.split(' ').forEach(c => { o[c] = v; });
+  put('대검 장검 단검 활 법서 보주 전곤 법봉 가더 권갑', { '공격력': 30, '피해 증폭%': 1 });
+  put('목걸이 귀걸이 반지 팔찌 브로치', { '공격력': 20, '피해 증폭%': 1, '방어력': 40 });
+  put('인장', { '무기 피해 증폭%': 1 }); put('아뮬렛', { 'PVE 피해 증폭%': 1 });
+  put('투구 견갑 상의 하의 장갑 신발 망토', { '방어력': 80, '생명력': 80, '생명력 증가%': 1, '피해 내성%': 1 });
+  put('허리띠', { '피해 내성%': 1 });
+  return o;
+})();
+// 강화해도 방어력·생명력만 오르는 부위 (조회 생략)
+const UP_NO_DMG = new Set(['투구', '견갑', '상의', '하의', '장갑', '신발', '망토', '허리띠']);
+// 룬 강화(특수 강화 확률표): [성공 확률, 키나, 강화석]. 실패하면 룬이 파괴된다
+const UP_RUNE = [[100, 5000, 200], [80, 9070, 290], [66, 19700, 520], [50, 40000, 800], [33, 84900, 1120], [25, 147000, 1470], [20, 233000, 1860], [15, 379000, 2270], [12, 563000, 2700], [10, 793000, 3170]];
+const UP_PRICE_IDS = { '돌파석 (유일)': 'up_p_u', '돌파석 (영웅)': 'up_p_e', '상급 돌파석 (영웅)': 'up_p_h' };
+const UP_PRICE_KEY = 'buson2-upgrade-prices';
+
+function upKina(n) {
+  n = Math.round(n || 0);
+  if (n < 10000) return n.toLocaleString('ko-KR');
+  const man = Math.round(n / 10000), eok = Math.floor(man / 10000), rest = man % 10000;
+  return eok ? eok.toLocaleString('ko-KR') + '억' + (rest ? ' ' + rest.toLocaleString('ko-KR') + '만' : '') : man.toLocaleString('ko-KR') + '만';
+}
+function upRound(v) { return Math.round(v * 100) / 100; }
+
+// 기본 능력치를 '이름(% 여부)' → 합계로 모은다 (기본 + 강화 + 돌파)
+function upStatMap(d) {
+  const out = {};
+  (d.mainStats || []).forEach(m => {
+    const pct = String(m.value).includes('%') || String(m.extra).includes('%');
+    const base = m.minValue ? (specNum(m.minValue) + specNum(m.value)) / 2 : specNum(m.value);
+    const k = m.name + (pct ? '%' : '');
+    out[k] = (out[k] || 0) + base + specNum(m.extra);
+  });
+  return out;
+}
+function upDiff(now, next) {
+  const a = upStatMap(now), b = upStatMap(next), out = {};
+  Object.keys(b).forEach(k => { const v = upRound(b[k] - (a[k] || 0)); if (v) out[k] = v; });
+  return out;
+}
+function upStepOf(it, d) {
+  const e = Number(it.enchantLevel) || 0, x = Number(it.exceedLevel) || 0;
+  if (e < (Number(d.maxEnchantLevel) || 0)) return { type: 'enh', from: e, to: e + 1, query: e + x + 1 };
+  if (x < (Number(d.maxExceedEnchantLevel) || 0)) return { type: 'brk', from: x, to: x + 1, query: e + x + 1 };
+  return null;
+}
+// 공식 확률표에서 다음 단계의 한 줄을 찾는다 (없으면 null)
+function upCostRow(cat, grade, level, step) {
+  if (step.type === 'brk') {
+    const i = EN_DATA.b.m[cat]?.[grade];
+    return i === undefined ? null : { row: EN_DATA.b.t[i]?.[step.from] || null, lv: '' };
+  }
+  const m = EN_DATA.m[cat]?.[grade]; if (!m) return null;
+  const lv = m['공통'] !== undefined ? '공통' : String(level);
+  return m[lv] === undefined ? null : { row: EN_DATA.t[m[lv]]?.[step.from] || null, lv };
+}
+
+async function upSearch() {
+  const kw = ($('#up_kw').value || '').trim(), box = $('#up_results');
+  if (!kw) { box.innerHTML = '<div class="cc-empty">닉네임을 입력해주세요.</div>'; return; }
+  box.innerHTML = '<div class="cc-empty">전체 서버에서 찾는 중...</div>';
+  try {
+    const list = (await charSearchAllServers(kw, Number($('#up_race').value) || 1, window.AION2_SERVERS_LIST || [])).slice(0, 20);
+    if (!list.length) { box.innerHTML = '<div class="cc-empty">검색 결과가 없습니다. 종족을 바꿔 다시 찾아보세요.</div>'; return; }
+    UP.list = list;
+    box.innerHTML = list.map((c, i) => `<button type="button" class="cc-result" onclick="upPick(UP.list[${i}])">
+      <b>${charDvEsc(cleanCharName(c.name))}</b><span>${charDvEsc(c.serverName)} · Lv.${c.level ?? '-'}</span></button>`).join('');
+  } catch (e) {
+    console.error(e);
+    box.innerHTML = `<div class="cc-empty">${charErrText(e, '캐릭터를 검색하지 못했습니다. 잠시 후 다시 시도해주세요.')}</div>`;
+  }
+}
+
+function upFromDetail(c) {
+  document.querySelector('.tab[data-page="upgrade"]')?.click();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  upPick(c);
+}
+
+async function upPick(c) {
+  const token = ++UP.token, picked = $('#up_picked'), out = $('#up_out'), name = cleanCharName(c.name);
+  const say = t => { if (token === UP.token) picked.innerHTML = `<div class="cc-empty">${charDvEsc(t)}</div>`; };
+  $('#up_results').innerHTML = ''; out.innerHTML = ''; UP.c = null;
+  say(name + ' 정보를 불러오는 중...');
+  try {
+    const [b, data] = await Promise.all([charLoadBasics(c), enLoad()]);
+    if (!data) throw new Error('강화 데이터 없음');
+    const r = await specCollectStats(c, b, (d, t) => say(`${name} 장비를 읽는 중... (${d}/${t})`));
+    // 다음 단계가 남은 장비만 한 단계 올린 능력치를 조회
+    const items = r.gear.map((it, i) => ({ it, d: r.details[i], slot: CC_SLOT_LABEL[it.slotPosName] || it.slotPosName || '' }));
+    if (items.length && items.every(x => !x.d)) throw Date.now() < CHAR_BLOCK_UNTIL ? charLimitError() : new Error('장비 조회 실패');
+    const todo = [], done = [], failed = [];
+    items.forEach(x => {
+      if (!x.d) { failed.push(x); return; }
+      x.step = upStepOf(x.it, x.d);
+      x.cat = String(x.d.categoryName || '').replace(/\(.*\)/, '').trim();
+      if (x.step) x.diff = x.step.type === 'brk' ? UP_BRK[x.cat] : UP_NO_DMG.has(x.cat) ? {} : undefined;
+      (x.step ? todo : done).push(x);
+    });
+    let n = 0; const ask = todo.filter(x => !x.diff);
+    await charMapLimit(ask, 6, async x => {
+      const d = await charApi({ mode: 'item', id: x.it.id, enchantLevel: x.step.query, characterId: b.cid, serverId: b.sid, slotPos: x.it.slotPos });
+      if ((d.mainStats || []).length) x.diff = upDiff(x.d, d);
+      say(`${name} 다음 단계 능력치를 확인하는 중... (${++n}/${ask.length})`);
+    });
+    if (token !== UP.token) return;
+    const rows = [], runes = [];
+    todo.forEach(x => {
+      if (!x.diff) { failed.push(x); return; }
+      const cat = x.cat, grade = x.d.gradeName || charGradeOf(x.it.grade)[0];
+      const row = { slot: x.slot, name: x.it.name, cat, grade, color: charGradeOf(x.it.grade)[1], level: x.d.level, step: x.step, diff: x.diff };
+      if (cat === '룬') { row.rune = UP_RUNE[x.step.from] || null; runes.push(row); return; }
+      const cost = upCostRow(cat, grade, x.d.level, x.step);
+      if (cost && cost.row) {
+        const st = enStage(cost.row); row.lv = cost.lv; row.tries = st.tries; row.cap = st.cap; row.kina = st.tries * cost.row[2];
+        row.mats = {}; enAddMats(row.mats, cost.row, st.tries);
+      }
+      rows.push(row);
+    });
+    Object.assign(UP, { c, name, rows, runes, done, failed, skipped: r.skipped, est: upEstimate(r, b, items) });
+    const p = b.info.profile || {};
+    picked.innerHTML = `<div class="cc-card">
+      ${p.profileImage ? `<img src="${charDvEsc(p.profileImage)}" alt="" onerror="this.remove()">` : ''}
+      <div><div class="cc-card-name">${charDvEsc(p.characterName || name)}</div>
+      <div class="cc-card-sub">${charDvEsc(c.serverName || '')} · ${charDvEsc(p.className || '')} · Lv.${p.characterLevel ?? c.level ?? '-'}</div>
+      <div class="cc-card-cp">전투력 ${Number(p.combatPower || 0).toLocaleString('ko-KR')}</div></div>
+    </div>`;
+    upBasisOptions(); upRender();
+  } catch (e) {
+    console.error(e);
+    say(charErrText(e, '캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.'));
+  }
+}
+
+// 스탯창 값을 모를 때 쓰는 추정치: 장비·마석·각인·데바니온·칭호·아르카나에 적힌 값만 합친다
+function upEstimate(r, b, items) {
+  const FLAT = new Set(['공격력', '추가 공격력']); let flat = 0;
+  const addFlat = (name, v) => { if (FLAT.has(name) && !String(v).includes('%')) flat += specNum(v); };
+  items.forEach(({ d }) => {
+    if (!d) return;
+    const m = upStatMap(d); flat += (m['공격력'] || 0) + (m['추가 공격력'] || 0);
+    (d.subStats || []).forEach(s => addFlat(s.name, s.value));
+    (d.magicStoneStat || []).forEach(s => addFlat(s.name, s.value));
+  });
+  r.arcana.forEach((it, i) => (r.details[r.gear.length + i]?.mainStats || []).forEach(s => { addFlat(s.name, s.value); addFlat(s.name, s.extra); }));
+  FLAT.forEach(k => { flat += Number(r.dvStats?.[k]) || 0; });
+  (b.info.title?.titleList || []).forEach(t => [...(t.equipStatList || []), ...(t.statList || [])].forEach(e => {
+    const m = String(e.desc || '').match(/^(.*?)\s*\+\s*([\d.,]+)$/); if (m) addFlat(m[1].trim(), m[2]);
+  }));
+  const stat = t => Number((b.info.stat?.statList || []).find(s => s.type === t)?.value) || 0;
+  const w = (items.find(x => Number(x.it.slotPos) === 1)?.d?.mainStats || []).find(m => m.id === 'WeaponFixingDamage' && !m.exceed);
+  const pct = n => r.sum[n]?.total || 0;
+  const e = { destroy: stat('Destruction'), power: stat('STR'), atkExtra: r.atk?.total || 0, weaponMin: w ? specNum(w.minValue) : 0, weaponMax: w ? specNum(w.value) : 0,
+    dmg: pct('피해 증폭'), weapon: pct('무기 피해 증폭'), critDmg: pct('치명타 피해 증폭'), front: pct('전방 피해 증폭'), back: pct('후방 피해 증폭'),
+    smash: pct('강타'), perfect: pct('완벽'), multihit: pct('다단 히트 적중'), pve: pct('PVE 피해 증폭'), boss: pct('보스 피해 증폭') };
+  e.attackOn = flat * (1 + (e.destroy * 0.1 + e.power * 0.1 + e.atkExtra) / 100);
+  return e;
+}
+
+// 계산 기준 목록: 공식 정보 추정 / 스펙 계산기 현재 입력값 / 저장 슬롯
+function upBasisOptions() {
+  const sel = $('#up_basis'); if (!sel) return;
+  const prev = sel.value, now = parseNum($('#sp_attack_on').value), opts = [];
+  if (now > 0) opts.push(['spec', `스펙 계산기 현재 입력값 (공격력 ${nf(now)})`]);
+  for (let i = 1; i <= SPEC_SLOT_COUNT; i++) {
+    const d = readSpecSlot(i); if (parseNum(d.sp_attack_on) > 0) opts.push(['slot' + i, `저장 ${i} · ${readSpecSlotName(i) || '스펙 계산기 저장값'} (공격력 ${nf(parseNum(d.sp_attack_on))})`]);
+  }
+  opts.push(['est', '공식 정보로 추정 (장비·데바니온 등의 합계)']);
+  sel.innerHTML = opts.map(([v, t]) => `<option value="${v}">${charDvEsc(t)}</option>`).join('');
+  sel.value = opts.some(o => o[0] === prev) ? prev : opts[0][0];
+}
+function upSpec() {
+  const v = $('#up_basis').value;
+  if (v === 'spec') return getSpec();
+  if (v.startsWith('slot')) return specFromSnapshot(readSpecSlot(Number(v.slice(4))));
+  return { ...getSpec(), ...UP.est };
+}
+
+// 능력치 차이 → 예상 딜 상승 % (스펙 계산기의 혼합 딜 기준)
+function upGain(s, diff) {
+  const add = {}; Object.entries(diff).forEach(([k, v]) => { const key = UP_STAT_KEY[k]; if (key) add[key] = v; });
+  if (!Object.keys(add).length) return 0;
+  const adj = gearCompareAdjustedSpec(s, {}, add), d = adj.delta;
+  const before = totalMultiplier(s).mixedTotal, after = totalMultiplier(adj.spec, d.attack, d.addatk, d.maxatk).mixedTotal;
+  const multi = add.multihit ? multihitExpected(s.multihit + add.multihit) / multihitExpected(s.multihit) : 1;
+  return before > 0 ? (after * multi / before - 1) * 100 : 0;
+}
+function upDiffText(diff) {
+  const one = ([k, v]) => `${charDvEsc(k.replace(/%$/, ''))} ${v > 0 ? '+' : ''}${v.toLocaleString('ko-KR')}${k.endsWith('%') ? '%' : ''}`;
+  const used = [], rest = [];
+  Object.entries(diff).forEach(e => (UP_STAT_KEY[e[0]] ? used : rest).push(one(e)));
+  return { used: used.join(' · '), rest: rest.join(' · ') };
+}
+function upCostOf(r) {
+  let total = r.kina; const missing = [], parts = [];
+  Object.entries(r.mats).forEach(([n, q]) => {
+    const id = UP_PRICE_IDS[n], p = id ? parseNum($('#' + id).value) : 0;
+    if (p > 0) total += q * p; else if (id) missing.push(n);
+    parts.push(`${charDvEsc(n)} ${rcNum(q)}개${p > 0 ? ` (${upKina(q * p)})` : ''}`);
+  });
+  return { total, missing, parts };
+}
+function upStepText(r) { return `${r.step.type === 'brk' ? '돌파 ' : '강화 +'}${r.step.from} → ${r.step.type === 'brk' ? '' : '+'}${r.step.to}`; }
+
+function upRender() {
+  const out = $('#up_out'); if (!out || !UP.c) return;
+  const s = upSpec(), est = $('#up_basis').value === 'est', sort = $('#up_sort').value, round = v => upRound(v).toLocaleString('ko-KR');
+  if (!(s.attackOn > 0)) { out.innerHTML = '<div class="up-warn">공격력을 알 수 없어 계산하지 못했습니다. 스펙 계산기에 스탯창 공격력을 넣고 다시 와주세요.</div>'; return; }
+  const all = UP.rows.map((r, i) => ({ ...r, i, gain: upGain(s, r.diff), cost: r.mats ? upCostOf(r) : null }));
+  const list = all.filter(r => r.gain > 0.0005 && r.cost), noCost = all.filter(r => r.gain > 0.0005 && !r.cost), noGain = all.filter(r => !(r.gain > 0.0005));
+  list.forEach(r => { r.per = r.cost.total / r.gain; });
+  list.sort((a, b) => sort === 'gain' ? b.gain - a.gain || a.per - b.per : sort === 'cost' ? a.cost.total - b.cost.total || b.gain - a.gain : a.per - b.per);
+  const missing = [...new Set(list.flatMap(r => r.cost.missing))];
+  const env = `${s.direction === 'front' ? '전방' : '후방'} ${round(s.fbRate)}%${s.solo ? ' · 1인 모드' : ''} · 치명타율 ${round(s.critRate)}% · 보스 강타 저항 ${round(s.smashResist)}%${s.partyDmg || s.partySmash ? ' · 파티 버프 반영' : ' · 파티 버프 없음'}`;
+
+  let html = `<div class="up-base"><b>계산에 쓴 스탯${est ? ' (추정)' : ''}</b> 공격력 ${nf(s.attackOn)} · 피해 증폭 ${round(s.dmg)}% · 무기 피해 증폭 ${round(s.weapon)}% · 치명타 피해 증폭 ${round(s.critDmg)}% · PVE ${round(s.pve)}% · 보스 ${round(s.boss)}% · 강타 ${round(s.smash)}% · 완벽 ${round(s.perfect)}%<br>
+    <b>전투 환경</b> ${env} <a href="#spec" style="color:#91a7ff" onclick="document.querySelector('.tab[data-page=spec]').click();window.scrollTo(0,0);return false">스펙 계산기에서 바꾸기 →</a>
+    ${est ? '<br>공식 정보에는 펫·날개·스킬 패시브 몫이 없어 실제 스탯창보다 낮게 잡힙니다. 그만큼 예상 딜이 실제보다 조금 높게 나올 수 있습니다. 스탯창 값을 스펙 계산기에 넣고 "내 스탯"을 바꾸면 더 정확합니다.' : '<br>불러온 캐릭터의 스탯창 값이 맞는지 확인하세요. 다른 캐릭터를 볼 때는 "내 스탯"을 공식 정보 추정으로 바꾸면 됩니다.'}</div>`;
+  if (missing.length) html += `<div class="up-warn"><b>${missing.map(charDvEsc).join(', ')}</b> 시세를 넣지 않아 그만큼 비용이 빠져 있습니다. 거래소 시세를 넣으면 순위가 정확해집니다.</div>`;
+
+  html += list.length ? `<div class="up-list">${list.map((r, k) => {
+    const t = upDiffText(r.diff), c = r.cost;
+    return `<div class="up-row ${k === 0 ? 'best' : ''}">
+      <div class="up-rank">${k + 1}</div>
+      <div><div class="up-slot">${charDvEsc(r.slot)} · ${charDvEsc(r.grade)}</div>
+        <div class="up-name" style="color:${r.color}">${charDvEsc(r.name)}</div>
+        <div class="up-step"><span class="tag ${r.step.type}">${upStepText(r)}</span>${t.used}${t.rest ? ` <i>· ${t.rest}</i>` : ''}</div></div>
+      <div class="up-gain"><small>예상 딜</small><b>+${r.gain.toFixed(2)}%</b></div>
+      <div class="up-cost"><small>평균 비용${c.missing.length ? ' (시세 제외)' : ''}</small><b>${upKina(c.total)} 키나</b>
+        <span>키나 ${upKina(r.kina)}${c.parts.length ? ' + ' + c.parts.join(' · ') : ''}<br>평균 ${r.tries.toFixed(1)}회 시도${r.cap > 1 ? ` · 늦어도 ${r.cap}회째 성공` : ''}</span></div>
+      <div class="up-per"><small>딜 1%당</small><b>${upKina(r.per)} 키나</b></div>
+      <button type="button" class="up-sim" onclick="upOpenSim(${r.i})">강화 시뮬</button>
+    </div>`;
+  }).join('')}</div>` : '<div class="up-warn">지금 장비에서는 한 단계 올려 딜이 오르는 강화·돌파가 없습니다.</div>';
+
+  const li = r => { const t = upDiffText(r.diff); return `<li><b>${charDvEsc(r.slot)}</b> ${upStepText(r)} — ${[t.used, t.rest].filter(Boolean).join(' · ') || (UP_NO_DMG.has(r.cat) ? '방어력·생명력' : '이번 단계는 오르는 능력치 없음')}${r.cost ? ` · 평균 ${upKina(r.cost.total)} 키나` : ''}</li>`; };
+  if (noCost.length) html += `<div class="up-warn"><b>공식 확률표에서 비용을 찾지 못한 강화</b><br>${noCost.map(r => `${charDvEsc(r.slot)} ${charDvEsc(r.name)} ${upStepText(r)}: 예상 딜 +${r.gain.toFixed(2)}%`).join('<br>')}</div>`;
+  if (UP.runes.length) html += `<details class="up-more" open><summary>룬 강화는 순위에서 뺐습니다 (실패하면 파괴)</summary><ul>${UP.runes.map(r => { const t = upDiffText(r.diff); return `<li><b>${charDvEsc(r.slot)}</b> ${charDvEsc(r.name)} ${upStepText(r)} — ${[t.used, t.rest].filter(Boolean).join(' · ')} · 예상 딜 +${upGain(s, r.diff).toFixed(2)}%${r.rune ? ` · 성공 확률 ${r.rune[0]}% · 1회 ${upKina(r.rune[1])} 키나` : ''}</li>`; }).join('')}</ul></details>`;
+  if (noGain.length) html += `<details class="up-more"><summary>딜 계산에 잡히지 않는 강화 ${noGain.length}개 (방어구·관통 등)</summary><ul>${noGain.map(li).join('')}</ul></details>`;
+  if (UP.done.length) html += `<details class="up-more"><summary>더 올릴 단계가 없는 장비 ${UP.done.length}개</summary><ul>${UP.done.map(x => `<li><b>${charDvEsc(x.slot)}</b> ${ccItemText(x.it)}</li>`).join('')}</ul></details>`;
+  if (UP.failed.length) html += `<div class="up-warn">불러오지 못한 장비: ${UP.failed.map(x => charDvEsc(x.slot)).join(', ')}. 캐릭터를 다시 고르면 다시 시도합니다.</div>`;
+  if (est && UP.skipped.some(t => t.startsWith('데바니온 효과'))) html += '<div class="up-warn">데바니온 효과를 불러오지 못해 추정 스탯이 더 낮게 잡혔습니다. 캐릭터를 다시 고르면 다시 시도합니다.</div>';
+  out.innerHTML = html;
+}
+
+function upPrices() {
+  try { localStorage.setItem(UP_PRICE_KEY, JSON.stringify(Object.values(UP_PRICE_IDS).map(id => parseNum($('#' + id).value)))); } catch (e) {}
+  upRender();
+}
+// 강화 시뮬레이터를 같은 장비·단계로 연다
+async function upOpenSim(i) {
+  const r = UP.rows[i]; if (!r || !await enLoad()) return;
+  document.querySelector('.tab[data-page="enh"]')?.click();
+  await enInit();
+  EN.group = Object.keys(EN_DATA.groups).find(g => EN_DATA.groups[g].includes(r.cat)) || EN.group; EN.cat = r.cat; EN.grade = r.grade; EN.lv = r.lv || '';
+  const price = (from, to) => { const v = parseNum($('#' + from).value); if (v) $('#' + to).value = v.toLocaleString('ko-KR'); };
+  price(r.grade === '유일' ? 'up_p_u' : 'up_p_e', 'en_price'); price('up_p_h', 'en_price2');
+  enSetMode(r.step.type === 'brk' ? 'brk' : 'enh');
+  $('#en_group').value = EN.group; $('#en_from').value = r.step.from; $('#en_to').value = r.step.to; enSetRange();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function upOpen() { upBasisOptions(); upRender(); }
+(function () {
+  try { const p = JSON.parse(localStorage.getItem(UP_PRICE_KEY) || '[]'); Object.values(UP_PRICE_IDS).forEach((id, i) => { if (Number(p[i]) > 0) $('#' + id).value = Number(p[i]).toLocaleString('ko-KR'); }); } catch (e) {}
+  upBasisOptions();
+})();
 </script>
 
 <footer class="site-footer">
