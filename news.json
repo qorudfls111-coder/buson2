@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 19:43 KST",
+  "updated_at": "2026-12-15 16:58 KST",
   "update": [
     {
       "title": "[안내] 12/9(수) 업데이트 노트",
@@ -151,6 +151,13 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 도서문화상품권 결제 서비스 일시 중단 안내 (퍼플-PC)",
+      "date": "2026-12-15",
+      "time": "00:33",
+      "datetime": "2026-12-15 00:33",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b208abc1661b6444b4d8900"
+    },
+    {
       "title": "[안내] LGU+ 휴대폰 결제서비스 일시 중단 안내 (퍼플-PC)",
       "date": "2026-12-14",
       "time": "08:21",
@@ -261,13 +268,6 @@
       "time": "09:41",
       "datetime": "2026-12-04 09:41",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b127207eb228930af90a2f1"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [358차]",
-      "date": "2026-12-04",
-      "time": "09:00",
-      "datetime": "2026-12-04 09:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1281104acdd7e9ce42c1e5"
     }
   ],
   "cm": [
