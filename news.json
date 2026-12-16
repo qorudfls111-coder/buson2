@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-15 16:58 KST",
+  "updated_at": "2026-12-16 12:43 KST",
   "update": [
+    {
+      "title": "[안내] 12/16(수) 업데이트 노트 (수정 12/16 6:23)",
+      "date": "2026-12-15",
+      "time": "19:30",
+      "datetime": "2026-12-15 19:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b219538b91033e0fd946860"
+    },
     {
       "title": "[안내] 12/9(수) 업데이트 노트",
       "date": "2026-12-08",
@@ -119,13 +126,6 @@
       "time": "19:30",
       "datetime": "2026-09-01 19:30",
       "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6a9727b8fa34c1011d627551"
-    },
-    {
-      "title": "[안내] 8/26(수) 업데이트 노트 (수정 9/22 22:22)",
-      "date": "2026-08-25",
-      "time": "19:30",
-      "datetime": "2026-08-25 19:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6a8ded386b722c561dc6a241"
     }
   ],
   "notice": [
@@ -149,6 +149,62 @@
       "time": "10:00",
       "datetime": "2025-11-16 10:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
+    },
+    {
+      "title": "[안내] Chapter 1. 전반부 종료 및 아이템 삭제 안내",
+      "date": "2026-12-16",
+      "time": "02:00",
+      "datetime": "2026-12-16 02:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6820bb701661b6444b4d892f"
+    },
+    {
+      "title": "[안내] 12월 3주차 알려진 이슈 및 조치 안내 (수정 12/16 10:41)",
+      "date": "2026-12-15",
+      "time": "22:50",
+      "datetime": "2026-12-15 22:50",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b219538b91033e0fd94685e"
+    },
+    {
+      "title": "[안내] 12/16(수) 앙코르 콜렉션 상품 안내",
+      "date": "2026-12-15",
+      "time": "19:30",
+      "datetime": "2026-12-15 19:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2195381661b6444b4d8957"
+    },
+    {
+      "title": "[안내] 12/16(수) 신규 외형 상품 안내",
+      "date": "2026-12-15",
+      "time": "19:30",
+      "datetime": "2026-12-15 19:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b219538b91033e0fd9467a7"
+    },
+    {
+      "title": "[안내] 12/16(수) 신규 영지 상품 안내",
+      "date": "2026-12-15",
+      "time": "19:30",
+      "datetime": "2026-12-15 19:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2195381661b6444b4d8954"
+    },
+    {
+      "title": "[안내] AION2 크리스마스 선물 대방출! 특집 LIVE 방송 보상 안내",
+      "date": "2026-12-15",
+      "time": "14:56",
+      "datetime": "2026-12-15 14:56",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b215500b91033e0fd946854"
+    },
+    {
+      "title": "[안내] 2026 크리스마스 및 신년 기념 쿠폰 안내",
+      "date": "2026-12-15",
+      "time": "14:10",
+      "datetime": "2026-12-15 14:10",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b214a381661b6444b4d89c0"
+    },
+    {
+      "title": "[안내] 12/16(수) AION2 정기점검 안내 (완료)",
+      "date": "2026-12-15",
+      "time": "11:00",
+      "datetime": "2026-12-15 11:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b211db0b91033e0fd9467c5"
     },
     {
       "title": "[안내] 도서문화상품권 결제 서비스 일시 중단 안내 (퍼플-PC)",
@@ -212,65 +268,16 @@
       "time": "03:17",
       "datetime": "2026-12-09 03:17",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b18c51663a8c19c856b9f06"
-    },
-    {
-      "title": "[안내] 간헐적인 퍼플런처 로그인 실패 현상 (정상화)",
-      "date": "2026-12-09",
-      "time": "01:44",
-      "datetime": "2026-12-09 01:44",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b18b260321f23071b285c56"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [360차]",
-      "date": "2026-12-09",
-      "time": "01:35",
-      "datetime": "2026-12-09 01:35",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b18b044321f23071b285c49"
-    },
-    {
-      "title": "[안내] 12/9(수) 신규 구독 상품 안내",
-      "date": "2026-12-08",
-      "time": "19:30",
-      "datetime": "2026-12-08 19:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b185ab8321f23071b285bab"
-    },
-    {
-      "title": "[안내] 12/9(수) AION2 정기점검 안내 (완료)",
-      "date": "2026-12-08",
-      "time": "11:00",
-      "datetime": "2026-12-08 11:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b17e3302882fec9dc91af37"
-    },
-    {
-      "title": "[안내] 네이버페이 결제 즉시할인 이벤트 안내 (퍼플-PC)",
-      "date": "2026-12-08",
-      "time": "03:30",
-      "datetime": "2026-12-08 03:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1778aa2882fec9dc91aef8"
-    },
-    {
-      "title": "[안내] AION2 정기점검 사전 안내",
-      "date": "2026-12-07",
-      "time": "08:00",
-      "datetime": "2026-12-07 08:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b166780784f350278104faa"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [359차]",
-      "date": "2026-12-07",
-      "time": "01:40",
-      "datetime": "2026-12-07 01:40",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b160e70784f350278104fa3"
-    },
-    {
-      "title": "[안내] 12/4(금) 무점검 패치 안내",
-      "date": "2026-12-04",
-      "time": "09:41",
-      "datetime": "2026-12-04 09:41",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b127207eb228930af90a2f1"
     }
   ],
   "cm": [
+    {
+      "title": "AION2 12월 3주차 업데이트 뉴스",
+      "date": "2026-12-15",
+      "time": "12:50",
+      "datetime": "2026-12-15 12:50",
+      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6b2124b81661b6444b4d896d"
+    },
     {
       "title": "[안내] 챕터1 두 번째 이야기 3차 서버 매칭",
       "date": "2026-12-08",
@@ -389,13 +396,6 @@
       "time": "11:00",
       "datetime": "2026-09-29 11:00",
       "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6abb9a30d97eae18cc40e17e"
-    },
-    {
-      "title": "AION2 9월 4주차 업데이트 뉴스",
-      "date": "2026-09-22",
-      "time": "12:50",
-      "datetime": "2026-09-22 12:50",
-      "url": "https://aion2.plaync.com/ko-kr/board/cm_story/view?articleId=6ab25fb06b722c561dc6a6e3"
     }
   ]
 }
