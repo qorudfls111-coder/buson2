@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 10:33 KST",
+  "updated_at": "2026-12-21 16:54 KST",
   "update": [
     {
       "title": "[안내] 12/16(수) 업데이트 노트 (수정 12/16 6:23)",
@@ -151,6 +151,20 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [365차]",
+      "date": "2026-12-21",
+      "time": "02:10",
+      "datetime": "2026-12-21 02:10",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b288a78792f576aeb6564b2"
+    },
+    {
+      "title": "[안내] KT 휴대폰 결제서비스 일시 중단 안내",
+      "date": "2026-12-21",
+      "time": "01:45",
+      "datetime": "2026-12-21 01:45",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b28849c792f576aeb6564aa"
+    },
+    {
       "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [364차]",
       "date": "2026-12-18",
       "time": "04:50",
@@ -179,7 +193,7 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2226b55afb139813518223"
     },
     {
-      "title": "[안내] Chapter 1. 전반부 종료 및 아이템 삭제 안내",
+      "title": "[안내] Chapter 1. 전반부 종료 및 아이템 삭제 안내 (수정 12/21 16:14)",
       "date": "2026-12-16",
       "time": "02:00",
       "datetime": "2026-12-16 02:00",
@@ -254,20 +268,6 @@
       "time": "08:00",
       "datetime": "2026-12-14 08:00",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1fa2001661b6444b4d88b6"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [362차]",
-      "date": "2026-12-14",
-      "time": "05:00",
-      "datetime": "2026-12-14 05:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=677a6f181661b6444b4d88c7"
-    },
-    {
-      "title": "[안내] 크리스마스 특집 라이브 방송 안내",
-      "date": "2026-12-12",
-      "time": "03:00",
-      "datetime": "2026-12-12 03:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b1cb8b01661b6444b4d8898"
     }
   ],
   "cm": [
