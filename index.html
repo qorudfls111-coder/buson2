@@ -512,7 +512,7 @@ main.wrap{
     <div class="head">
       <h2>🗺️ 던전 · 파밍 DB</h2>
       <p>원정·초월·성역을 선택한 뒤 던전별 오드, 기본 키나, 시간당 수익과 오드 효율을 비교하세요.</p>
-      <p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/23 패치 반영: 원정 <b>공허의 아르카니스</b>(보통 240만 · 어려움 270만)와 초월 <b>서리바람 협곡</b>(1~3단 530만~630만, 오드 80)을 넣었습니다. 서리바람 협곡은 에라쿠스 유적과 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회입니다. 공허의 아르카니스 오드 소모는 공식 자료에 없어 광신과 같은 60으로 계산했습니다. 보상은 NC 공식 확률 정보(12/23 갱신) 기준입니다. <a href="/patch/2026-12-23/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p>
+      <p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/23 패치 반영: 원정 <b>공허의 아르카니스</b>(보통 240만 · 어려움 270만)와 초월 <b>서리바람 협곡</b>(1~3단 530만~630만, 오드 80)을 넣었습니다. 서리바람 협곡은 에라쿠스 유적과 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회입니다. 공허의 아르카니스 오드 소모 60은 게임 화면으로 확인했습니다. 보상은 NC 공식 확률 정보(12/23 갱신) 기준입니다. <a href="/patch/2026-12-23/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p>
     </div>
     <div class="body">
       <div class="dungeon-toolbar">
@@ -536,7 +536,7 @@ main.wrap{
         </select>
         <div class="iwrap"><input id="dg_minutes" value="7"><span class="unit">분/판</span></div>
       </div>
-      <div class="note">키나는 NC 공식 확률 정보(12/23 갱신)의 보스별 확정 키나를 더한 값이고, 오드는 공식 업데이트 노트 기준입니다(공허의 아르카니스는 공식 안내가 없어 60으로 계산). 초월 에라쿠스 유적과 서리바람 협곡은 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회까지만 잡을 수 있습니다. 평균 클리어 시간과 추가 보상 메모는 직접 입력해 저장할 수 있습니다.</div>
+      <div class="note">키나는 NC 공식 확률 정보(12/23 갱신)의 보스별 확정 키나를 더한 값이고, 오드는 공식 업데이트 노트 기준입니다(공허의 아르카니스 60은 공식 노트에 없어 게임 화면으로 확인). 초월 에라쿠스 유적과 서리바람 협곡은 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회까지만 잡을 수 있습니다. 평균 클리어 시간과 추가 보상 메모는 직접 입력해 저장할 수 있습니다.</div>
       <div class="dungeon-grid" id="dungeonGrid"></div>
     </div>
   </div>
@@ -950,7 +950,7 @@ main.wrap{
 </section>
 <section id="page-driver" class="hidden">
 <div class="grid2">
-<div class="card"><div class="head"><h2>🚌 버스 기사 설정</h2><p>던전과 한 판 소비 오드를 고르면 한 판 기본 획득 키나가 자동으로 정해집니다.</p><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/23 패치 반영: 원정 <b>공허의 아르카니스</b>(보통 240만 · 어려움 270만)와 초월 <b>서리바람 협곡</b>(1~3단 530만~630만, 오드 80)을 넣었습니다. 서리바람 협곡은 에라쿠스 유적과 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회입니다. 공허의 아르카니스 오드 소모는 공식 자료에 없어 광신과 같은 60으로 계산했습니다. 보상은 NC 공식 확률 정보(12/23 갱신) 기준입니다. <a href="/patch/2026-12-23/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body">
+<div class="card"><div class="head"><h2>🚌 버스 기사 설정</h2><p>던전과 한 판 소비 오드를 고르면 한 판 기본 획득 키나가 자동으로 정해집니다.</p><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/23 패치 반영: 원정 <b>공허의 아르카니스</b>(보통 240만 · 어려움 270만)와 초월 <b>서리바람 협곡</b>(1~3단 530만~630만, 오드 80)을 넣었습니다. 서리바람 협곡은 에라쿠스 유적과 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회입니다. 공허의 아르카니스 오드 소모 60은 게임 화면으로 확인했습니다. 보상은 NC 공식 확률 정보(12/23 갱신) 기준입니다. <a href="/patch/2026-12-23/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body">
 <div class="fields">
 <div><label>콘텐츠 유형</label><select id="d_content_type">
 <option value="expedition" selected>원정</option>
@@ -1198,7 +1198,7 @@ main.wrap{
 
 <section id="page-sub" class="hidden">
 <div class="grid2">
-<div class="card"><div class="head"><h2>🎒 부캐 버스 설정</h2><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/23 패치 반영: 원정 <b>공허의 아르카니스</b>(보통 240만 · 어려움 270만)와 초월 <b>서리바람 협곡</b>(1~3단 530만~630만, 오드 80)을 넣었습니다. 서리바람 협곡은 에라쿠스 유적과 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회입니다. 공허의 아르카니스 오드 소모는 공식 자료에 없어 광신과 같은 60으로 계산했습니다. 보상은 NC 공식 확률 정보(12/23 갱신) 기준입니다. <a href="/patch/2026-12-23/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body"><div class="fields">
+<div class="card"><div class="head"><h2>🎒 부캐 버스 설정</h2><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/23 패치 반영: 원정 <b>공허의 아르카니스</b>(보통 240만 · 어려움 270만)와 초월 <b>서리바람 협곡</b>(1~3단 530만~630만, 오드 80)을 넣었습니다. 서리바람 협곡은 에라쿠스 유적과 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회입니다. 공허의 아르카니스 오드 소모 60은 게임 화면으로 확인했습니다. 보상은 NC 공식 확률 정보(12/23 갱신) 기준입니다. <a href="/patch/2026-12-23/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body"><div class="fields">
 <div><label>콘텐츠 유형</label><select id="s_content_type">
 <option value="expedition" selected>원정</option>
 <option value="transcendence">초월</option>
@@ -6902,7 +6902,7 @@ function migrateOldSpecSave(){
 
 
 /* 큐브 1회 기준. 보상: NC 확률 정보 '오드 에너지 큐브'(2026-12-23 갱신), 오드: 11/11·12/9 업데이트 노트, bound=각인 키나
-   공허의 아르카니스(12/23)는 오드 소모가 공식 자료에 없어 광신과 같은 60으로 둔다. 서리바람 협곡은 에라쿠스와 최종 보스 처치 횟수(주 5회)를 함께 쓴다 */
+   공허의 아르카니스(12/23) 오드 60은 공식 노트에 없어 게임 화면으로 확인했다(12/23). 서리바람 협곡은 에라쿠스와 최종 보스 처치 횟수(주 5회)를 함께 쓴다 */
 const DUNGEONS=[
   {id:'void-n',group:'공허의 아르카니스',contentType:'expedition',name:'공허의 아르카니스',difficulty:'보통',reward:2400000,ode:60,bound:0,source:'official',entryLevel:55,cp:'950K',extra:''},
   {id:'void-h',group:'공허의 아르카니스',contentType:'expedition',name:'공허의 아르카니스',difficulty:'어려움',reward:2700000,ode:60,bound:0,source:'official',entryLevel:55,cp:'1.15M',extra:''},
