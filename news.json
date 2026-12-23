@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23 16:51 KST",
+  "updated_at": "2026-12-24 00:47 KST",
   "update": [
     {
       "title": "[안내] 12/23(수) 업데이트 노트 (12/23 10:30 수정)",
@@ -151,14 +151,28 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
-      "title": "[안내] 12/23(수) AION2 임시점검 안내 (12/23 16:33 수정)",
+      "title": "[안내] PC방 프리미엄 혜택 안내",
+      "date": "2026-12-23",
+      "time": "10:21",
+      "datetime": "2026-12-23 10:21",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2ba08c792f576aeb6565c6"
+    },
+    {
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [366차]",
+      "date": "2026-12-23",
+      "time": "09:30",
+      "datetime": "2026-12-23 09:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2b9498792f576aeb6565c3"
+    },
+    {
+      "title": "[안내] 12/23(수) AION2 임시점검 안내 (완료)",
       "date": "2026-12-23",
       "time": "07:03",
       "datetime": "2026-12-23 07:03",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2b4740792f576aeb65658e"
     },
     {
-      "title": "[안내] 12월 4주차 알려진 이슈 및 조치 안내 (12/23 13:28 수정)",
+      "title": "[안내] 12월 4주차 알려진 이슈 및 조치 안내 (수정 12/23 18:43)",
       "date": "2026-12-23",
       "time": "03:24",
       "datetime": "2026-12-23 03:24",
@@ -254,20 +268,6 @@
       "time": "19:30",
       "datetime": "2026-12-15 19:30",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b219538b91033e0fd9467a7"
-    },
-    {
-      "title": "[안내] 12/16(수) 신규 영지 상품 안내",
-      "date": "2026-12-15",
-      "time": "19:30",
-      "datetime": "2026-12-15 19:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2195381661b6444b4d8954"
-    },
-    {
-      "title": "[안내] AION2 크리스마스 선물 대방출! 특집 LIVE 방송 보상 안내",
-      "date": "2026-12-15",
-      "time": "14:56",
-      "datetime": "2026-12-15 14:56",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b215500b91033e0fd946854"
     }
   ],
   "cm": [
