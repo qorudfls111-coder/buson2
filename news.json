@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-23 10:23 KST",
+  "updated_at": "2026-12-23 16:51 KST",
   "update": [
     {
-      "title": "[안내] 12/23(수) 업데이트 노트",
+      "title": "[안내] 12/23(수) 업데이트 노트 (12/23 10:30 수정)",
       "date": "2026-12-22",
       "time": "19:30",
       "datetime": "2026-12-22 19:30",
@@ -151,6 +151,20 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 12/23(수) AION2 임시점검 안내 (12/23 16:33 수정)",
+      "date": "2026-12-23",
+      "time": "07:03",
+      "datetime": "2026-12-23 07:03",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2b4740792f576aeb65658e"
+    },
+    {
+      "title": "[안내] 12월 4주차 알려진 이슈 및 조치 안내 (12/23 13:28 수정)",
+      "date": "2026-12-23",
+      "time": "03:24",
+      "datetime": "2026-12-23 03:24",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2b2b20792f576aeb65658c"
+    },
+    {
       "title": "[안내] 12/23(수) 신규 구독 상품 안내",
       "date": "2026-12-22",
       "time": "19:30",
@@ -254,20 +268,6 @@
       "time": "14:56",
       "datetime": "2026-12-15 14:56",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b215500b91033e0fd946854"
-    },
-    {
-      "title": "[안내] 2026 크리스마스 및 신년 기념 쿠폰 안내",
-      "date": "2026-12-15",
-      "time": "14:10",
-      "datetime": "2026-12-15 14:10",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b214a381661b6444b4d89c0"
-    },
-    {
-      "title": "[안내] 12/16(수) AION2 정기점검 안내 (완료)",
-      "date": "2026-12-15",
-      "time": "11:00",
-      "datetime": "2026-12-15 11:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b211db0b91033e0fd9467c5"
     }
   ],
   "cm": [
