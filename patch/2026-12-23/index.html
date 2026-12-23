@@ -336,6 +336,26 @@
       color: #ffd166;
       border: 1px solid #5c4a17;
     }
+    /* 휴대폰: 표를 카드로 바꿔 옆으로 넘기지 않아도 모든 칸이 보이게 */
+    @media (max-width: 600px) {
+      .table-wrap { overflow: visible; }
+      .table-wrap table { min-width: 0; border: 0; background: none; }
+      .table-wrap thead { display: none; }
+      .table-wrap tbody, .table-wrap tr { display: block; }
+      .table-wrap tr { margin: 0 0 8px; padding: 8px 12px; background: #101c2d; border: 1px solid #263d59; border-radius: 10px; }
+      .table-wrap td { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; padding: 2px 0; border: 0; text-align: left; line-height: 1.6; white-space: normal; }
+      .table-wrap td::before { content: attr(data-label); color: #8fa9c7; font-size: 12.5px; font-weight: 700; }
+      .table-wrap td:first-child { display: block; padding: 0 0 5px; margin: 0 0 4px; border-bottom: 1px solid #263d59; color: #ffffff; font-size: 14.5px; font-weight: 800; white-space: normal; }
+      .table-wrap td:first-child::before { content: none; }
+      .table-wrap tr.top { border-color: #5c4a17; }
+      .table-wrap tr.top td:first-child { color: #ffd166; }
+      .table-wrap.keep table { font-size: 12.5px; background: #101c2d; border: 1px solid #263d59; }
+      .table-wrap.keep thead { display: table-header-group; }
+      .table-wrap.keep tbody { display: table-row-group; }
+      .table-wrap.keep tr { display: table-row; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+      .table-wrap.keep th, .table-wrap.keep td, .table-wrap.keep td:first-child { display: table-cell; padding: 7px 4px; margin: 0; font-size: 12.5px; font-weight: 400; color: inherit; border-bottom: 1px solid #263d59; text-align: center; }
+      .table-wrap.keep td::before { content: none; }
+    }
   </style>
 </head>
 
@@ -398,15 +418,15 @@
         <tr><th>구분</th><th class="l">바뀐 내용</th><th class="l">버스 · 파밍 · 스펙 계산에 미치는 영향</th></tr>
       </thead>
       <tbody>
-        <tr class="top"><td>초월</td><td class="l">'서리바람 협곡' 1~3단 추가 (950K · 1.15M · 1.3M)</td><td class="l">한 판 530만~630만 비각인, 오드 1당 최대 78,750 → 오드 효율 1위. 에라쿠스와 합쳐 주 5회</td></tr>
-        <tr class="top"><td>원정</td><td class="l">'공허의 아르카니스' 보통·어려움 추가 (950K · 1.15M)</td><td class="l">한 판 240만·270만 비각인 → 광신보다 판당 30만 많음</td></tr>
-        <tr class="top"><td>스탯</td><td class="l">펫·마석·영석의 전방·후방 피해 증폭 → '전후방 피해 증폭', 전방·후방 피해 내성 → '전후방 피해 내성'</td><td class="l">방향과 상관없이 적용. 나올 확률은 두 옵션을 합친 값 → 펫작·영석으로 맞추기 두 배 쉬움</td></tr>
-        <tr><td>장비</td><td class="l">해방된 백야 · [진]창룡/멸룡 · [진]친위대장 견갑·각반·망토·장신구 추가</td><td class="l">강화 확률은 기존 같은 등급·레벨과 같음</td></tr>
-        <tr><td>주신의 기원</td><td class="l">새 기물 '나침반', 초월 보상 성흔의 유효 기간 삭제</td><td class="l">—</td></tr>
-        <tr><td>어비스</td><td class="l">21개 그룹으로 서버 재매칭, 점령전·나흐마 오후 9시 20분부터 20분 간격</td><td class="l">사용하지 않은 심연의 열쇠 삭제</td></tr>
-        <tr><td>클래스</td><td class="l">검성·수호성·정령성 PVP 하향, 권성·궁성·정령성 오류 수정</td><td class="l">PVE 수치 변경은 없음</td></tr>
-        <tr><td>성역</td><td class="l">루드라 챌린지 난이도 종료, 무스펠의 성배 신규 업적</td><td class="l">—</td></tr>
-        <tr><td>패스</td><td class="l">데바 패스 '타오르는 영광' (2027-01-19 05:00까지 판매)</td><td class="l">오드 에너지(각인) 추가 획득처</td></tr>
+        <tr class="top"><td data-label="구분">초월</td><td data-label="바뀐 내용" class="l">'서리바람 협곡' 1~3단 추가 (950K · 1.15M · 1.3M)</td><td data-label="계산에 미치는 영향" class="l">한 판 530만~630만 비각인, 오드 1당 최대 78,750 → 오드 효율 1위. 에라쿠스와 합쳐 주 5회</td></tr>
+        <tr class="top"><td data-label="구분">원정</td><td data-label="바뀐 내용" class="l">'공허의 아르카니스' 보통·어려움 추가 (950K · 1.15M)</td><td data-label="계산에 미치는 영향" class="l">한 판 240만·270만 비각인 → 광신보다 판당 30만 많음</td></tr>
+        <tr class="top"><td data-label="구분">스탯</td><td data-label="바뀐 내용" class="l">펫·마석·영석의 전방·후방 피해 증폭 → '전후방 피해 증폭', 전방·후방 피해 내성 → '전후방 피해 내성'</td><td data-label="계산에 미치는 영향" class="l">방향과 상관없이 적용. 나올 확률은 두 옵션을 합친 값 → 펫작·영석으로 맞추기 두 배 쉬움</td></tr>
+        <tr><td data-label="구분">장비</td><td data-label="바뀐 내용" class="l">해방된 백야 · [진]창룡/멸룡 · [진]친위대장 견갑·각반·망토·장신구 추가</td><td data-label="계산에 미치는 영향" class="l">강화 확률은 기존 같은 등급·레벨과 같음</td></tr>
+        <tr><td data-label="구분">주신의 기원</td><td data-label="바뀐 내용" class="l">새 기물 '나침반', 초월 보상 성흔의 유효 기간 삭제</td><td data-label="계산에 미치는 영향" class="l">—</td></tr>
+        <tr><td data-label="구분">어비스</td><td data-label="바뀐 내용" class="l">21개 그룹으로 서버 재매칭, 점령전·나흐마 오후 9시 20분부터 20분 간격</td><td data-label="계산에 미치는 영향" class="l">사용하지 않은 심연의 열쇠 삭제</td></tr>
+        <tr><td data-label="구분">클래스</td><td data-label="바뀐 내용" class="l">검성·수호성·정령성 PVP 하향, 권성·궁성·정령성 오류 수정</td><td data-label="계산에 미치는 영향" class="l">PVE 수치 변경은 없음</td></tr>
+        <tr><td data-label="구분">성역</td><td data-label="바뀐 내용" class="l">루드라 챌린지 난이도 종료, 무스펠의 성배 신규 업적</td><td data-label="계산에 미치는 영향" class="l">—</td></tr>
+        <tr><td data-label="구분">패스</td><td data-label="바뀐 내용" class="l">데바 패스 '타오르는 영광' (2027-01-19 05:00까지 판매)</td><td data-label="계산에 미치는 영향" class="l">오드 에너지(각인) 추가 획득처</td></tr>
       </tbody>
     </table>
   </div>
@@ -426,11 +446,11 @@
         <tr><th class="l">던전 · 난이도</th><th>입장</th><th>소비 오드</th><th>한 판 키나</th><th>오드 1당</th><th>시간당 (판당 7분)</th></tr>
       </thead>
       <tbody>
-        <tr><td class="l">공허의 아르카니스 보통</td><td>Lv55 · 950K</td><td>60*</td><td>240만</td><td>40,000</td><td>2,057만</td></tr>
-        <tr><td class="l">공허의 아르카니스 어려움</td><td>Lv55 · 1.15M</td><td>60*</td><td>270만</td><td>45,000</td><td>2,314만</td></tr>
-        <tr><td class="l">서리바람 협곡 1단</td><td>Lv55 · 950K</td><td>80</td><td>530만</td><td>66,250</td><td>4,543만</td></tr>
-        <tr><td class="l">서리바람 협곡 2단</td><td>Lv55 · 1.15M</td><td>80</td><td>580만</td><td>72,500</td><td>4,971만</td></tr>
-        <tr class="top"><td class="l">서리바람 협곡 3단</td><td>Lv55 · 1.3M</td><td>80</td><td>630만</td><td>78,750</td><td>5,400만</td></tr>
+        <tr><td data-label="던전 · 난이도" class="l">공허의 아르카니스 보통</td><td data-label="입장">Lv55 · 950K</td><td data-label="소비 오드">60*</td><td data-label="한 판 키나">240만</td><td data-label="오드 1당">40,000</td><td data-label="시간당 (7분)">2,057만</td></tr>
+        <tr><td data-label="던전 · 난이도" class="l">공허의 아르카니스 어려움</td><td data-label="입장">Lv55 · 1.15M</td><td data-label="소비 오드">60*</td><td data-label="한 판 키나">270만</td><td data-label="오드 1당">45,000</td><td data-label="시간당 (7분)">2,314만</td></tr>
+        <tr><td data-label="던전 · 난이도" class="l">서리바람 협곡 1단</td><td data-label="입장">Lv55 · 950K</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">530만</td><td data-label="오드 1당">66,250</td><td data-label="시간당 (7분)">4,543만</td></tr>
+        <tr><td data-label="던전 · 난이도" class="l">서리바람 협곡 2단</td><td data-label="입장">Lv55 · 1.15M</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">580만</td><td data-label="오드 1당">72,500</td><td data-label="시간당 (7분)">4,971만</td></tr>
+        <tr class="top"><td data-label="던전 · 난이도" class="l">서리바람 협곡 3단</td><td data-label="입장">Lv55 · 1.3M</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">630만</td><td data-label="오드 1당">78,750</td><td data-label="시간당 (7분)">5,400만</td></tr>
       </tbody>
     </table>
   </div>
@@ -469,10 +489,10 @@
         <tr><th class="l">어디서</th><th class="l">패치 전</th><th class="l">12/23 이후</th></tr>
       </thead>
       <tbody>
-        <tr><td class="l">펫작 3·9번 (일반 종족, 영웅·유일)</td><td class="l">전방 · 후방 피해 증폭 각각 21개 중 1개 (4.76%)</td><td class="l">전후방 피해 증폭 9.52% (두 옵션 확률 합계)</td></tr>
-        <tr><td class="l">펫작 6번 (일반 종족, 영웅·유일)</td><td class="l">전방 · 후방 피해 내성 각각 4.76%</td><td class="l">전후방 피해 내성 9.52%</td></tr>
-        <tr><td class="l">펫작 3·6·9번 (특수 종족, 전 등급)</td><td class="l">전방 · 후방 각각 9.09%</td><td class="l">전후방 18.18%</td></tr>
-        <tr class="top"><td class="l">상급 마석·영석, 상급 심연의 마석·영석</td><td class="l">전방 · 후방 피해 증폭 +100 각각 한 줄 0.075%</td><td class="l">전후방 피해 증폭 +100 한 줄 0.15% (기본 +10 0.5%, 상급 +30 0.35%)</td></tr>
+        <tr><td data-label="어디서" class="l">펫작 3·9번 (일반 종족, 영웅·유일)</td><td data-label="패치 전" class="l">전방 · 후방 피해 증폭 각각 21개 중 1개 (4.76%)</td><td data-label="12/23 이후" class="l">전후방 피해 증폭 9.52% (두 옵션 확률 합계)</td></tr>
+        <tr><td data-label="어디서" class="l">펫작 6번 (일반 종족, 영웅·유일)</td><td data-label="패치 전" class="l">전방 · 후방 피해 내성 각각 4.76%</td><td data-label="12/23 이후" class="l">전후방 피해 내성 9.52%</td></tr>
+        <tr><td data-label="어디서" class="l">펫작 3·6·9번 (특수 종족, 전 등급)</td><td data-label="패치 전" class="l">전방 · 후방 각각 9.09%</td><td data-label="12/23 이후" class="l">전후방 18.18%</td></tr>
+        <tr class="top"><td data-label="어디서" class="l">상급 마석·영석, 상급 심연의 마석·영석</td><td data-label="패치 전" class="l">전방 · 후방 피해 증폭 +100 각각 한 줄 0.075%</td><td data-label="12/23 이후" class="l">전후방 피해 증폭 +100 한 줄 0.15% (기본 +10 0.5%, 상급 +30 0.35%)</td></tr>
       </tbody>
     </table>
   </div>
@@ -510,33 +530,34 @@
     어비스 아웃랜드의 '도굴꾼' 효과로 중급·상급 상자가 생기는 확률은 낮아졌습니다.
   </p>
 
-  <div class="table-wrap">
+  <p class="src">시작 시각은 수·토 아티팩트 점령전과 금·일 나흐마가 같습니다.</p>
+  <div class="table-wrap keep">
     <table>
       <thead>
-        <tr><th>그룹</th><th>서부</th><th>동부</th><th>시작 (수·토 점령전 / 금·일 나흐마)</th><th>보스 HP</th></tr>
+        <tr><th>그룹</th><th>서부</th><th>동부</th><th>시작</th><th>보스 HP</th></tr>
       </thead>
       <tbody>
-        <tr><td>1</td><td>시엘</td><td>이슈타르</td><td>오후 9:20</td><td>상</td></tr>
-        <tr><td>2</td><td>네자칸</td><td>카이시넬</td><td>오후 9:40</td><td>중</td></tr>
-        <tr><td>3</td><td>트리니엘</td><td>이스할겐</td><td>오후 10:00</td><td>상</td></tr>
-        <tr><td>4</td><td>바이젤</td><td>파프니르</td><td>오후 9:20</td><td>중</td></tr>
-        <tr><td>5</td><td>마르쿠탄</td><td>아스펠</td><td>오후 9:40</td><td>중</td></tr>
-        <tr><td>6</td><td>유스티엘</td><td>인드나흐</td><td>오후 10:00</td><td>중</td></tr>
-        <tr><td>7</td><td>아리엘</td><td>바바룽</td><td>오후 9:20</td><td>중</td></tr>
-        <tr><td>8</td><td>프레기온</td><td>지켈</td><td>오후 9:40</td><td>상</td></tr>
-        <tr><td>9</td><td>메스람타에다</td><td>브리트라</td><td>오후 10:00</td><td>중</td></tr>
-        <tr><td>10</td><td>네몬</td><td>루미엘</td><td>오후 9:20</td><td>상</td></tr>
-        <tr><td>11</td><td>나니아</td><td>콰이링</td><td>오후 9:40</td><td>중</td></tr>
-        <tr><td>12</td><td>루드라</td><td>무닌</td><td>오후 10:00</td><td>중</td></tr>
-        <tr><td>13</td><td>타하바타</td><td>히타니에</td><td>오후 9:20</td><td>하</td></tr>
-        <tr><td>14</td><td>울고른</td><td>크로메데</td><td>오후 9:40</td><td>하</td></tr>
-        <tr><td>15</td><td>루터스</td><td>페르노스</td><td>오후 10:00</td><td>하</td></tr>
-        <tr><td>16</td><td>다미누</td><td>포에타</td><td>오후 9:20</td><td>하</td></tr>
-        <tr><td>17</td><td>카사카</td><td>젠카카</td><td>오후 9:40</td><td>중</td></tr>
-        <tr><td>18</td><td>바카르마</td><td>에레슈키갈</td><td>오후 10:00</td><td>상</td></tr>
-        <tr><td>19</td><td>챈가룽</td><td>하달</td><td>오후 9:20</td><td>하</td></tr>
-        <tr><td>20</td><td>코치룽</td><td>이스라펠</td><td>오후 9:40</td><td>상</td></tr>
-        <tr><td>21</td><td>티아마트</td><td>오다르</td><td>오후 10:00</td><td>하</td></tr>
+        <tr><td data-label="그룹">1</td><td data-label="서부">시엘</td><td data-label="동부">이슈타르</td><td data-label="시작">오후 9:20</td><td data-label="보스 HP">상</td></tr>
+        <tr><td data-label="그룹">2</td><td data-label="서부">네자칸</td><td data-label="동부">카이시넬</td><td data-label="시작">오후 9:40</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">3</td><td data-label="서부">트리니엘</td><td data-label="동부">이스할겐</td><td data-label="시작">오후 10:00</td><td data-label="보스 HP">상</td></tr>
+        <tr><td data-label="그룹">4</td><td data-label="서부">바이젤</td><td data-label="동부">파프니르</td><td data-label="시작">오후 9:20</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">5</td><td data-label="서부">마르쿠탄</td><td data-label="동부">아스펠</td><td data-label="시작">오후 9:40</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">6</td><td data-label="서부">유스티엘</td><td data-label="동부">인드나흐</td><td data-label="시작">오후 10:00</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">7</td><td data-label="서부">아리엘</td><td data-label="동부">바바룽</td><td data-label="시작">오후 9:20</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">8</td><td data-label="서부">프레기온</td><td data-label="동부">지켈</td><td data-label="시작">오후 9:40</td><td data-label="보스 HP">상</td></tr>
+        <tr><td data-label="그룹">9</td><td data-label="서부">메스람타에다</td><td data-label="동부">브리트라</td><td data-label="시작">오후 10:00</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">10</td><td data-label="서부">네몬</td><td data-label="동부">루미엘</td><td data-label="시작">오후 9:20</td><td data-label="보스 HP">상</td></tr>
+        <tr><td data-label="그룹">11</td><td data-label="서부">나니아</td><td data-label="동부">콰이링</td><td data-label="시작">오후 9:40</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">12</td><td data-label="서부">루드라</td><td data-label="동부">무닌</td><td data-label="시작">오후 10:00</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">13</td><td data-label="서부">타하바타</td><td data-label="동부">히타니에</td><td data-label="시작">오후 9:20</td><td data-label="보스 HP">하</td></tr>
+        <tr><td data-label="그룹">14</td><td data-label="서부">울고른</td><td data-label="동부">크로메데</td><td data-label="시작">오후 9:40</td><td data-label="보스 HP">하</td></tr>
+        <tr><td data-label="그룹">15</td><td data-label="서부">루터스</td><td data-label="동부">페르노스</td><td data-label="시작">오후 10:00</td><td data-label="보스 HP">하</td></tr>
+        <tr><td data-label="그룹">16</td><td data-label="서부">다미누</td><td data-label="동부">포에타</td><td data-label="시작">오후 9:20</td><td data-label="보스 HP">하</td></tr>
+        <tr><td data-label="그룹">17</td><td data-label="서부">카사카</td><td data-label="동부">젠카카</td><td data-label="시작">오후 9:40</td><td data-label="보스 HP">중</td></tr>
+        <tr><td data-label="그룹">18</td><td data-label="서부">바카르마</td><td data-label="동부">에레슈키갈</td><td data-label="시작">오후 10:00</td><td data-label="보스 HP">상</td></tr>
+        <tr><td data-label="그룹">19</td><td data-label="서부">챈가룽</td><td data-label="동부">하달</td><td data-label="시작">오후 9:20</td><td data-label="보스 HP">하</td></tr>
+        <tr><td data-label="그룹">20</td><td data-label="서부">코치룽</td><td data-label="동부">이스라펠</td><td data-label="시작">오후 9:40</td><td data-label="보스 HP">상</td></tr>
+        <tr><td data-label="그룹">21</td><td data-label="서부">티아마트</td><td data-label="동부">오다르</td><td data-label="시작">오후 10:00</td><td data-label="보스 HP">하</td></tr>
       </tbody>
     </table>
   </div>
@@ -550,13 +571,13 @@
         <tr><th>클래스</th><th class="l">스킬</th><th class="l">변경</th></tr>
       </thead>
       <tbody>
-        <tr><td>검성</td><td class="l">내려 찍기 · 올려 치기</td><td class="l">PVP 피해량 10% 하향</td></tr>
-        <tr><td>수호성</td><td class="l">방패 강타</td><td class="l">기절 확률 10% 하향</td></tr>
-        <tr><td>정령성</td><td class="l">소환: 땅의 정령</td><td class="l">도발 적중 확률 30% → 10%</td></tr>
-        <tr><td>정령성</td><td class="l">정령 강림</td><td class="l">패시브 효과 레벨이 항상 1로 표시되던 문제 수정</td></tr>
-        <tr><td>권성</td><td class="l">질풍격 · 폭렬권 · 회생의 계약 · 집중 막기</td><td class="l">특화 조합에 따라 효과가 빠지거나 표시되지 않던 문제 수정</td></tr>
-        <tr><td>궁성</td><td class="l">표적 화살</td><td class="l">2·4·5번 특화 조합 시 정밀 효과 추적 문제 수정</td></tr>
-        <tr><td>공통</td><td class="l">전투 정보 추적</td><td class="l">이로운 효과에 충격 해제 · 무적 중복 불가 추가</td></tr>
+        <tr><td data-label="클래스">검성</td><td data-label="스킬" class="l">내려 찍기 · 올려 치기</td><td data-label="변경" class="l">PVP 피해량 10% 하향</td></tr>
+        <tr><td data-label="클래스">수호성</td><td data-label="스킬" class="l">방패 강타</td><td data-label="변경" class="l">기절 확률 10% 하향</td></tr>
+        <tr><td data-label="클래스">정령성</td><td data-label="스킬" class="l">소환: 땅의 정령</td><td data-label="변경" class="l">도발 적중 확률 30% → 10%</td></tr>
+        <tr><td data-label="클래스">정령성</td><td data-label="스킬" class="l">정령 강림</td><td data-label="변경" class="l">패시브 효과 레벨이 항상 1로 표시되던 문제 수정</td></tr>
+        <tr><td data-label="클래스">권성</td><td data-label="스킬" class="l">질풍격 · 폭렬권 · 회생의 계약 · 집중 막기</td><td data-label="변경" class="l">특화 조합에 따라 효과가 빠지거나 표시되지 않던 문제 수정</td></tr>
+        <tr><td data-label="클래스">궁성</td><td data-label="스킬" class="l">표적 화살</td><td data-label="변경" class="l">2·4·5번 특화 조합 시 정밀 효과 추적 문제 수정</td></tr>
+        <tr><td data-label="클래스">공통</td><td data-label="스킬" class="l">전투 정보 추적</td><td data-label="변경" class="l">이로운 효과에 충격 해제 · 무적 중복 불가 추가</td></tr>
       </tbody>
     </table>
   </div>
@@ -583,11 +604,11 @@
         <tr><th class="l">항목</th><th>기간</th><th class="l">내용</th></tr>
       </thead>
       <tbody>
-        <tr class="top"><td class="l">임시 점검 보상</td><td>12/24(목) 19:00까지</td><td class="l">데바의 특별 보급 상자(희귀) 1개. 기간이 지나면 사라지니 접속해서 받아두세요</td></tr>
-        <tr><td class="l">영지에 찾아온 행운</td><td>12/30(수) 점검 전까지</td><td class="l">내 영지(저택 외부)에 크리스마스 히든 큐브가 생기고, 영지 주인만 기간 중 1회 열 수 있음</td></tr>
-        <tr><td class="l">징글벨 이벤트 (12/16 시작)</td><td>12/30(수) 점검 전까지</td><td class="l">12/23부터 징글벨을 서버 창고에 보관 가능</td></tr>
-        <tr><td class="l">데바 패스 '타오르는 영광'</td><td>2027-01-19 05:00까지 판매</td><td class="l">기본 200만 키나 · 프리미엄 1,000 큐나. 프리미엄은 구매 즉시 오드 에너지(각인) 10개, 40레벨까지 레벨 보상으로 44개</td></tr>
-        <tr><td class="l">쿠폰 AION2WITHYOU (12/16 안내)</td><td>2027-03-03까지</td><td class="l">공식 쿠폰 안내 공지에서 등록 방법 확인</td></tr>
+        <tr class="top"><td data-label="항목" class="l">임시 점검 보상</td><td data-label="기간">12/24(목) 19:00까지</td><td data-label="내용" class="l">데바의 특별 보급 상자(희귀) 1개. 기간이 지나면 사라지니 접속해서 받아두세요</td></tr>
+        <tr><td data-label="항목" class="l">영지에 찾아온 행운</td><td data-label="기간">12/30(수) 점검 전까지</td><td data-label="내용" class="l">내 영지(저택 외부)에 크리스마스 히든 큐브가 생기고, 영지 주인만 기간 중 1회 열 수 있음</td></tr>
+        <tr><td data-label="항목" class="l">징글벨 이벤트 (12/16 시작)</td><td data-label="기간">12/30(수) 점검 전까지</td><td data-label="내용" class="l">12/23부터 징글벨을 서버 창고에 보관 가능</td></tr>
+        <tr><td data-label="항목" class="l">데바 패스 '타오르는 영광'</td><td data-label="기간">2027-01-19 05:00까지 판매</td><td data-label="내용" class="l">기본 200만 키나 · 프리미엄 1,000 큐나. 프리미엄은 구매 즉시 오드 에너지(각인) 10개, 40레벨까지 레벨 보상으로 44개</td></tr>
+        <tr><td data-label="항목" class="l">쿠폰 AION2WITHYOU (12/16 안내)</td><td data-label="기간">2027-03-03까지</td><td data-label="내용" class="l">공식 쿠폰 안내 공지에서 등록 방법 확인</td></tr>
       </tbody>
     </table>
   </div>

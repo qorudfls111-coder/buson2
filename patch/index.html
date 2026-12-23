@@ -333,6 +333,26 @@
       color: #ffd166;
       border: 1px solid #5c4a17;
     }
+    /* 휴대폰: 표를 카드로 바꿔 옆으로 넘기지 않아도 모든 칸이 보이게 */
+    @media (max-width: 600px) {
+      .table-wrap { overflow: visible; }
+      .table-wrap table { min-width: 0; border: 0; background: none; }
+      .table-wrap thead { display: none; }
+      .table-wrap tbody, .table-wrap tr { display: block; }
+      .table-wrap tr { margin: 0 0 8px; padding: 8px 12px; background: #101c2d; border: 1px solid #263d59; border-radius: 10px; }
+      .table-wrap td { display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; padding: 2px 0; border: 0; text-align: left; line-height: 1.6; white-space: normal; }
+      .table-wrap td::before { content: attr(data-label); color: #8fa9c7; font-size: 12.5px; font-weight: 700; }
+      .table-wrap td:first-child { display: block; padding: 0 0 5px; margin: 0 0 4px; border-bottom: 1px solid #263d59; color: #ffffff; font-size: 14.5px; font-weight: 800; white-space: normal; }
+      .table-wrap td:first-child::before { content: none; }
+      .table-wrap tr.top { border-color: #5c4a17; }
+      .table-wrap tr.top td:first-child { color: #ffd166; }
+      .table-wrap.keep table { font-size: 12.5px; background: #101c2d; border: 1px solid #263d59; }
+      .table-wrap.keep thead { display: table-header-group; }
+      .table-wrap.keep tbody { display: table-row-group; }
+      .table-wrap.keep tr { display: table-row; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; }
+      .table-wrap.keep th, .table-wrap.keep td, .table-wrap.keep td:first-child { display: table-cell; padding: 7px 4px; margin: 0; font-size: 12.5px; font-weight: 400; color: inherit; border-bottom: 1px solid #263d59; text-align: center; }
+      .table-wrap.keep td::before { content: none; }
+    }
   </style>
 </head>
 
@@ -403,7 +423,7 @@
         <tr><th>예정일</th><th class="l">내용</th><th class="l">BUSON2 영향</th></tr>
       </thead>
       <tbody>
-        <tr><td>12/30(수)</td><td class="l">어비스 아웃랜드에서 시작 지점이 사라져도 추락하지 않던 현상 정상 수정 (12/23에는 임시로 일정 시간 뒤 사망)</td><td class="l">—</td></tr>
+        <tr><td data-label="예정일">12/30(수)</td><td data-label="내용" class="l">어비스 아웃랜드에서 시작 지점이 사라져도 추락하지 않던 현상 정상 수정 (12/23에는 임시로 일정 시간 뒤 사망)</td><td data-label="BUSON2 영향" class="l">—</td></tr>
       </tbody>
     </table>
   </div>
@@ -436,18 +456,18 @@
         <tr><th>적용일</th><th class="l">공식 업데이트 노트</th><th>BUSON2 요약</th></tr>
       </thead>
       <tbody>
-        <tr class="top"><td>12/23(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b2acfb8792f576aeb65654b" rel="noopener">12/23(수) 업데이트 노트</a></td><td><a href="/patch/2026-12-23/">요약 보기</a></td></tr>
-        <tr><td>12/16(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b219538b91033e0fd946860" rel="noopener">12/16(수) 업데이트 노트</a></td><td><a href="/patch/2026-12-23/#event">12/23 요약에 포함</a></td></tr>
-        <tr><td>12/9(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b181c7e2882fec9dc91af86" rel="noopener">12/9(수) 업데이트 노트</a></td><td><a href="/patch/2026-12-09/">요약 보기</a></td></tr>
-        <tr><td>12/2(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b0f20382f6f863e479f6cef" rel="noopener">12/2(수) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>11/25(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b05e5b8fc9aef09c918ece8" rel="noopener">11/25(수) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>11/18(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6afcab38ebccad0e4b5bad5f" rel="noopener">11/18(수) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>11/14(토)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af77a507d773f10fbeb07f9" rel="noopener">11/14(토) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>11/13(금)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af65300b0586e28ebc4aaa6" rel="noopener">11/13(금) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>11/11(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af370b8577e8c01355e047b" rel="noopener">11/11(수) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>11/4(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6aea36386cfe4756db5b9115" rel="noopener">11/4(수) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>10/28(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6ae0fbb828c7452635072d36" rel="noopener">10/28(수) 업데이트 노트</a></td><td>—</td></tr>
-        <tr><td>10/21(수)</td><td class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6ad7c138577e8c01355e006c" rel="noopener">10/21(수) 업데이트 노트</a></td><td>—</td></tr>
+        <tr class="top"><td data-label="적용일">12/23(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b2acfb8792f576aeb65654b" rel="noopener">12/23(수) 업데이트 노트</a></td><td data-label="BUSON2 요약"><a href="/patch/2026-12-23/">요약 보기</a></td></tr>
+        <tr><td data-label="적용일">12/16(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b219538b91033e0fd946860" rel="noopener">12/16(수) 업데이트 노트</a></td><td data-label="BUSON2 요약"><a href="/patch/2026-12-23/#event">12/23 요약에 포함</a></td></tr>
+        <tr><td data-label="적용일">12/9(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b181c7e2882fec9dc91af86" rel="noopener">12/9(수) 업데이트 노트</a></td><td data-label="BUSON2 요약"><a href="/patch/2026-12-09/">요약 보기</a></td></tr>
+        <tr><td data-label="적용일">12/2(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b0f20382f6f863e479f6cef" rel="noopener">12/2(수) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">11/25(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b05e5b8fc9aef09c918ece8" rel="noopener">11/25(수) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">11/18(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6afcab38ebccad0e4b5bad5f" rel="noopener">11/18(수) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">11/14(토)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af77a507d773f10fbeb07f9" rel="noopener">11/14(토) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">11/13(금)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af65300b0586e28ebc4aaa6" rel="noopener">11/13(금) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">11/11(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6af370b8577e8c01355e047b" rel="noopener">11/11(수) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">11/4(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6aea36386cfe4756db5b9115" rel="noopener">11/4(수) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">10/28(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6ae0fbb828c7452635072d36" rel="noopener">10/28(수) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
+        <tr><td data-label="적용일">10/21(수)</td><td data-label="공식 업데이트 노트" class="l"><a href="https://aion2.plaync.com/ko-kr/board/update/view?articleId=6ad7c138577e8c01355e006c" rel="noopener">10/21(수) 업데이트 노트</a></td><td data-label="BUSON2 요약">—</td></tr>
       </tbody>
     </table>
   </div>

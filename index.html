@@ -74,6 +74,22 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:11px;bor
 .subtab{border:1px solid var(--line);background:#101722;color:#aab5c7;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:800}
 .subtab.active{background:#1d2940;border-color:#5574a7;color:#fff}
 .news-panel.hidden{display:none!important}
+.ph-card{display:block;margin:0 0 10px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#0d131c;color:#c5d0e0;font-size:13.5px;line-height:1.7;text-decoration:none}
+.ph-card:hover{border-color:#5574a7}
+.ph-card.ph-latest{border-color:#5c4a17;border-left:4px solid #ffd166;background:#1d1a10;color:#f1e3b8}
+.ph-card.ph-latest:hover{border-color:#8a6f22;border-left-color:#ffd166}
+.ph-top{display:flex;align-items:center;gap:8px;color:#fff;font-size:15px}
+.ph-latest .ph-top b{color:#ffd166}
+.ph-tag{padding:1px 8px;border-radius:999px;background:#ffd166;color:#1d1a10;font-size:11.5px;font-weight:800}
+.ph-card ul{margin:7px 0 6px;padding-left:18px}
+.ph-card li{margin:2px 0}
+.ph-card li b{color:#fff;margin-right:4px}
+.ph-go{color:#a9c8ff;font-weight:800;font-size:13px}
+.ph-latest .ph-go{color:#ffd166}
+.ph-all{display:inline-block;margin:2px 0 4px;color:#a9c8ff;font-size:13px;font-weight:800;text-decoration:none}
+.ph-all:hover{text-decoration:underline}
+.ph-h3{margin:26px 0 4px;padding-top:20px;border-top:1px solid var(--line);font-size:17px;color:#fff}
+.ph-sub{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.7}
 
 .news-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .news-source{color:#8fa0b8;font-size:12px}
@@ -336,7 +352,7 @@ main.wrap{
 <div class="brand" id="brandHome" role="button" tabindex="0" title="홈으로"><div class="logo"><img src="https://buson2.com/assets/icon-192.png" alt="BUS ON2" width="40" height="40" loading="eager"></div><div><b>BUS ON2</b><small>버스 온2 · 아이온2 효율 연구소</small></div></div>
 <nav>
 <button class="tab active" data-page="home">홈</button>
-<button class="tab" data-page="noticehub">공지</button>
+<button class="tab" data-page="noticehub">패치 요약</button>
 <button class="tab" data-page="dungeon" style="display:none">던전</button>
 <button class="tab" data-page="spec">스펙 계산기</button>
 <button class="tab" data-page="upgrade">스펙업 추천</button>
@@ -432,28 +448,31 @@ main.wrap{
 <section id="page-noticehub" class="hidden">
   <div class="card">
     <div class="head">
-      <h2>📣 아이온2 공식 소식</h2>
-      <p>공지, 업데이트, CM아지트를 한 곳에서 확인하세요.</p>
+      <h2>📌 패치 요약</h2>
+      <p>아이온2 업데이트에서 버스·파밍·스펙 계산이 바뀌는 내용만 골라 정리하고, BUSON2 계산기에 언제 반영했는지 알려드립니다.</p>
     </div>
     <div class="body">
-      <div style="
-        margin-bottom:14px;
-        padding:13px 15px;
-        border:1px solid #263043;
-        border-radius:12px;
-        background:#0d131c;
-        color:#9cabc2;
-        font-size:12.5px;
-        line-height:1.75;
-      ">
-        여기서는 최근 공지·업데이트 제목만 모아서 보여주고, 자세한 내용은 각 항목의
-        '공식 원문' 링크에서 확인할 수 있습니다. 던전 보상이나 오드 소모량이 바뀌는
-        업데이트가 있으면, BUSON2의 던전 DB 수치도 함께 갱신할 예정입니다.
-      </div>
-      <a href="/patch/2026-12-23/" style="display:block;margin:0 0 12px;padding:13px 15px;border:1px solid #5c4a17;border-left:4px solid #ffd166;border-radius:12px;background:#1d1a10;color:#f1e3b8;font-size:13.5px;line-height:1.7;text-decoration:none">
-        <b style="color:#ffd166">📌 BUSON2 패치 요약 · 12/23(수) 업데이트</b><br>
-        새 초월 서리바람 협곡(한 판 최대 630만)·원정 공허의 아르카니스, 펫·마석 전후방 피해 증폭 통합(확률 두 배), 어비스 재매칭까지 버스·파밍·스펙 기준으로 정리했습니다. <span style="color:#ffd166;font-weight:800">요약 보기 →</span>
+      <a class="ph-card ph-latest" href="/patch/2026-12-23/">
+        <span class="ph-top"><span class="ph-tag">최신</span><b>12/23(수) 업데이트</b></span>
+        <ul>
+          <li><b>초월</b> 서리바람 협곡 1~3단 추가 · 한 판 530만~630만, 오드 1당 최대 78,750</li>
+          <li><b>원정</b> 공허의 아르카니스 보통 240만 · 어려움 270만</li>
+          <li><b>스탯</b> 펫·마석·영석의 전방·후방 피해 증폭이 전후방으로 통합, 나올 확률 두 배</li>
+          <li><b>어비스</b> 21개 그룹 재매칭 · 임시 점검 보상 12/24(목) 19시까지</li>
+        </ul>
+        <span class="ph-go">요약 보기 →</span>
       </a>
+      <a class="ph-card" href="/patch/2026-12-09/">
+        <span class="ph-top"><b>12/9(수) 업데이트</b></span>
+        <ul>
+          <li><b>성역</b> 모든 성역 오드 소모 제거 · <b>초월</b> 노이란 1인 모드, 오드 60 → 80과 보상 상향</li>
+        </ul>
+        <span class="ph-go">요약 보기 →</span>
+      </a>
+      <a class="ph-all" href="/patch/">전체 패치 요약 · 다음 업데이트 예정 · 계산기 반영 현황 보기 →</a>
+
+      <h3 class="ph-h3">📣 아이온2 공식 소식</h3>
+      <p class="ph-sub">공식 홈페이지의 최근 공지·업데이트·CM아지트 제목입니다. 자세한 내용은 각 항목의 '공식 원문'에서 볼 수 있습니다.</p>
       <div class="subtabs">
         <button class="subtab active" data-news-key="notice">공지</button>
         <button class="subtab" data-news-key="update">업데이트</button>
@@ -7167,7 +7186,7 @@ function openTabFromHash(){
   const page = location.hash.replace("#", "");
   if(!page) return;
 
-  const tab = document.querySelector(`.tab[data-page="${page==='soul'?'enh':page}"]`);
+  const tab = document.querySelector(`.tab[data-page="${page==='soul'?'enh':(page==='patch'?'noticehub':page)}"]`);
   if(tab) tab.click();
   if(page==='soul'&&typeof soInit==='function') enSetMode('soul');
 }
