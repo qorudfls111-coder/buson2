@@ -64,7 +64,7 @@ const WG_TITLES = [
   { name: '나를 따르라', g: 1, n: 5, eff: '장착하면 PVE 공격력 21 · 관통 180', stats: { 'PVE 공격력': 21 } },
   { name: '떨어지진 않아요', g: 2, n: 3, eff: '장착하면 행동력 145', stats: {} }
 ];
-const WGS = { lv: {}, rate: 'auto', basis: '' };
+const WGS = { lv: {}, rate: 'auto', basis: '', j: 0, g: 0 };
 const wgEl = id => document.getElementById(id);
 const wgWing = n => WG_LIST.find(w => w[0] === n);
 const wgTouched = () => Object.keys(WGS.lv).length > 0;
@@ -72,7 +72,14 @@ const wgTouched = () => Object.keys(WGS.lv).length > 0;
 const wgLv = n => WGS.lv[n] ?? (wgTouched() ? -1 : 0);
 
 /* 비용 */
-function wgPrice() { return { j: parseNum(wgEl('wg_j').value) || 0, g: parseNum(wgEl('wg_g').value) || 0 }; }
+function wgPrice() { return { j: WGS.j, g: WGS.g }; }
+// 조율석 값은 날개 강화 탭과 스펙업 추천 탭이 같이 쓴다
+function wgSetPrice(k, v, from) {
+  WGS[k] = Math.max(0, parseNum(v)); wgSave();
+  [`wg_${k}`, `up_p_${k}`].forEach(id => { const e = wgEl(id); if (e && id !== from) e.value = WGS[k] ? nf(WGS[k]) : ''; });
+  if (wgEl('wg_main')?.dataset.ready) wgShow();
+  upRender();
+}
 // 목표 단계 to로 올리는 한 단계의 평균 비용. rate: auto(가장 싼 성공률) / max(100%) / base(기본 확률)
 function wgStep(g, to, price, rate) {
   const [p, k, j, s, dk = 0, dj = 0, ds = 0] = WG_COST[g][to - 1]; let best = null;
@@ -162,7 +169,15 @@ function wgTitle(T, s, price, rate) {
 const wgVal = (k, v) => `${k.replace('%', '')} ${Number(v.toFixed(2)).toLocaleString('ko-KR')}${k.endsWith('%') ? '%' : ''}`;
 const wgName = w => `<b style="color:${WG_COLOR[w[1]]}">${w[0]}</b>`;
 const wgMats = c => `조율석(유일) ${gwNum(c.j)}개 · 강화석 ${gwNum(c.s)}개`;
-function wgSave() { try { localStorage.setItem(WG_KEY, JSON.stringify({ lv: WGS.lv, rate: WGS.rate, basis: WGS.basis, j: parseNum(wgEl('wg_j').value), g: parseNum(wgEl('wg_g').value) })); } catch (e) { } }
+function wgSave() { try { localStorage.setItem(WG_KEY, JSON.stringify({ lv: WGS.lv, rate: WGS.rate, basis: WGS.basis, j: WGS.j, g: WGS.g })); } catch (e) { } }
+function wgLoad() {
+  try {
+    const d = JSON.parse(localStorage.getItem(WG_KEY) || '{}');
+    WG_LIST.forEach(w => { const v = d.lv?.[w[0]]; if (Number.isInteger(v) && v >= -1 && v <= WG_MAX) WGS.lv[w[0]] = v; });
+    if (['auto', 'max', 'base'].includes(d.rate)) WGS.rate = d.rate; if (typeof d.basis === 'string') WGS.basis = d.basis;
+    if (d.j > 0) WGS.j = Number(d.j); if (d.g > 0) WGS.g = Number(d.g);
+  } catch (e) { }
+}
 
 const WG_HTML = `
 <div class="so-box">
@@ -175,8 +190,8 @@ const WG_HTML = `
   <h3>2. 계산 기준</h3>
   <div class="en-fields wg-fields">
     <div><label>내 스탯</label><select id="wg_basis" onchange="WGS.picked=true;wgSet('basis',this.value)"></select></div>
-    <div><label>조율석(유일) 1개 값 (키나)</label><input id="wg_j" type="text" class="num-comma" inputmode="numeric" placeholder="예: 300,000" oninput="wgSave();wgShow()"></div>
-    <div><label>강화석 1개 값 (키나, 선택)</label><input id="wg_g" type="text" class="num-comma" inputmode="numeric" placeholder="모으고 있으면 비워 두세요" oninput="wgSave();wgShow()"></div>
+    <div><label>조율석(유일) 1개 값 (키나)</label><input id="wg_j" type="text" class="num-comma" inputmode="numeric" placeholder="예: 300,000" oninput="wgSetPrice('j',this.value,'wg_j')"></div>
+    <div><label>강화석 1개 값 (키나, 선택)</label><input id="wg_g" type="text" class="num-comma" inputmode="numeric" placeholder="모으고 있으면 비워 두세요" oninput="wgSetPrice('g',this.value,'wg_g')"></div>
     <div><label>성공률 설정</label><select id="wg_rate" onchange="wgSet('rate',this.value)"><option value="auto">평균 비용이 가장 싸게 (추천)</option><option value="max">항상 100%로</option><option value="base">항상 기본 확률로</option></select></div>
   </div>
   <div id="wg_env" class="so-sub"></div>
@@ -197,26 +212,23 @@ const WG_HTML = `
 <div class="note" style="margin-top:14px;">
   기준: NC 아이온2 확률정보 &gt; <a href="https://probability.plaync.com/aion2/view" target="_blank" rel="noopener" style="color:#91a7ff">날개 강화 확률 · 날개 강화 단계별 보유 효과</a>(2026-12-23 갱신본). 성공 확률, 재료, 능력치는 공식 표 그대로입니다. 실패하면 재료만 잃고 단계는 그대로인 것으로 계산했습니다(공식 표에 실패 벌칙이 따로 없습니다).
   <br><b>예상 딜</b>은 보스전 기준으로 스펙 계산기와 같은 식을 씁니다. PVE 공격력과 보스 공격력은 추가 공격력처럼, 전방·후방 공격력은 방향 유지율만큼만 넣은 근사값입니다. 치명타·명중·관통은 비율로 바꾸는 공식이 공개되지 않아 계산에서 뺐습니다. 그래서 이런 날개가 쓸모없다는 뜻은 아닙니다.
-  <br><b>들어가지 않는 것</b>: 장착 효과(강화해도 오르지 않습니다), PVP, 방어 능력치의 가치. 규칙과 예시 표는 <a href="/wing/" style="color:#91a7ff">날개 강화 가이드</a>에 있습니다.
+  <br><b>들어가지 않는 것</b>: 장착 효과(강화해도 오르지 않습니다), PVP, 방어 능력치의 가치. 장비 강화·돌파, 주신의 기원과 한 순위로 비교하려면 <a href="#upgrade" style="color:#91a7ff" onclick="document.querySelector('.tab[data-page=upgrade]').click();window.scrollTo(0,0);return false">스펙업 추천</a>을 쓰세요. 규칙과 예시 표는 <a href="/wing/" style="color:#91a7ff">날개 강화 가이드</a>에 있습니다.
 </div>`;
 
 function wingInit() {
   const root = wgEl('wg_main'); if (!root) return;
   if (!root.dataset.ready) {
     root.innerHTML = WG_HTML; root.dataset.ready = '1';
-    try {
-      const d = JSON.parse(localStorage.getItem(WG_KEY) || '{}');
-      WG_LIST.forEach(w => { const v = d.lv?.[w[0]]; if (Number.isInteger(v) && v >= -1 && v <= WG_MAX) WGS.lv[w[0]] = v; });
-      if (['auto', 'max', 'base'].includes(d.rate)) WGS.rate = d.rate; if (typeof d.basis === 'string') WGS.basis = d.basis;
-      if (d.j > 0) wgEl('wg_j').value = nf(d.j); if (d.g > 0) wgEl('wg_g').value = nf(d.g);
-    } catch (e) { }
+    if (WGS.j) wgEl('wg_j').value = nf(WGS.j); if (WGS.g) wgEl('wg_g').value = nf(WGS.g);
     wgEl('wg_rate').value = WGS.rate;
   }
   wgBasisOptions(); wgList(); wgShow();
 }
-function wgList() {
-  const names = ['강화하면 딜이 오르는 날개', '치명타 · 명중 · 관통 날개 (딜 계산에는 안 넣음)', '방어 · 생존 · PVP 날개'], open = [...document.querySelectorAll('#wg_list details')].map(d => d.open);
-  wgEl('wg_list').innerHTML = names.map((t, i) => {
+// kinds: 보여줄 묶음 수 (날개 강화 탭은 3묶음 모두, 스펙업 추천은 딜 날개만)
+function wgList(id = 'wg_list', kinds = 3) {
+  const box = wgEl(id); if (!box) return;
+  const names = ['강화하면 딜이 오르는 날개', '치명타 · 명중 · 관통 날개 (딜 계산에는 안 넣음)', '방어 · 생존 · PVP 날개'].slice(0, kinds), open = [...box.querySelectorAll('details')].map(d => d.open);
+  box.innerHTML = names.map((t, i) => {
     const L = WG_LIST.filter(w => wgKind(w) === i).sort((a, b) => a[1] - b[1] || WG_ORDER.indexOf(a[2]) - WG_ORDER.indexOf(b[2])), h = `<div class="wg-grid">${L.map(w => {
       const v = WGS.lv[w[0]] ?? -1, id = WG_LIST.indexOf(w);
       return `<label class="${v >= 0 ? 'on' : ''}">${wgName(w)}<small>+10이면 ${wgVal(w[2], w[3])}</small><select aria-label="${w[0]} 강화 단계" onchange="wgPick(${id},Number(this.value))"><option value="-1">없음</option>${Array.from({ length: 11 }, (_, l) => `<option value="${l}" ${l === v ? 'selected' : ''}>+${l}</option>`).join('')}</select></label>`;
@@ -224,8 +236,9 @@ function wgList() {
     return i ? `<details class="up-more" ${open[i - 1] ? 'open' : ''}><summary>${t} ${L.length}종</summary>${h}</details>` : `<div class="so-group"><b>${t} ${L.length}종</b></div>${h}`;
   }).join('');
 }
-function wgPick(i, v) { WGS.lv[WG_LIST[i][0]] = v; if (Object.values(WGS.lv).every(x => x < 0)) WGS.lv = {}; wgSave(); wgList(); wgShow(); }
-function wgFill(v) { if (v < 0) WGS.lv = {}; else WG_LIST.filter(w => !wgKind(w)).forEach(w => { WGS.lv[w[0]] = v; }); wgSave(); wgList(); wgShow(); }
+function wgPick(i, v) { WGS.lv[WG_LIST[i][0]] = v; if (Object.values(WGS.lv).every(x => x < 0)) WGS.lv = {}; wgChanged(); }
+function wgChanged() { wgSave(); if (wgEl('wg_main')?.dataset.ready) { wgList(); wgShow(); } if (typeof upxChanged === 'function') upxChanged(); }
+function wgFill(v) { if (v < 0) WGS.lv = {}; else WG_LIST.filter(w => !wgKind(w)).forEach(w => { WGS.lv[w[0]] = v; }); wgChanged(); }
 function wgSet(k, v) { WGS[k] = v; wgSave(); wgShow(); }
 
 function wgShow() {
@@ -271,6 +284,7 @@ function wgBudget() {
   out.innerHTML = p.up.length ? `<b>딜 +${p.gain.toFixed(2)}%</b>평균 ${gwKina(p.spent)} 키나로 ${p.up.sort((x, y) => (y.gain[y.l] - x.gain[x.l])).map(x => `${x.w[0]} <u>+${x.c}→+${x.l}</u>`).join(', ')}` : '이 키나로는 올릴 수 있는 단계가 없습니다.';
 }
 
+wgLoad();
 // 스펙 계산기에 다녀오면 바뀐 스탯으로 다시 계산한다
 document.querySelector('.tab[data-page="enh"]')?.addEventListener('click', () => { if (wgEl('wg_main')?.dataset.ready && wgEl('wg_main').style.display !== 'none') wingInit(); });
 if (location.hash === '#wing' && typeof enSetMode === 'function') enSetMode('wing');

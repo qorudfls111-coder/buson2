@@ -1659,7 +1659,7 @@ main.wrap{
   <div class="card">
     <div class="head">
       <h2>📈 다음 스펙업 추천</h2>
-      <p>캐릭터를 불러오면 장비마다 다음 강화·돌파 한 단계의 평균 비용과 예상 딜 상승을 계산해서, 같은 비용으로 딜이 많이 오르는 순서로 보여줍니다.</p>
+      <p>캐릭터를 불러오면 장비 강화·돌파, 날개, 주신의 기원의 평균 비용과 예상 딜 상승을 계산해서, 같은 비용으로 딜이 많이 오르는 순서로 보여줍니다.</p>
     </div>
     <div class="body">
       <div class="up-top">
@@ -1676,14 +1676,20 @@ main.wrap{
             <div><label>돌파석(유일) 시세</label><input id="up_p_u" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
             <div><label>돌파석(영웅) 시세</label><input id="up_p_e" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
             <div><label>상급 돌파석 시세</label><input id="up_p_h" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
+            <div><label>조율석(유일) 값 (날개)</label><input id="up_p_j" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="wgSetPrice('j',this.value,'up_p_j')"></div>
             <div class="wide"><label>정렬</label><select id="up_sort" onchange="upRender()"><option value="per">비용 대비 딜 상승 순 (추천)</option><option value="gain">딜이 많이 오르는 순</option><option value="cost">평균 비용이 싼 순</option></select></div>
           </div>
         </div>
       </div>
+      <div class="cc-slot" style="margin-top:14px">
+        <div class="cc-slot-title">3. 날개와 주신의 기원 (선택)</div>
+        <div id="up_extra"></div>
+      </div>
       <div id="up_out"></div>
       <div class="note" style="margin-top:14px;">
         <b>계산 방법</b>: 다음 단계의 능력치는 공식 캐릭터 정보에서 한 단계 올린 장비를 조회해 가져오고, 비용은 NC 공식 확률표(2026-12-23 갱신본)의 확률·실패 보정으로 구한 평균입니다. 예상 딜은 스펙 계산기와 같은 식이며, 주 공격 방향·치명타율·보스 저항·파티 버프·1인 모드는 스펙 계산기에서 고른 설정을 씁니다.
-        <br><b>들어가지 않는 것</b>: 날개(<a href="#wing" style="color:#91a7ff">날개 강화 계산기</a>에서 따로 계산), 관통·치명타·명중·봉혼석 추가 피해, 방어 능력치의 가치, 장비 교체·계승, 영혼 각인, 마석. 강화석과 각인 재료는 거래할 수 없어 개수만 보여주고 비용에는 넣지 않습니다.
+        <br><b>날개</b>는 +5까지와 +10까지를 한 번에 올리는 비용으로, <b>주신의 기원</b>은 기물 하나(기원 20번)를 만드는 비용으로 비교합니다. 새 기물이 지금 것보다 못하면 바꾸지 않는 것으로 보고 평균을 냈습니다. 누르는 방법은 네 가지 중 비용 대비 딜이 가장 좋은 것을 고릅니다. 중간에 초기화까지 쓰는 방법은 <a href="#giwon" style="color:#91a7ff">주신의 기원 시뮬레이터</a>에 있습니다.
+        <br><b>들어가지 않는 것</b>: 관통·치명타·명중·봉혼석 추가 피해, 방어 능력치의 가치, 장비 교체·계승, 영혼 각인, 마석. 강화석과 각인 재료, 성흔, 기원의 향은 개수만 보여주고 비용에는 넣지 않습니다.
         <br><b>딱 한 단계만 비교합니다.</b> 지금 단계는 효율이 낮아도 그다음 돌파가 좋을 수 있으니, 강화가 덜 된 장비는 최대 강화 후의 돌파까지 같이 생각하세요.
       </div>
     </div>
@@ -1751,7 +1757,7 @@ main.wrap{
       <div class="buson-icon icon-orange">📈</div>
       <h3>아이온2 다음 스펙업 추천</h3>
       <p>
-        닉네임만 넣으면 장비별 다음 강화·돌파 비용과 예상 딜을 계산해
+        장비 강화·돌파, 날개, 주신의 기원을 한 순위로 비교해
         같은 키나로 딜이 많이 오르는 순서를 보여줍니다.
       </p>
       <span class="buson-link orange">바로가기 →</span>
@@ -1922,7 +1928,7 @@ main.wrap{
   <h3>아이온2 다음 스펙업 추천</h3>
   <p>
     캐릭터를 불러와 장비마다 다음 강화·돌파 한 단계의 평균 비용과 예상 딜 상승을 계산하고,
-    비용 대비 딜이 많이 오르는 순서로 보여줍니다.
+    날개 강화와 주신의 기원까지 합쳐 비용 대비 딜이 많이 오르는 순서로 보여줍니다.
   </p>
   <p>
     <a href="/upgrade/">아이온2 다음 스펙업 추천 바로가기 →</a>
@@ -4692,7 +4698,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 @media(max-width:860px){.so-fields3{grid-template-columns:1fr}.so-gear,.so-lines{grid-template-columns:1fr 1fr}}
 /* ===== 다음 스펙업 추천 ===== */
 .up-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.up-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.up-fields{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:900px){.up-fields{grid-template-columns:1fr 1fr}}
 .up-fields .wide{grid-column:1/-1}
 .up-fields label{min-height:0}
 .up-base{margin-top:14px;padding:11px 13px;border:1px solid #29405d;border-radius:11px;background:#0b1625;color:#b8c8db;font-size:12.5px;line-height:1.7}
@@ -4719,6 +4726,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .up-more summary{cursor:pointer;font-size:13px;font-weight:800;color:#c9d6ea}
 .up-more ul{margin:9px 0 2px;padding-left:18px;color:#aab8cc;font-size:12.5px;line-height:1.8}
 .up-more li b{color:#e6ecf7}
+.up-row.hide{display:none}
+.up-step .tag.god{background:#241c08;border-color:#6b551c;color:#ffd980}
+.up-more summary span{margin-left:6px;color:#8fa3c4;font-size:12px;font-weight:600}
+.upx-pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.upx-pieces>div{padding:11px 12px;border:1px solid #263043;border-radius:11px;background:#101826}
+.upx-pieces label{display:block;min-height:0;margin:0;color:#dfe8f7;font-size:13px;font-weight:800}
+.upx-pieces select{margin-top:6px}
+.upx-vals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.upx-vals label{color:#8fa3c4;font-size:11.5px;font-weight:700}
+.upx-vals input{margin-top:3px;padding:7px 9px}
+@media(max-width:760px){.upx-pieces{grid-template-columns:1fr}}
 @media(max-width:980px){.up-row{grid-template-columns:38px minmax(0,1fr) auto}.up-cost{grid-column:2/-1}.up-per{grid-column:2/3}.up-sim{grid-column:3/4}}
 @media(max-width:860px){.up-top{grid-template-columns:1fr}}
 @media(max-width:560px){.up-fields{grid-template-columns:1fr}.up-row{gap:8px 10px;padding:11px 12px}.up-gain b{font-size:16px}}
@@ -12542,7 +12560,8 @@ async function upPick(c) {
       }
       rows.push(row);
     });
-    Object.assign(UP, { c, name, rows, runes, done, failed, skipped: r.skipped, est: upEstimate(r, b, items) });
+    Object.assign(UP, { c, name, rows, runes, done, failed, skipped: r.skipped, est: upEstimate(r, b, items), wing: b.petwing?.wing || null });
+    if (typeof upxHead === 'function') upxHead();
     const p = b.info.profile || {};
     picked.innerHTML = `<div class="cc-card">
       ${p.profileImage ? `<img src="${charDvEsc(p.profileImage)}" alt="" onerror="this.remove()">` : ''}
@@ -12633,6 +12652,7 @@ function upRender() {
   if (!(s.attackOn > 0)) { out.innerHTML = '<div class="up-warn">공격력을 알 수 없어 계산하지 못했습니다. 스펙 계산기에 스탯창 공격력을 넣고 다시 와주세요.</div>'; return; }
   const all = UP.rows.map((r, i) => ({ ...r, i, gain: upGain(s, r.diff), cost: r.mats ? upCostOf(r) : null }));
   const list = all.filter(r => r.gain > 0.0005 && r.cost), noCost = all.filter(r => r.gain > 0.0005 && !r.cost), noGain = all.filter(r => !(r.gain > 0.0005));
+  if (typeof upExtraRows === 'function') list.push(...upExtraRows(s));
   list.forEach(r => { r.per = r.cost.total / r.gain; });
   list.sort((a, b) => sort === 'gain' ? b.gain - a.gain || a.per - b.per : sort === 'cost' ? a.cost.total - b.cost.total || b.gain - a.gain : a.per - b.per);
   const missing = [...new Set(list.flatMap(r => r.cost.missing))];
@@ -12644,8 +12664,9 @@ function upRender() {
   if (missing.length) html += `<div class="up-warn"><b>${missing.map(charDvEsc).join(', ')}</b> 시세를 넣지 않아 그만큼 비용이 빠져 있습니다. 거래소 시세를 넣으면 순위가 정확해집니다.</div>`;
 
   html += list.length ? `<div class="up-list">${list.map((r, k) => {
+    const hide = k >= 12 && !UP.all; if (r.extra) return upExtraHtml(r, k, hide);
     const t = upDiffText(r.diff), c = r.cost;
-    return `<div class="up-row ${k === 0 ? 'best' : ''}">
+    return `<div class="up-row ${k === 0 ? 'best' : ''}${hide ? ' hide' : ''}">
       <div class="up-rank">${k + 1}</div>
       <div><div class="up-slot">${charDvEsc(r.slot)} · ${charDvEsc(r.grade)}</div>
         <div class="up-name" style="color:${r.color}">${charDvEsc(r.name)}</div>
@@ -12656,7 +12677,8 @@ function upRender() {
       <div class="up-per"><small>딜 1%당</small><b>${upKina(r.per)} 키나</b></div>
       <button type="button" class="up-sim" onclick="upOpenSim(${r.i})">강화 시뮬</button>
     </div>`;
-  }).join('')}</div>` : '<div class="up-warn">지금 장비에서는 한 단계 올려 딜이 오르는 강화·돌파가 없습니다.</div>';
+  }).join('')}</div>${list.length > 12 ? `<button type="button" class="wg-more" onclick="UP.all=!UP.all;upRender()">${UP.all ? '12위까지만 보기' : `나머지 ${list.length - 12}개도 보기`}</button>` : ''}` : '<div class="up-warn">지금 장비에서는 한 단계 올려 딜이 오르는 강화·돌파가 없습니다.</div>';
+  if (typeof upExtraNotice === 'function') html = html.replace('<div class="up-list">', upExtraNotice() + '<div class="up-list">');
 
   const li = r => { const t = upDiffText(r.diff); return `<li><b>${charDvEsc(r.slot)}</b> ${upStepText(r)} — ${[t.used, t.rest].filter(Boolean).join(' · ') || (UP_NO_DMG.has(r.cat) ? '방어력·생명력' : '이번 단계는 오르는 능력치 없음')}${r.cost ? ` · 평균 ${upKina(r.cost.total)} 키나` : ''}</li>`; };
   if (noCost.length) html += `<div class="up-warn"><b>공식 확률표에서 비용을 찾지 못한 강화</b><br>${noCost.map(r => `${charDvEsc(r.slot)} ${charDvEsc(r.name)} ${upStepText(r)}: 예상 딜 +${r.gain.toFixed(2)}%`).join('<br>')}</div>`;
@@ -13051,6 +13073,7 @@ if (location.hash === '#soul') enSetMode('soul');
   </div>
 </div>
 <script src="/assets/coupon.js?v=20261224"></script>
-<script src="/assets/giwon.js?v=20261224"></script>
-<script src="/assets/wing.js?v=20261224"></script>
+<script src="/assets/giwon.js?v=20261224b"></script>
+<script src="/assets/wing.js?v=20261224b"></script>
+<script src="/assets/upgrade-extra.js?v=20261224"></script>
 </body></html>

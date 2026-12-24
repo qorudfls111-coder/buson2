@@ -16,8 +16,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://buson2.com/assets/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>아이온2 다음 스펙업 추천 | 강화·돌파 비용 대비 딜 상승</title>
-<meta name="description" content="아이온2 캐릭터 닉네임을 넣으면 장비별 다음 강화·돌파의 평균 키나와 돌파석, 예상 딜 상승을 계산해 비용 대비 딜이 많이 오르는 순서로 보여줍니다. NC 공식 확률표 기준.">
+<title>아이온2 다음 스펙업 추천 | 강화·돌파·날개·주신의 기원 비용 대비 딜</title>
+<meta name="description" content="아이온2 캐릭터 닉네임을 넣으면 장비별 다음 강화·돌파와 날개 강화, 주신의 기원의 평균 비용과 예상 딜 상승을 계산해 비용 대비 딜이 많이 오르는 순서로 보여줍니다. NC 공식 확률표 기준.">
 
   <meta name="robots" content="index, follow">
 
@@ -27,7 +27,7 @@
    <meta property="og:site_name" content="버스온2">
   <meta property="og:url" content="https://buson2.com/upgrade/">
   <meta property="og:title" content="아이온2 다음 스펙업 추천 - 버스온2">
-  <meta property="og:description" content="아이온2 캐릭터 닉네임을 넣으면 장비별 다음 강화·돌파의 평균 키나와 돌파석, 예상 딜 상승을 계산해 비용 대비 딜이 많이 오르는 순서로 보여줍니다. NC 공식 확률표 기준.">
+  <meta property="og:description" content="아이온2 캐릭터 닉네임을 넣으면 장비별 다음 강화·돌파와 날개 강화, 주신의 기원의 평균 비용과 예상 딜 상승을 계산해 비용 대비 딜이 많이 오르는 순서로 보여줍니다. NC 공식 확률표 기준.">
   <meta property="og:image" content="https://buson2.com/assets/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
   "@type": "WebPage",
   "name": "아이온2 다음 스펙업 추천",
   "url": "https://buson2.com/upgrade/",
-  "description": "아이온2 캐릭터 닉네임을 넣으면 장비별 다음 강화·돌파의 평균 키나와 돌파석, 예상 딜 상승을 계산해 비용 대비 딜이 많이 오르는 순서로 보여줍니다. NC 공식 확률표 기준.",
+  "description": "아이온2 캐릭터 닉네임을 넣으면 장비별 다음 강화·돌파와 날개 강화, 주신의 기원의 평균 비용과 예상 딜 상승을 계산해 비용 대비 딜이 많이 오르는 순서로 보여줍니다. NC 공식 확률표 기준.",
   "inLanguage": "ko-KR",
   "isPartOf": {
     "@type": "WebSite",
@@ -489,8 +489,8 @@
     <h1>아이온2 다음 스펙업 추천</h1>
 
     <p class="lead">
-      캐릭터 닉네임을 넣으면 장비마다 다음 강화·돌파 한 단계에 드는 평균 비용과 예상 딜 상승을 계산해서,
-      같은 키나로 딜이 많이 오르는 순서로 보여줍니다. 확률은 NC 공식 확률표(2026-12-23 갱신)를 씁니다.
+      캐릭터 닉네임을 넣으면 장비마다 다음 강화·돌파 한 단계에 드는 평균 비용과 예상 딜 상승을 계산합니다.
+      날개 강화와 주신의 기원도 함께 넣어, 같은 키나로 딜이 많이 오르는 순서로 보여줍니다. 확률은 NC 공식 확률표(2026-12-23 갱신)를 씁니다.
     </p>
 
     <div class="actions">
@@ -543,6 +543,13 @@
     </article>
 
     <article class="card">
+      <h2>날개와 주신의 기원까지</h2>
+      <p>
+        가진 날개의 단계와 성배·양피지·나침반의 상태를 고르면 장비 강화와 같은 순위에 넣어 비교합니다.
+      </p>
+    </article>
+
+    <article class="card">
       <h2>내 스탯창 값으로 계산</h2>
       <p>
         공식 정보로 추정한 스탯 대신, 스펙 계산기에 입력했거나 저장해 둔 값을 골라
@@ -574,6 +581,7 @@
     .bo-data tr.top td{color:#ffd166;font-weight:800}
     .bo-data .bo-note{margin:10px 0 0;color:#7e8ea7;font-size:12.5px;line-height:1.7}
     .bo-data .bo-note a{color:#91a7ff}
+    @media(max-width:700px){.bo-data table{min-width:0!important;font-size:12px}.bo-data th,.bo-data td{padding:8px 5px;white-space:normal;word-break:keep-all}}
   </style>
   <section class="bo-data">
     <h2>같은 피해 증폭 1%인데 비용은 크게 다릅니다</h2>
@@ -620,6 +628,31 @@
     </div>
     <p class="bo-note">
       키나만 보면 유일 장신구가 먼저지만, 유일 돌파석과 영웅 돌파석의 시세 차이에 따라 순서가 바뀔 수 있습니다. 그래서 계산기에 돌파석 시세를 넣는 칸이 있습니다.
+    </p>
+
+    <h3>날개와 주신의 기원을 같이 넣으면</h3>
+    <p class="bo-sub">
+      같은 캐릭터가 딜 날개를 모두 +0으로 갖고 있고 주신의 기원은 아직 하지 않았다고 보면 이렇게 바뀝니다. 날개에 드는 조율석(유일)은 개당 30만 키나로 가정했습니다.
+    </p>
+    <div class="bo-wrap">
+      <table style="min-width:620px">
+        <thead>
+          <tr><th>순위</th><th class="l">다음 단계</th><th>예상 딜</th><th>평균 비용</th><th>딜 1%당</th></tr>
+        </thead>
+        <tbody>
+          <tr class="top"><td>1</td><td class="l">유일 목걸이 · 귀걸이 돌파 3 → 4</td><td>+0.88%</td><td>686만</td><td>777만</td></tr>
+          <tr><td>2</td><td class="l">영웅 무기 · 가더 돌파 3 → 4</td><td>+1.09%</td><td>1,051만</td><td>963만</td></tr>
+          <tr><td>3</td><td class="l">주신의 기원 양피지 만들기</td><td>평균 +1.85%</td><td>2,250만</td><td>1,213만</td></tr>
+          <tr><td>4</td><td class="l">후방 피해 증폭 날개 +0 → +5</td><td>+0.78%</td><td>1,251만</td><td>1,601만</td></tr>
+          <tr><td>5</td><td class="l">PVE 피해 증폭 날개 +0 → +5</td><td>+0.70%</td><td>1,251만</td><td>1,794만</td></tr>
+          <tr><td>6</td><td class="l">무기 피해 증폭 날개 +0 → +5</td><td>+0.62%</td><td>1,251만</td><td>2,022만</td></tr>
+          <tr><td>7</td><td class="l">주신의 기원 나침반 만들기</td><td>평균 +0.53%</td><td>1,125만</td><td>2,140만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      돌파석·강화석·성흔·기원의 향 값은 들어 있지 않습니다. 돌파석 시세를 넣으면 장비 쪽이 뒤로 밀립니다. 조율석을 모아 둬서 살 필요가 없다면 후방 날개 +5가 딜 1%당 458만 키나로 맨 앞에 옵니다.
+      주신의 기원은 운에 따라 결과가 크게 달라지고, 이미 좋은 기물이 있으면 하나 더 만들 때의 평균 이득이 빠르게 줄어듭니다.
     </p>
   </section>
 
@@ -668,10 +701,10 @@
 
     <div class="spec-guide-card blue">
       <div class="spec-guide-icon">④</div>
-      <h3>전투 환경 맞추기</h3>
+      <h3>날개와 기원 고르기</h3>
       <p>
-        주 공격 방향, 파티 버프, 보스 저항, 1인 모드는 스펙 계산기에서 고른 설정을 그대로 씁니다.
-        주로 도는 콘텐츠에 맞게 바꾸면 예상 딜도 같이 바뀝니다.
+        가진 날개의 단계와 지금 낀 성배·양피지·나침반의 수치를 넣으면 장비와 한 순위로 비교합니다.
+        공격 방향·파티 버프·보스 저항은 스펙 계산기에서 고른 설정을 그대로 씁니다.
       </p>
     </div>
 
@@ -745,8 +778,22 @@
       <b>⌄</b>
     </summary>
     <div class="faq-answer">
-      아니요. 지금 착용한 장비의 다음 강화·돌파 한 단계만 비교합니다.
+      아니요. 지금 착용한 장비의 다음 강화·돌파 한 단계와 날개 강화, 주신의 기원만 비교합니다.
       장비 교체는 스펙 계산기의 장비 교체 비교를, 마석은 <a href="/enhance/" style="color:#91a7ff">강화·마석 시뮬레이터</a>를, 영혼 각인 옵션은 <a href="/soul/" style="color:#91a7ff">영혼 조율 계산기</a>를 이용해주세요.
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="faq-number">Q6</span>
+      주신의 기원은 어떻게 비교하나요?
+      <b>⌄</b>
+    </summary>
+    <div class="faq-answer">
+      기원 20번을 채운 기물을 공식 확률로 6,000개 만들어 보고, 지금 낀 기물보다 좋아진 만큼만 이득으로 쳐서 평균을 냅니다.
+      누르는 순서는 겸손 3번 뒤 간절을 1·2·3번, 또는 침묵할 때까지 이어 누르는 네 가지 중 비용 대비 딜이 가장 좋은 것을 고릅니다.
+      권능과 주신의 가호 스킬, 봉혼석 추가 피해, 죽음, 관통은 딜로 바꾸는 값이 공개되지 않아 빠져 있어서 성배는 실제보다 낮게 나옵니다.
+      원하는 가호를 노리는 비용은 <a href="/giwon/" style="color:#91a7ff">주신의 기원 시뮬레이터</a>에서 계산하세요.
     </div>
   </details>
 

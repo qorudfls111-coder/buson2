@@ -193,7 +193,7 @@ function gwRunPiece(name, want, inc, pick, rnd, out, seen) {
     out.t++;
   }
   out.full = true; return finish();
-  function finish() { out.w = w; out.u = u; out.q = q; out.r = r; out.good = w + (q === 1) + (r === 1); out.held = held.length - low; return out; }
+  function finish() { out.w = w; out.u = u; out.q = q; out.r = r; out.good = w + (q === 1) + (r === 1); out.held = held.length - low; out.list = held; return out; }
 }
 // 고정 순서: 겸손 3번 뒤 간절을 최대 d번 이어서 누르고 다시 겸손
 const gwPattern = d => (t, s) => s < 3 || s - 3 >= d ? 0 : 1;
