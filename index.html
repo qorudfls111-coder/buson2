@@ -1659,7 +1659,7 @@ main.wrap{
   <div class="card">
     <div class="head">
       <h2>📈 다음 스펙업 추천</h2>
-      <p>캐릭터를 불러오면 장비 강화·돌파, 날개, 주신의 기원의 평균 비용과 예상 딜 상승을 계산해서, 같은 비용으로 딜이 많이 오르는 순서로 보여줍니다.</p>
+      <p>캐릭터를 불러오면 장비 강화·돌파, 날개, 주신의 기원의 평균 비용과 예상 딜 상승을 계산해서, 같은 비용으로 딜이 많이 오르는 순서로 보여줍니다. 데바니온 다음 포인트는 순위 아래에 있습니다.</p>
     </div>
     <div class="body">
       <div class="up-top">
@@ -1686,9 +1686,15 @@ main.wrap{
         <div id="up_extra"></div>
       </div>
       <div id="up_out"></div>
+      <div class="cc-slot" id="dv_slot" style="margin-top:14px">
+        <div class="cc-slot-title">🌟 데바니온 다음 포인트</div>
+        <div class="so-sub" style="margin:0 0 10px">데바니온은 키나가 아니라 포인트를 쓰므로 위 순위와 따로 계산합니다. 가진 포인트로 딜이 가장 많이 오르는 길을 찾아 찍는 순서대로 보여줍니다.</div>
+        <div id="dv_box"></div>
+      </div>
       <div class="note" style="margin-top:14px;">
         <b>계산 방법</b>: 다음 단계의 능력치는 공식 캐릭터 정보에서 한 단계 올린 장비를 조회해 가져오고, 비용은 NC 공식 확률표(2026-12-23 갱신본)의 확률·실패 보정으로 구한 평균입니다. 예상 딜은 스펙 계산기와 같은 식이며, 주 공격 방향·치명타율·보스 저항·파티 버프·1인 모드는 스펙 계산기에서 고른 설정을 씁니다.
         <br><b>날개</b>는 +5까지와 +10까지를 한 번에 올리는 비용으로, <b>주신의 기원</b>은 기물 하나(기원 20번)를 만드는 비용으로 비교합니다. 새 기물이 지금 것보다 못하면 바꾸지 않는 것으로 보고 평균을 냈습니다. 누르는 방법은 네 가지 중 비용 대비 딜이 가장 좋은 것을 고릅니다. 중간에 초기화까지 쓰는 방법은 <a href="#giwon" style="color:#91a7ff">주신의 기원 시뮬레이터</a>에 있습니다.
+        <br><b>데바니온</b>은 공식 캐릭터 정보의 노드 위치와 찍은 상태를 읽어, 이미 찍은 노드와 이어지는 길을 모두 비교합니다. 노드 하나는 일반 1·희귀 2·전승 3·유일 4포인트입니다. PVP 보드인 아스펠과 보드 초기화 후 다시 찍는 경우는 계산하지 않습니다.
         <br><b>들어가지 않는 것</b>: 관통·치명타·명중·봉혼석 추가 피해, 방어 능력치의 가치, 장비 교체·계승, 영혼 각인, 마석. 강화석과 각인 재료, 성흔, 기원의 향은 개수만 보여주고 비용에는 넣지 않습니다.
         <br><b>딱 한 단계만 비교합니다.</b> 지금 단계는 효율이 낮아도 그다음 돌파가 좋을 수 있으니, 강화가 덜 된 장비는 최대 강화 후의 돌파까지 같이 생각하세요.
       </div>
@@ -1757,8 +1763,8 @@ main.wrap{
       <div class="buson-icon icon-orange">📈</div>
       <h3>아이온2 다음 스펙업 추천</h3>
       <p>
-        장비 강화·돌파, 날개, 주신의 기원을 한 순위로 비교해
-        같은 키나로 딜이 많이 오르는 순서를 보여줍니다.
+        장비 강화·돌파, 날개, 주신의 기원을 한 순위로 비교하고
+        데바니온 다음 포인트를 어디에 찍을지 알려줍니다.
       </p>
       <span class="buson-link orange">바로가기 →</span>
     </a>
@@ -1929,6 +1935,7 @@ main.wrap{
   <p>
     캐릭터를 불러와 장비마다 다음 강화·돌파 한 단계의 평균 비용과 예상 딜 상승을 계산하고,
     날개 강화와 주신의 기원까지 합쳐 비용 대비 딜이 많이 오르는 순서로 보여줍니다.
+    데바니온은 이미 찍은 노드를 읽어 다음 포인트를 어디에 찍을지 순서대로 알려줍니다.
   </p>
   <p>
     <a href="/upgrade/">아이온2 다음 스펙업 추천 바로가기 →</a>
@@ -4755,6 +4762,25 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .upx-vals label{color:#8fa3c4;font-size:11.5px;font-weight:700}
 .upx-vals input{margin-top:3px;padding:7px 9px}
 @media(max-width:760px){.upx-pieces{grid-template-columns:1fr}}
+.dv-pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.dv-pts label{display:block;min-height:0;margin:0 0 6px;color:#dfe8f7;font-size:13px;font-weight:800}.dv-pts small{display:block;margin-top:2px;color:#8fa3c4;font-size:11.5px;font-weight:600;word-break:keep-all}
+.dv-want{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dv-want button{padding:7px 10px;border:1px solid #2c3a52;border-radius:999px;background:#101826;color:#c9d6ea;font-size:12.5px;font-weight:700;cursor:pointer}.dv-want button.on{border-color:#5d8dff;background:#1b2c52;color:#fff}.dv-want i{color:#8fa3c4;font-style:normal}
+#dv_out{margin-top:12px}#dv_out.busy{opacity:.45}
+.dv-group{margin-top:10px;padding:12px;border:1px solid #263043;border-radius:11px;background:#101826}
+.dv-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;color:#fff;font-size:14px}.dv-head span{color:#8df0bd;font-weight:800}
+.dv-row{display:grid;grid-template-columns:46px 1fr 66px 92px;gap:10px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid #1f2a3d}
+.dv-no{color:#7fb0ff;font-weight:900;font-size:13px;text-align:center}.dv-to{color:#c9d6ea;font-size:13.5px;word-break:keep-all}.dv-to b{color:#fff}.dv-way{margin-top:3px;color:#8fa3c4;font-size:12px;word-break:keep-all}
+.dv-to .g-rare{color:#8df0bd}.dv-to .g-legend{color:#9ec5ff}.dv-to .g-unique{color:#ffd980}
+.dv-pt,.dv-gain{text-align:right;font-size:13px;font-weight:800;color:#dfe8f7}.dv-gain{color:#8df0bd}.dv-gain.no{color:#8fa3c4;font-weight:600}
+.dv-save{margin-top:9px;padding:9px 11px;border:1px solid #2f5a45;border-radius:9px;background:#0f2019;color:#c9e8d8;font-size:12.5px;line-height:1.55;word-break:keep-all}.dv-save b{color:#8df0bd}
+.dv-maps .so-tools button.on{border-color:#5d8dff;background:#1b2c52;color:#fff}
+.dv-maps{margin-top:12px}.dv-map{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;max-width:460px;margin:10px auto 0}
+.dv-map i{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:4px;font-size:11px;font-style:normal;font-weight:900;color:#fff}
+.dv-map i[title]{border:1px dashed #3a465c}.dv-map i.g-rare{border-color:#2f7d4b}.dv-map i.g-legend{border-color:#31659f}.dv-map i.g-unique{border-color:#9a6f1d}
+.dv-map i.on{border-style:solid;background:#25324a}.dv-map i.go{border:0;background:#4f7cff}.dv-map i.st{color:#c3bdff}
+.dv-legend{display:flex;justify-content:center;gap:14px;margin-top:9px;color:#8fa3c4;font-size:12px}.dv-legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:5px;border:1px dashed #3a465c;border-radius:3px;vertical-align:-1px}.dv-legend .on::before{border-style:solid;background:#25324a}.dv-legend .go::before{border:0;background:#4f7cff}
+@media(max-width:600px){.dv-pts{grid-template-columns:1fr 1fr}.dv-pts>div:first-child:nth-last-child(even),.dv-pts>div:only-child{grid-column:1/-1}.dv-row{grid-template-columns:40px 1fr auto;gap:4px 8px}.dv-pt{grid-column:3;grid-row:1}.dv-gain{grid-column:3;grid-row:2}.dv-no{grid-column:1;grid-row:1/3}.dv-row>div:nth-child(2){grid-column:2;grid-row:1/3}.dv-map{gap:2px}.dv-map i{font-size:10px}}
 @media(max-width:980px){.up-row{grid-template-columns:38px minmax(0,1fr) auto}.up-cost{grid-column:2/-1}.up-per{grid-column:2/3}.up-sim{grid-column:3/4}}
 @media(max-width:860px){.up-top{grid-template-columns:1fr}}
 @media(max-width:560px){.up-fields{grid-template-columns:1fr}.up-row{gap:8px 10px;padding:11px 12px}.up-gain b{font-size:16px}}
@@ -12553,7 +12579,7 @@ function upFromDetail(c) {
 async function upPick(c) {
   const token = ++UP.token, picked = $('#up_picked'), out = $('#up_out'), name = cleanCharName(c.name);
   const say = t => { if (token === UP.token) picked.innerHTML = `<div class="cc-empty">${charDvEsc(t)}</div>`; };
-  $('#up_results').innerHTML = ''; out.innerHTML = ''; UP.c = null;
+  $('#up_results').innerHTML = ''; out.innerHTML = ''; UP.c = null; if (typeof dvInit === 'function') dvInit();
   say(name + ' 정보를 불러오는 중...');
   try {
     const [b, data] = await Promise.all([charLoadBasics(c), enLoad()]);
@@ -12590,7 +12616,7 @@ async function upPick(c) {
       }
       rows.push(row);
     });
-    Object.assign(UP, { c, name, rows, runes, done, failed, skipped: r.skipped, est: upEstimate(r, b, items), wing: b.petwing?.wing || null });
+    Object.assign(UP, { c, name, rows, runes, done, failed, skipped: r.skipped, est: upEstimate(r, b, items), wing: b.petwing?.wing || null, boards: b.info.daevanion?.boardList || [] });
     if (typeof upxHead === 'function') upxHead();
     const p = b.info.profile || {};
     picked.innerHTML = `<div class="cc-card">
@@ -12677,7 +12703,7 @@ function upCostOf(r) {
 function upStepText(r) { return `${r.step.type === 'brk' ? '돌파 ' : '강화 +'}${r.step.from} → ${r.step.type === 'brk' ? '' : '+'}${r.step.to}`; }
 
 function upRender() {
-  const out = $('#up_out'); if (!out || !UP.c) return;
+  const out = $('#up_out'); if (typeof dvQueue === 'function') dvQueue(); if (!out || !UP.c) return;
   const s = upSpec(), est = $('#up_basis').value === 'est', sort = $('#up_sort').value, round = v => upRound(v).toLocaleString('ko-KR');
   if (!(s.attackOn > 0)) { out.innerHTML = '<div class="up-warn">공격력을 알 수 없어 계산하지 못했습니다. 스펙 계산기에 스탯창 공격력을 넣고 다시 와주세요.</div>'; return; }
   const all = UP.rows.map((r, i) => ({ ...r, i, gain: upGain(s, r.diff), cost: r.mats ? upCostOf(r) : null }));
@@ -13106,4 +13132,5 @@ if (location.hash === '#soul') enSetMode('soul');
 <script src="/assets/giwon.js?v=20261224b"></script>
 <script src="/assets/wing.js?v=20261224b"></script>
 <script src="/assets/upgrade-extra.js?v=20261224"></script>
+<script src="/assets/daevanion.js?v=20261225"></script>
 </body></html>
