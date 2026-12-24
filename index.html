@@ -1442,7 +1442,7 @@ main.wrap{
   <div class="card">
     <div class="head">
       <h2>🃏 아르카나 카드 관리</h2>
-      <p>직업을 고르고 보유 중인 아르카나 카드를 등록하세요. 스킬 합산 레벨은 아래 종합 계산기에서 확인할 수 있습니다.</p>
+      <p>직업을 고르고 보유 중인 아르카나 카드를 등록하세요. 스킬 합산 레벨은 아래 종합 계산기에서 확인할 수 있습니다. 성배·양피지·나침반에 가호를 붙이는 비용은 <a href="#giwon" style="color:#91a7ff">주신의 기원 시뮬레이터</a>에서 계산합니다.</p>
     </div>
     <div class="body">
 
@@ -1532,10 +1532,10 @@ main.wrap{
   <div class="card">
     <div class="head">
       <h2>🔨 강화·돌파·마석·영혼 조율 시뮬레이터</h2>
-      <p>NC 공식 확률정보(장비 강화·돌파 강화·마석/영석·영혼 각인 확률)를 기준으로 목표 강화 단계나 원하는 옵션까지 필요한 시도 횟수와 비용의 기대값을 계산하고 직접 굴려볼 수 있습니다.</p>
+      <p>NC 공식 확률정보(장비 강화·돌파 강화·마석/영석·영혼 각인·주신의 기원 확률)를 기준으로 목표 강화 단계나 원하는 옵션까지 필요한 시도 횟수와 비용의 기대값을 계산하고 직접 굴려볼 수 있습니다.</p>
     </div>
     <div class="body">
-      <div class="subtabs" style="margin-bottom:14px"><button type="button" class="subtab active" id="en_mode_enh" onclick="enSetMode('enh')">장비 강화</button><button type="button" class="subtab" id="en_mode_brk" onclick="enSetMode('brk')">돌파 강화</button><button type="button" class="subtab" id="en_mode_ms" onclick="enSetMode('ms')">마석·영석</button><button type="button" class="subtab" id="en_mode_soul" onclick="enSetMode('soul')">영혼 조율</button></div>
+      <div class="subtabs" style="margin-bottom:14px"><button type="button" class="subtab active" id="en_mode_enh" onclick="enSetMode('enh')">장비 강화</button><button type="button" class="subtab" id="en_mode_brk" onclick="enSetMode('brk')">돌파 강화</button><button type="button" class="subtab" id="en_mode_ms" onclick="enSetMode('ms')">마석·영석</button><button type="button" class="subtab" id="en_mode_soul" onclick="enSetMode('soul')">영혼 조율</button><button type="button" class="subtab" id="en_mode_giwon" onclick="enSetMode('giwon')">주신의 기원</button></div>
       <div id="en_main">
       <div class="en-fields">
         <div><label>장비 대분류</label><select id="en_group" onchange="enSetGroup(this.value)"></select></div>
@@ -1591,6 +1591,7 @@ main.wrap{
           수치는 공식 표에 적힌 값 그대로이며, 결과는 확률 기반 예상치라 실제와 다를 수 있습니다.
         </div>
       </div>
+      <div id="gw_main" style="display:none"></div>
       <div id="so_main" style="display:none">
         <div class="so-box">
           <h3>1. 내 장비 불러오기 <small>(선택)</small></h3>
@@ -1841,6 +1842,15 @@ main.wrap{
       <span class="buson-link purple">바로가기 →</span>
     </a>
 
+    <a href="/giwon/" class="buson-tool-card">
+      <div class="buson-icon icon-orange">🏆</div>
+      <h3>아이온2 주신의 기원 시뮬레이터</h3>
+      <p>
+        성배·양피지·나침반을 직접 눌러 보고, 원하는 가호까지 드는 키나와 다음에 누를 기원을 계산합니다.
+      </p>
+      <span class="buson-link orange">바로가기 →</span>
+    </a>
+
     <a href="#buson-guide" class="buson-tool-card">
       <div class="buson-icon icon-blue">?</div>
       <h3>계산기 사용 방법</h3>
@@ -1915,6 +1925,15 @@ main.wrap{
   </p>
   <p>
     <a href="/soul/">아이온2 영혼 조율 계산기 바로가기 →</a>
+  </p>
+
+  <h3>아이온2 주신의 기원 시뮬레이터</h3>
+  <p>
+    겸손한 기원과 간절한 기원을 공식 확률로 직접 눌러 보고, 원하는 가호가 붙은 기물을 완성할 때까지
+    키나가 평균 얼마나 드는지, 지금은 지를 때인지 끊을 때인지 계산합니다.
+  </p>
+  <p>
+    <a href="/giwon/">아이온2 주신의 기원 시뮬레이터 바로가기 →</a>
   </p>
 
   <h3>아이온2 버스 수익 계산기</h3>
@@ -4554,6 +4573,62 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .so-tip b{color:#ffd980}
 .so-done{padding:13px;border:1px solid #2e8a55;border-radius:10px;background:#0f2418;color:#8df0bd;font-weight:800;font-size:13.5px}
 .so-steps{min-width:0}
+.gw-pieces{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}
+.gw-pieces button{padding:10px 8px;border:1px solid #2c3a55;border-radius:10px;background:#101826;color:#d4deee;cursor:pointer;line-height:1.4}
+.gw-pieces button.on{border-color:#4da1ff;background:#14253d}
+.gw-pieces b{display:block;font-size:14.5px}
+.gw-pieces small{color:#8fa3c4;font-size:11.5px}
+.gw-goal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:12.5px;color:#c9d6ea}
+.gw-goal label{display:inline-flex;align-items:center;gap:7px;min-height:0;margin:0}
+.gw-goal select{width:auto;padding:6px 9px}
+.gw-state{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+.gw-state>div{padding:8px 11px;border:1px solid #263043;border-radius:10px;background:#101826}
+.gw-state span{display:block;font-size:11px;color:#8fa3d9;font-weight:700}
+.gw-state b{font-size:16px;color:#eef4ff}
+.gw-pips{display:flex;gap:3px;margin-top:4px}
+.gw-pips u{flex:1;height:5px;border-radius:3px;background:#263043}
+.gw-pips u.on{background:#ffd166}
+.gw-held{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;margin:10px 0}
+.gw-held .so-chip{cursor:default}
+.gw-held .gw-new{box-shadow:0 0 0 2px #4da1ff66}
+.gw-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.gw-btns button{padding:12px 13px;border:1px solid #39618f;border-radius:11px;background:#12233a;color:#dce8fa;text-align:left;cursor:pointer;line-height:1.5}
+.gw-btns button.risk{border-color:#7a5b1c;background:#221b0d}
+.gw-btns button:disabled{opacity:.45;cursor:default}
+.gw-btns b{display:block;font-size:15px;color:#fff}
+.gw-btns span{display:block;font-size:12.5px;font-weight:700}
+.gw-btns small{display:block;color:#9fb0c9;font-size:11.5px}
+.gw-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gw-opts small{flex-basis:100%;color:#8fa3c4;font-size:11.5px}
+.gw-opts span{padding:4px 10px;border:1px solid #2c3a55;border-radius:8px;background:#101826;font-size:12px}
+.gw-opts span b{color:#dfe8f7}
+.gw-opts span.on{border-color:#3fae7a}
+.gw-opts span.on b{color:#8df0bd}
+.gw-log{max-height:190px;overflow-y:auto;margin:10px 0 0;padding:9px 12px;list-style:none;border:1px solid #1f2937;border-radius:10px;background:#0a1019;font-size:12.5px;color:#9fb0c9;line-height:1.8}
+.gw-log .ok{color:#8df0bd}
+.gw-log .bad{color:#ff9d9d}
+.gw-table{min-width:680px}
+.gw-money{display:grid;grid-template-columns:1fr 2fr;gap:12px;margin-top:12px}
+.gw-budget{align-self:end;font-size:12.5px;color:#9fb0c9}
+.gw-btns+div .so-done{margin-top:10px}
+.gw-budget b{display:block;font-size:20px;color:#8df0bd}
+#gw_plan .rc-stat small{display:block;margin-top:4px;color:#8fa3c4;font-size:11px;line-height:1.5}
+@media(max-width:560px){
+.gw-btns,.gw-money{grid-template-columns:1fr}
+.gw-goal select{max-width:190px}
+.an-calc-wrap:has(>.gw-table){border:0;overflow:visible}
+.gw-table{min-width:0;display:block}
+.gw-table thead{display:none}
+.gw-table tbody{display:grid;gap:8px}
+.gw-table tr{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;padding:10px 12px;border:1px solid #263043;border-radius:10px;background:#101826}
+.gw-table tr.an-calc-met{border-color:#3fae7a}
+.gw-table td,.gw-table tr.an-calc-met td{display:flex;justify-content:space-between;gap:6px;padding:0;border:0;background:none;font-size:12.5px}
+.gw-table td{white-space:nowrap}
+.gw-table td:first-child,.gw-table td:nth-child(2){grid-column:1/-1}
+.gw-table td:first-child{margin-bottom:3px;font-size:13.5px;color:#fff}
+.gw-table td::before{content:attr(data-label);color:#8fa3c4;font-size:11.5px}
+.gw-table td:first-child::before{content:none}
+}
 .so-roll-lines{display:flex;flex-wrap:wrap;gap:7px}
 .so-roll-lines button{padding:8px 12px;border:1px solid #2c3a55;border-radius:9px;background:#101826;color:#c9d6ea;font-size:12.5px;font-weight:800;cursor:pointer}
 .so-roll-lines button.hit{border-color:#3fae7a;background:#12301f;color:#c9ffe2}
@@ -7216,9 +7291,10 @@ function openTabFromHash(){
   const page = location.hash.replace("#", "");
   if(!page) return;
 
-  const tab = document.querySelector(`.tab[data-page="${page==='soul'?'enh':(page==='patch'?'noticehub':page)}"]`);
+  const tab = document.querySelector(`.tab[data-page="${page==='soul'||page==='giwon'?'enh':(page==='patch'?'noticehub':page)}"]`);
   if(tab) tab.click();
   if(page==='soul'&&typeof soInit==='function') enSetMode('soul');
+  if(page==='giwon'&&typeof giwonInit==='function') enSetMode('giwon');
 }
 
 openTabFromHash();
@@ -9373,9 +9449,10 @@ function enShowPrices(){
 function enCatsOf(group){ const all=EN_DATA.groups[group]; return EN.mode==='brk'?all.filter(c=>EN_DATA.b.m[c]):all.filter(c=>EN_DATA.m[c]&&Object.keys(EN_DATA.m[c]).length); }
 function enGradesOf(cat){ return EN.mode==='brk'?EN_DATA.grades.filter(g=>EN_DATA.b.m[cat]&&EN_DATA.b.m[cat][g]!==undefined):EN_DATA.grades.filter(g=>EN_DATA.m[cat][g]&&Object.keys(EN_DATA.m[cat][g]).length); }
 function enSetMode(m){
-  ['enh','brk','ms','soul'].forEach(k=>$('#en_mode_'+k).classList.toggle('active',m===k));
-  $('#en_main').style.display=m==='ms'||m==='soul'?'none':''; $('#ms_main').style.display=m==='ms'?'':'none'; $('#so_main').style.display=m==='soul'?'':'none';
+  ['enh','brk','ms','soul','giwon'].forEach(k=>$('#en_mode_'+k).classList.toggle('active',m===k));
+  $('#en_main').style.display=m==='enh'||m==='brk'?'':'none'; $('#ms_main').style.display=m==='ms'?'':'none'; $('#so_main').style.display=m==='soul'?'':'none'; $('#gw_main').style.display=m==='giwon'?'':'none';
   if(m==='soul'){ soInit(); return; }
+  if(m==='giwon'){ giwonInit(); return; }
   if(m==='ms'){ enLoad().then(d=>{ if(d) msInit(); }); return; }
   EN.mode=m; EN.from=0; EN.to=0;
   if(EN_DATA) enSetGroup(EN.group);
@@ -12916,4 +12993,5 @@ if (location.hash === '#soul') enSetMode('soul');
   </div>
 </div>
 <script src="/assets/coupon.js?v=20261224"></script>
+<script src="/assets/giwon.js?v=20261224"></script>
 </body></html>
