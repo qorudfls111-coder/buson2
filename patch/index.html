@@ -353,6 +353,25 @@
       .table-wrap.keep th, .table-wrap.keep td, .table-wrap.keep td:first-child { display: table-cell; padding: 7px 4px; margin: 0; font-size: 12.5px; font-weight: 400; color: inherit; border-bottom: 1px solid #263d59; text-align: center; }
       .table-wrap.keep td::before { content: none; }
     }
+
+    .cp-code {
+      color: #ffd166;
+      font-family: Consolas, Menlo, monospace;
+      font-weight: 800;
+      user-select: all;
+    }
+
+    .cp-copy {
+      margin-left: 4px;
+      padding: 4px 10px;
+      color: #ffffff;
+      background: #1d3a63;
+      border: 1px solid #34577c;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
   </style>
 </head>
 
@@ -380,7 +399,7 @@
   </div>
 
   <h1>아이온2 패치노트 요약 모음</h1>
-  <p class="updated">최종 업데이트 2026-12-23 · 작성 BUSON2 운영자</p>
+  <p class="updated">최종 업데이트 2026-12-24 · 작성 BUSON2 운영자</p>
 
   <p class="intro">
     아이온2는 매주 수요일 정기점검마다 업데이트 노트가 올라옵니다. 공식 노트는 내용이 길고 직업·이벤트·오류 수정이 섞여 있어서,
@@ -414,6 +433,32 @@
       <li><b>기타:</b> 슈고 페스타·차원 침공 20초 자리 비움 추방, 데바 패스 '이어지는 여정'(12/22까지)</li>
     </ul>
   </div>
+
+
+  <!-- 쿠폰을 바꾸면 홈(index.html) 패치 요약 탭의 쿠폰 목록도 같이 고친다 -->
+  <h2 id="coupon">지금 쓸 수 있는 쿠폰</h2>
+  <p>
+    공식 공지로 확인한 공개 쿠폰입니다(12/24 확인). 세 개 모두 <b>2027년 3월 3일(수) 정기점검 전까지</b>, 전체 서버에서 계정당 1회씩 등록할 수 있습니다.
+  </p>
+  <div class="table-wrap" data-cp-box>
+    <p class="src" data-cp-none hidden>아래 쿠폰은 모두 기간이 지났습니다. 새 쿠폰이 나오면 정리하겠습니다.</p>
+    <table>
+      <thead>
+        <tr><th>쿠폰 코드</th><th class="l">쿠폰</th><th class="l">주요 보상 (모두 각인)</th></tr>
+      </thead>
+      <tbody>
+        <tr data-cp-end="2027-03-03T05:00:00+09:00"><td data-label="쿠폰 코드"><span class="cp-code">AION2WITHYOU</span> <button type="button" class="cp-copy" data-code="AION2WITHYOU">복사</button></td><td data-label="쿠폰" class="l"><a href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b214a381661b6444b4d89c0" rel="noopener">2026 크리스마스 · 신년</a></td><td data-label="주요 보상" class="l">오드 에너지 10, 신비한 펫 상자 100, 최상급 재료 선택 상자 3, 드라코닉 재료 선택 꾸러미 3, 부활의 정령석 10 등 16종</td></tr>
+        <tr data-cp-end="2027-03-03T05:00:00+09:00"><td data-label="쿠폰 코드"><span class="cp-code">THANKSFROMAION2</span> <button type="button" class="cp-copy" data-code="THANKSFROMAION2">복사</button></td><td data-label="쿠폰" class="l"><a href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6afd6dc9e96a444182a29dfe" rel="noopener">2026 대한민국 게임대상 감사</a></td><td data-label="주요 보상" class="l">조율석 영웅 50 · 유일 100, 돌파석 영웅 50 · 유일 100, 상급 마석 · 영석 각 50, 격돌의 룬 상자 50, 오드 에너지 20 등 16종</td></tr>
+        <tr data-cp-end="2027-03-03T05:00:00+09:00"><td data-label="쿠폰 코드"><span class="cp-code">THANKYOUDAEVA</span> <button type="button" class="cp-copy" data-code="THANKYOUDAEVA">복사</button></td><td data-label="쿠폰" class="l"><a href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6af370b8066b033317c02adf" rel="noopener">1주년 기념 축제</a></td><td data-label="주요 보상" class="l">칠흑의 홍옥 날개 외형, 1주년 무기 외형, 오드 에너지 12, 영혼 결정 36,500, 영혼의 서 3,650, 펫 자동 줍기권(30일) 등 20종</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><b>등록 방법:</b> 게임 안 환경설정 → 기타 → 계정 → 쿠폰 등록, 또는 <a href="https://nshop.plaync.com/shop/aion2/coupon" rel="noopener">공식 쿠폰 등록 페이지</a></li>
+    <li><b>캐릭터 확인:</b> 계정당 1회라 보상은 한 캐릭터만 받습니다. 등록하기 전에 받을 캐릭터를 확인하세요.</li>
+    <li><b>THANKSFROMAION2 주의:</b> 오드 에너지 · 외형 변경권 · 콘텐츠 이용 충전권 선택 상자는 2027년 3월 3일 05시에 만료되고, 조율석 · 오드 에너지 등은 서버 창고로 옮길 수 없습니다.</li>
+    <li><b>끝난 쿠폰:</b> HAPPYCHUSEOKAION2(10/14까지), AION2CHAPTERONE(9/30까지)은 더 이상 등록되지 않습니다.</li>
+  </ul>
 
 
   <h2 id="schedule">다음 업데이트 예정</h2>
@@ -539,5 +584,6 @@
   <p>© BUSON2. 본 사이트는 게임 내 효율 계산을 돕기 위한 비공식 팬 도구이며 NCSOFT·아이온2 공식 서비스와 무관합니다. 계산 결과는 참고용입니다.</p>
 </footer>
 
+<script src="/assets/coupon.js?v=20261224"></script>
 </body>
 </html>

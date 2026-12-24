@@ -90,6 +90,13 @@ table{width:100%;border-collapse:collapse;margin-top:14px}th,td{padding:11px;bor
 .ph-all:hover{text-decoration:underline}
 .ph-h3{margin:26px 0 4px;padding-top:20px;border-top:1px solid var(--line);font-size:17px;color:#fff}
 .ph-sub{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.7}
+.ph-sub a,.cp-item a{color:#a9c8ff}
+.cp-item{margin:0 0 10px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;background:#0d131c;color:#c5d0e0;font-size:13px;line-height:1.7}
+.cp-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cp-code{color:#ffd166;font-size:16px;font-weight:800;letter-spacing:.3px;font-family:Consolas,Menlo,monospace;overflow-wrap:anywhere;user-select:all}
+.cp-copy{border:1px solid #5574a7;background:#1d2940;color:#fff;border-radius:8px;padding:5px 12px;font-size:12.5px;font-weight:800;cursor:pointer}
+.cp-copy:disabled{cursor:default}
+.cp-name{margin-top:3px;color:#fff;font-weight:700}
 
 .news-tools{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
 .news-source{color:#8fa0b8;font-size:12px}
@@ -470,6 +477,29 @@ main.wrap{
         <span class="ph-go">요약 보기 →</span>
       </a>
       <a class="ph-all" href="/patch/">전체 패치 요약 · 다음 업데이트 예정 · 계산기 반영 현황 보기 →</a>
+
+      <!-- 쿠폰을 바꾸면 /patch/ 의 #coupon 표도 같이 고친다 -->
+      <h3 class="ph-h3">🎁 지금 쓸 수 있는 쿠폰</h3>
+      <p class="ph-sub">공식 공지로 확인한 공개 쿠폰입니다(12/24 확인). 세 개 모두 <b>2027년 3월 3일(수) 정기점검 전까지</b>, 계정당 1회씩 등록할 수 있습니다.<br>
+        등록: 게임 안 환경설정 → 기타 → 계정 → 쿠폰 등록, 또는 <a href="https://nshop.plaync.com/shop/aion2/coupon" target="_blank" rel="noopener">공식 쿠폰 등록 페이지</a>. 계정당 1회뿐이니 보상을 받을 캐릭터를 먼저 확인하세요.</p>
+      <div data-cp-box>
+        <p class="ph-sub" data-cp-none hidden>위 기간이 모두 지났습니다. 새 쿠폰이 나오면 정리하겠습니다.</p>
+        <div class="cp-item" data-cp-end="2027-03-03T05:00:00+09:00">
+          <div class="cp-line"><span class="cp-code">AION2WITHYOU</span><button type="button" class="cp-copy" data-code="AION2WITHYOU">복사</button></div>
+          <div class="cp-name">2026 크리스마스 · 신년 쿠폰</div>
+          오드 에너지 10, 신비한 펫 상자 100, 최상급 재료 선택 상자 3, 드라코닉 재료 선택 꾸러미 3, 부활의 정령석 10 등 16종 · <a href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b214a381661b6444b4d89c0" target="_blank" rel="noopener">공식 공지</a>
+        </div>
+        <div class="cp-item" data-cp-end="2027-03-03T05:00:00+09:00">
+          <div class="cp-line"><span class="cp-code">THANKSFROMAION2</span><button type="button" class="cp-copy" data-code="THANKSFROMAION2">복사</button></div>
+          <div class="cp-name">2026 대한민국 게임대상 감사 쿠폰</div>
+          조율석 영웅 50 · 유일 100, 돌파석 영웅 50 · 유일 100, 상급 마석 · 영석 각 50, 격돌의 룬 상자 50, 오드 에너지 20 등 16종 · <a href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6afd6dc9e96a444182a29dfe" target="_blank" rel="noopener">공식 공지</a>
+        </div>
+        <div class="cp-item" data-cp-end="2027-03-03T05:00:00+09:00">
+          <div class="cp-line"><span class="cp-code">THANKYOUDAEVA</span><button type="button" class="cp-copy" data-code="THANKYOUDAEVA">복사</button></div>
+          <div class="cp-name">1주년 기념 축제 쿠폰</div>
+          칠흑의 홍옥 날개 외형, 1주년 무기 외형, 오드 에너지 12, 영혼 결정 36,500, 영혼의 서 3,650, 펫 자동 줍기권(30일) 등 20종 · <a href="https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6af370b8066b033317c02adf" target="_blank" rel="noopener">공식 공지</a>
+        </div>
+      </div>
 
       <h3 class="ph-h3">📣 아이온2 공식 소식</h3>
       <p class="ph-sub">공식 홈페이지의 최근 공지·업데이트·CM아지트 제목입니다. 자세한 내용은 각 항목의 '공식 원문'에서 볼 수 있습니다.</p>
@@ -12885,4 +12915,5 @@ if (location.hash === '#soul') enSetMode('soul');
     <div id="infoModalBody" class="info-modal-body"></div>
   </div>
 </div>
+<script src="/assets/coupon.js?v=20261224"></script>
 </body></html>
