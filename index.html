@@ -465,7 +465,7 @@ main.wrap{
           <li><b>초월</b> 서리바람 협곡 1~3단 추가 · 한 판 530만~630만, 오드 1당 최대 78,750</li>
           <li><b>원정</b> 공허의 아르카니스 보통 240만 · 어려움 270만</li>
           <li><b>스탯</b> 펫·마석·영석의 전방·후방 피해 증폭이 전후방으로 통합, 나올 확률 두 배</li>
-          <li><b>어비스</b> 21개 그룹 재매칭 · 임시 점검 보상 12/24(목) 19시까지</li>
+          <li><b>어비스</b> 21개 그룹 재매칭 · 크리스마스 이벤트 12/30(수) 점검 전까지</li>
         </ul>
         <span class="ph-go">요약 보기 →</span>
       </a>
@@ -1520,7 +1520,7 @@ main.wrap{
       <div id="rc_expect"></div>
       <div class="rc-editor" id="rc_editor"></div>
       <div class="note" style="margin-top:14px;">
-        출처: <a href="https://probability.plaync.com/aion2/view?probCategoryId=68f1f99f57c8986afe4405d7" target="_blank" rel="noopener" style="color:#91a7ff">NC 아이온2 확률정보 &gt; 펫 종족 이해도</a>(2026-12-09 갱신본). LV10 등급 확률(영웅 5% · 유일 15% · 전승 30% · 희귀 30% · 일반 20%), 슬롯별 옵션 목록, 수치 범위, 옵션 확률을 공식 표와 모두 대조해 일치함을 확인했습니다. 공식 규칙대로 등급이 먼저 정해진 뒤 그 등급의 옵션이 같은 확률로 나오고, 수치는 범위 안에서 균등하게 정해집니다(수치 단위는 % 옵션 0.1, 그 외 1로 계산). 목표는 옵션별 "최소 등급 이상 + 최소 수치 이상"으로 판정합니다.
+        출처: <a href="https://probability.plaync.com/aion2/view?probCategoryId=68f1f99f57c8986afe4405d7" target="_blank" rel="noopener" style="color:#91a7ff">NC 아이온2 확률정보 &gt; 펫 종족 이해도</a>(2026-12-23 갱신본). LV10 등급 확률(영웅 5% · 유일 15% · 전승 30% · 희귀 30% · 일반 20%), 슬롯별 옵션 목록, 수치 범위, 옵션 확률을 공식 표와 모두 대조해 일치함을 확인했습니다. 공식 규칙대로 등급이 먼저 정해진 뒤 그 등급의 옵션이 같은 확률로 나오고, 수치는 범위 안에서 균등하게 정해집니다(수치 단위는 % 옵션 0.1, 그 외 1로 계산). 목표는 옵션별 "최소 등급 이상 + 최소 수치 이상"으로 판정합니다.
         분석 비용은 공식 확률정보에 없는 항목이라 특수 종족 LV10 인게임 화면에서 확인한 값(잠금 0~8개: 결정 45·50·55·75·120·215·310·405·500, 골드는 결정×200)을 쓰며, 다른 종족도 같다고 가정했습니다.
         지성·야성·자연·변형은 옵션 구성이 같고 "○○족" 이름만 다릅니다. 기대값은 "목표를 달성한 슬롯은 바로 잠근다"는 전략 기준입니다.
       </div>
@@ -1532,10 +1532,10 @@ main.wrap{
   <div class="card">
     <div class="head">
       <h2>🔨 강화·돌파·마석·영혼 조율 시뮬레이터</h2>
-      <p>NC 공식 확률정보(장비 강화·돌파 강화·마석/영석·영혼 각인·주신의 기원 확률)를 기준으로 목표 강화 단계나 원하는 옵션까지 필요한 시도 횟수와 비용의 기대값을 계산하고 직접 굴려볼 수 있습니다.</p>
+      <p>NC 공식 확률정보(장비 강화·돌파 강화·마석/영석·영혼 각인·주신의 기원·날개 강화 확률)를 기준으로 목표 강화 단계나 원하는 옵션까지 필요한 시도 횟수와 비용의 기대값을 계산하고 직접 굴려볼 수 있습니다.</p>
     </div>
     <div class="body">
-      <div class="subtabs" style="margin-bottom:14px"><button type="button" class="subtab active" id="en_mode_enh" onclick="enSetMode('enh')">장비 강화</button><button type="button" class="subtab" id="en_mode_brk" onclick="enSetMode('brk')">돌파 강화</button><button type="button" class="subtab" id="en_mode_ms" onclick="enSetMode('ms')">마석·영석</button><button type="button" class="subtab" id="en_mode_soul" onclick="enSetMode('soul')">영혼 조율</button><button type="button" class="subtab" id="en_mode_giwon" onclick="enSetMode('giwon')">주신의 기원</button></div>
+      <div class="subtabs" style="margin-bottom:14px"><button type="button" class="subtab active" id="en_mode_enh" onclick="enSetMode('enh')">장비 강화</button><button type="button" class="subtab" id="en_mode_brk" onclick="enSetMode('brk')">돌파 강화</button><button type="button" class="subtab" id="en_mode_ms" onclick="enSetMode('ms')">마석·영석</button><button type="button" class="subtab" id="en_mode_soul" onclick="enSetMode('soul')">영혼 조율</button><button type="button" class="subtab" id="en_mode_giwon" onclick="enSetMode('giwon')">주신의 기원</button><button type="button" class="subtab" id="en_mode_wing" onclick="enSetMode('wing')">날개 강화</button></div>
       <div id="en_main">
       <div class="en-fields">
         <div><label>장비 대분류</label><select id="en_group" onchange="enSetGroup(this.value)"></select></div>
@@ -1560,7 +1560,7 @@ main.wrap{
         <div id="en_log" class="en-log"></div>
       </div>
       <div class="note" style="margin-top:14px;">
-        기준: NC 아이온2 확률정보 &gt; 장비 강화 확률·특수 강화·돌파 강화 확률(2026-12-09 갱신본, 전체 대조). 각 단계의 강화 확률에 "강화 실패 시 보정 확률"이 실패 횟수만큼 더해지며, 실패 시 패널티는 모두 "유지"입니다.
+        기준: NC 아이온2 확률정보 &gt; 장비 강화 확률·특수 강화·돌파 강화 확률(2026-12-23 갱신본, 전체 대조). 각 단계의 강화 확률에 "강화 실패 시 보정 확률"이 실패 횟수만큼 더해지며, 실패 시 패널티는 모두 "유지"입니다.
         시도마다 키나와 재료(강화석, 용족의 정수, 돌파석 등 공식 표의 재료)가 소모된다고 계산합니다. 강화석은 거래할 수 없어 시세 환산 없이 개수로만 보여줍니다. 돌파 강화는 장비 레벨과 관계없이 등급(유일·영웅)과 부위별로 정해진 표를 씁니다. 영웅 무기·가더·방어구·목걸이·귀걸이·반지는 +7까지 돌파할 수 있고, +6·+7에는 원정·초월 재료와 기존 돌파석으로 만드는 상급 돌파석이 듭니다. 아뮬렛 강화 주문서는 계시·격전 아뮬렛이 서로 다른 아이템이지만 수량이 같아 한 이름으로 표시했습니다. 확률이 바뀌면 결과도 달라질 수 있습니다.
         <br><b>돌파 1단계 효과(11/11 패치 이후)</b>: 무기·가더 공격력 30 + 피해 증폭 1% · 목걸이·귀걸이·반지·팔찌·브로치 공격력 20 + 방어력 40 + 피해 증폭 1% · 인장 무기 피해 증폭 1% · 아뮬렛 PVE 피해 증폭 1% · 방어구·망토 방어력 80 + 생명력 80 + 생명력 증가 1% + 피해 내성 1% · 허리띠 피해 내성 1%.
       </div>
@@ -1587,11 +1587,12 @@ main.wrap{
           <div id="ms_log" class="en-log"></div>
         </div>
         <div class="note" style="margin-top:14px;">
-          기준: NC 아이온2 확률정보 &gt; 마석/영석 확률(2026-12-09 갱신본)의 옵션별 "획득 확률". 마석과 영석, 각인 여부에 따라 확률표가 같아서 한 목록으로 묶었습니다.
+          기준: NC 아이온2 확률정보 &gt; 마석/영석 확률(2026-12-23 갱신본)의 옵션별 "획득 확률". 마석과 영석, 각인 여부에 따라 확률표가 같아서 한 목록으로 묶었습니다.
           수치는 공식 표에 적힌 값 그대로이며, 결과는 확률 기반 예상치라 실제와 다를 수 있습니다.
         </div>
       </div>
       <div id="gw_main" style="display:none"></div>
+      <div id="wg_main" style="display:none"></div>
       <div id="so_main" style="display:none">
         <div class="so-box">
           <h3>1. 내 장비 불러오기 <small>(선택)</small></h3>
@@ -1645,7 +1646,7 @@ main.wrap{
           </div>
         </div>
         <div class="note" style="margin-top:14px;">
-          기준: NC 아이온2 확률정보 &gt; 영혼 각인 옵션 부여 확률(2026-12-09 갱신본). 조율은 바꾸는 줄을 포함해 지금 붙은 옵션을 뺀 나머지에서 다시 뽑습니다(공식 설명).
+          기준: NC 아이온2 확률정보 &gt; 영혼 각인 옵션 부여 확률(2026-12-23 갱신본). 조율은 바꾸는 줄을 포함해 지금 붙은 옵션을 뺀 나머지에서 다시 뽑습니다(공식 설명).
           빠진 확률을 나누는 "인게임 공식"은 공개되지 않아, 공식 표에서 확인되는 방식(일반 스탯 80% · 스킬 20%를 유지하고 같은 묶음 안에서 나눔)으로 계산했습니다. 실제 공식이 이와 다르면 결과가 10% 정도 달라질 수 있습니다.
           <br><b>재료</b>: 한 줄을 바꿀 때마다 같은 등급의 조율석(또는 장비) 1개. 조율석(유일)은 파편 12개 + 10만 키나, 조율석(영웅)은 조율석(유일) 3개 + 70만 키나로 변환하는 기준입니다(<a href="https://www.inven.co.kr/webzine/news/?news=324181" target="_blank" rel="noopener" style="color:#91a7ff">인벤 2026-12-03 가이드</a>). PVE 추천 순서도 같은 가이드를 따랐습니다.
           <br><b>들어가지 않는 것</b>: 옵션 수치를 올리는 영혼 각인 비용(영혼의 서), 영혼 결속에 드는 현자의 돌.
@@ -1681,8 +1682,8 @@ main.wrap{
       </div>
       <div id="up_out"></div>
       <div class="note" style="margin-top:14px;">
-        <b>계산 방법</b>: 다음 단계의 능력치는 공식 캐릭터 정보에서 한 단계 올린 장비를 조회해 가져오고, 비용은 NC 공식 확률표(2026-12-09 갱신본)의 확률·실패 보정으로 구한 평균입니다. 예상 딜은 스펙 계산기와 같은 식이며, 주 공격 방향·치명타율·보스 저항·파티 버프·1인 모드는 스펙 계산기에서 고른 설정을 씁니다.
-        <br><b>들어가지 않는 것</b>: 관통·치명타·명중·봉혼석 추가 피해, 방어 능력치의 가치, 장비 교체·계승, 영혼 각인, 마석. 강화석과 각인 재료는 거래할 수 없어 개수만 보여주고 비용에는 넣지 않습니다.
+        <b>계산 방법</b>: 다음 단계의 능력치는 공식 캐릭터 정보에서 한 단계 올린 장비를 조회해 가져오고, 비용은 NC 공식 확률표(2026-12-23 갱신본)의 확률·실패 보정으로 구한 평균입니다. 예상 딜은 스펙 계산기와 같은 식이며, 주 공격 방향·치명타율·보스 저항·파티 버프·1인 모드는 스펙 계산기에서 고른 설정을 씁니다.
+        <br><b>들어가지 않는 것</b>: 날개(<a href="#wing" style="color:#91a7ff">날개 강화 계산기</a>에서 따로 계산), 관통·치명타·명중·봉혼석 추가 피해, 방어 능력치의 가치, 장비 교체·계승, 영혼 각인, 마석. 강화석과 각인 재료는 거래할 수 없어 개수만 보여주고 비용에는 넣지 않습니다.
         <br><b>딱 한 단계만 비교합니다.</b> 지금 단계는 효율이 낮아도 그다음 돌파가 좋을 수 있으니, 강화가 덜 된 장비는 최대 강화 후의 돌파까지 같이 생각하세요.
       </div>
     </div>
@@ -1851,6 +1852,15 @@ main.wrap{
       <span class="buson-link orange">바로가기 →</span>
     </a>
 
+    <a href="/wing/" class="buson-tool-card">
+      <div class="buson-icon icon-purple">🪽</div>
+      <h3>아이온2 날개 강화 계산기</h3>
+      <p>
+        가진 날개와 단계를 고르면 비용 대비 딜이 가장 많이 오르는 순서로 다음에 올릴 날개를 알려줍니다.
+      </p>
+      <span class="buson-link purple">바로가기 →</span>
+    </a>
+
     <a href="#buson-guide" class="buson-tool-card">
       <div class="buson-icon icon-blue">?</div>
       <h3>계산기 사용 방법</h3>
@@ -1934,6 +1944,15 @@ main.wrap{
   </p>
   <p>
     <a href="/giwon/">아이온2 주신의 기원 시뮬레이터 바로가기 →</a>
+  </p>
+
+  <h3>아이온2 날개 강화 계산기</h3>
+  <p>
+    날개는 장착하지 않아도 보유 효과가 붙습니다. 유일·전승·희귀 날개 42종의 강화 비용과 효과를 공식 확률표로 계산해
+    어느 날개를 몇 강까지 올리는 게 이득인지, 천지창조 타이틀까지 얼마가 남았는지 알려줍니다.
+  </p>
+  <p>
+    <a href="/wing/">아이온2 날개 강화 계산기 바로가기 →</a>
   </p>
 
   <h3>아이온2 버스 수익 계산기</h3>
@@ -4629,6 +4648,43 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .gw-table td::before{content:attr(data-label);color:#8fa3c4;font-size:11.5px}
 .gw-table td:first-child::before{content:none}
 }
+.wg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px;margin:8px 0}
+.wg-grid label{display:block;min-height:0;margin:0;padding:9px 10px;border:1px solid #263043;border-radius:10px;background:#101826;line-height:1.45}
+.wg-grid label.on{border-color:#3fae7a;background:#0f2119}
+.wg-grid b{display:block;font-size:12.5px;overflow-wrap:anywhere}
+.wg-grid small{display:block;margin:1px 0 6px;color:#8fa3c4;font-size:11.5px;font-weight:600}
+.wg-grid select{width:100%;padding:5px 8px}
+.wg-fields{grid-template-columns:repeat(2,1fr)}
+.wg-rank{display:grid;gap:7px}
+.wg-rank>div{display:grid;grid-template-columns:28px minmax(0,1.5fr) 78px minmax(0,1.5fr) 96px;gap:12px;align-items:center;padding:10px 12px;border:1px solid #263043;border-radius:11px;background:#101826;font-size:13px}
+.wg-rank>div.best{border-color:#39795a;background:#0f2119}
+.wg-rank>div.hide{display:none}
+.wg-rank i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#1a2537;color:#c9d6ea;font-style:normal;font-weight:900;font-size:12.5px}
+.wg-rank b{color:#eef4ff;font-size:14px}
+.wg-rank span{color:#ffd980;font-weight:800;white-space:nowrap}
+.wg-rank small{display:block;color:#8fa3c4;font-size:11.5px;line-height:1.5}
+.wg-rank .g b{color:#8df0bd}
+.wg-rank .p b{color:#ffd980}
+.wg-more{display:block;width:100%;margin-top:8px;padding:9px;border:1px solid #33435a;border-radius:9px;background:#151f2d;color:#bcd0ff;font-weight:800;font-size:12.5px;cursor:pointer}
+.wg-titles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.wg-titles>div{padding:12px 13px;border:1px solid #263043;border-radius:11px;background:#101826;font-size:12.5px}
+.wg-titles>div>b{display:block;font-size:14.5px;color:#fff}
+.wg-titles p{margin:6px 0 8px;color:#c9d6ea;line-height:1.5}
+.wg-titles strong{display:block;color:#ffd980;font-size:17px}
+.wg-titles small{display:block;margin-top:2px;color:#8fa3c4;font-size:11.5px;line-height:1.5}
+.wg-titles em{font-style:normal;color:#7f8ca3}
+.wg-odds{width:100%;border-collapse:collapse;font-size:13px}
+.wg-odds th,.wg-odds td{padding:8px 6px;border-bottom:1px solid #1f2837;text-align:center}
+.wg-odds th{color:#8fa3c4;font-size:12px}
+.wg-odds td:last-child{color:#8df0bd;font-weight:800}
+#wg_budget_out u{text-decoration:none;color:#ffd980;white-space:nowrap}
+@media(max-width:560px){
+.wg-grid{grid-template-columns:1fr 1fr}
+.wg-fields{grid-template-columns:1fr}
+.wg-rank>div{grid-template-columns:28px minmax(0,1fr) auto;gap:6px 10px}
+.wg-rank>div>div:nth-child(4){grid-column:2}
+.wg-rank .g,.wg-rank .p{text-align:right}
+}
 .so-roll-lines{display:flex;flex-wrap:wrap;gap:7px}
 .so-roll-lines button{padding:8px 12px;border:1px solid #2c3a55;border-radius:9px;background:#101826;color:#c9d6ea;font-size:12.5px;font-weight:800;cursor:pointer}
 .so-roll-lines button.hit{border-color:#3fae7a;background:#12301f;color:#c9ffe2}
@@ -7291,10 +7347,11 @@ function openTabFromHash(){
   const page = location.hash.replace("#", "");
   if(!page) return;
 
-  const tab = document.querySelector(`.tab[data-page="${page==='soul'||page==='giwon'?'enh':(page==='patch'?'noticehub':page)}"]`);
+  const tab = document.querySelector(`.tab[data-page="${page==='soul'||page==='giwon'||page==='wing'?'enh':(page==='patch'?'noticehub':page)}"]`);
   if(tab) tab.click();
   if(page==='soul'&&typeof soInit==='function') enSetMode('soul');
   if(page==='giwon'&&typeof giwonInit==='function') enSetMode('giwon');
+  if(page==='wing'&&typeof wingInit==='function') enSetMode('wing');
 }
 
 openTabFromHash();
@@ -9449,10 +9506,11 @@ function enShowPrices(){
 function enCatsOf(group){ const all=EN_DATA.groups[group]; return EN.mode==='brk'?all.filter(c=>EN_DATA.b.m[c]):all.filter(c=>EN_DATA.m[c]&&Object.keys(EN_DATA.m[c]).length); }
 function enGradesOf(cat){ return EN.mode==='brk'?EN_DATA.grades.filter(g=>EN_DATA.b.m[cat]&&EN_DATA.b.m[cat][g]!==undefined):EN_DATA.grades.filter(g=>EN_DATA.m[cat][g]&&Object.keys(EN_DATA.m[cat][g]).length); }
 function enSetMode(m){
-  ['enh','brk','ms','soul','giwon'].forEach(k=>$('#en_mode_'+k).classList.toggle('active',m===k));
-  $('#en_main').style.display=m==='enh'||m==='brk'?'':'none'; $('#ms_main').style.display=m==='ms'?'':'none'; $('#so_main').style.display=m==='soul'?'':'none'; $('#gw_main').style.display=m==='giwon'?'':'none';
+  ['enh','brk','ms','soul','giwon','wing'].forEach(k=>$('#en_mode_'+k).classList.toggle('active',m===k));
+  $('#en_main').style.display=m==='enh'||m==='brk'?'':'none'; $('#ms_main').style.display=m==='ms'?'':'none'; $('#so_main').style.display=m==='soul'?'':'none'; $('#gw_main').style.display=m==='giwon'?'':'none'; $('#wg_main').style.display=m==='wing'?'':'none';
   if(m==='soul'){ soInit(); return; }
   if(m==='giwon'){ giwonInit(); return; }
+  if(m==='wing'){ wingInit(); return; }
   if(m==='ms'){ enLoad().then(d=>{ if(d) msInit(); }); return; }
   EN.mode=m; EN.from=0; EN.to=0;
   if(EN_DATA) enSetGroup(EN.group);
@@ -12994,4 +13052,5 @@ if (location.hash === '#soul') enSetMode('soul');
 </div>
 <script src="/assets/coupon.js?v=20261224"></script>
 <script src="/assets/giwon.js?v=20261224"></script>
+<script src="/assets/wing.js?v=20261224"></script>
 </body></html>

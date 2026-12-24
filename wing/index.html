@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="ko">
+<head>
+   <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D4LT1W5QL2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-D4LT1W5QL2');
+</script>
+  <meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="https://buson2.com/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://buson2.com/assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="https://buson2.com/assets/apple-touch-icon.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>아이온2 날개 강화 계산기 | 다음에 올릴 날개 순서, +10 비용, 천지창조</title>
+<meta name="description" content="아이온2 날개 42종의 보유 효과와 강화 비용을 NC 공식 확률로 계산합니다. 가진 날개와 강화 단계를 고르면 딜 1%당 비용이 낮은 순서로 다음에 올릴 날개를 알려주고, 천지창조 타이틀까지 남은 비용도 보여줍니다.">
+
+  <meta name="robots" content="index, follow">
+
+  <link rel="canonical" href="https://buson2.com/wing/">
+
+  <meta property="og:type" content="website">
+   <meta property="og:site_name" content="버스온2">
+  <meta property="og:url" content="https://buson2.com/wing/">
+  <meta property="og:title" content="아이온2 날개 강화 계산기 - 버스온2">
+  <meta property="og:description" content="아이온2 날개 42종의 보유 효과와 강화 비용을 NC 공식 확률로 계산합니다. 가진 날개와 강화 단계를 고르면 딜 1%당 비용이 낮은 순서로 다음에 올릴 날개를 알려주고, 천지창조 타이틀까지 남은 비용도 보여줍니다.">
+  <meta property="og:image" content="https://buson2.com/assets/og-image.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://buson2.com/assets/og-image.png">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "아이온2 날개 강화 계산기",
+  "url": "https://buson2.com/wing/",
+  "description": "아이온2 날개 42종의 보유 효과와 강화 비용을 NC 공식 확률로 계산합니다. 가진 날개와 강화 단계를 고르면 딜 1%당 비용이 낮은 순서로 다음에 올릴 날개를 알려주고, 천지창조 타이틀까지 남은 비용도 보여줍니다.",
+  "inLanguage": "ko-KR",
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "버스온2",
+    "alternateName": "BUSON2",
+    "url": "https://buson2.com/"
+  }
+}
+</script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090b10;
+      --panel: #111621;
+      --line: #263043;
+      --text: #eef4ff;
+      --muted: #9cabc2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top, #12192a 0, #090b10 48%);
+      color: var(--text);
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        "Pretendard",
+        "Malgun Gothic",
+        sans-serif;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: auto;
+      padding: 56px 20px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: .04em;
+      color: #91a7ff;
+    }
+
+    .hero {
+      padding: 48px 0 30px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.18;
+      margin: 12px 0 18px;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      border: 1px solid var(--line);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #6f8cff, #7d72ff);
+      color: white;
+    }
+
+    .secondary {
+      background: #111621;
+      color: #dce6f8;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 38px;
+    }
+
+    .card,
+    .info {
+      background: #111621;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin: 0 0 9px;
+    }
+
+    .card p,
+    .info p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .info {
+      margin-top: 38px;
+    }
+
+    .info h2 {
+      margin-top: 0;
+    }
+
+    table.od-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    table.od-table th,
+    table.od-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      color: var(--muted);
+    }
+
+    table.od-table th {
+      color: #dce6f8;
+      font-weight: 800;
+    }
+
+    table.od-table td.num {
+      color: #8df0bd;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .wrap {
+        padding: 34px 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      table.od-table {
+        font-size: 12px;
+      }
+    }
+     /* ===== BUSON2 DRIVER GUIDE ===== */
+
+.spec-guide{
+  margin-top:28px;
+  padding:26px;
+  border:1px solid #263b57;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at top right,rgba(59,130,246,.10),transparent 35%),
+    linear-gradient(180deg,#111c2e,#0e1726);
+}
+
+.spec-guide-head{
+  margin-bottom:24px;
+}
+
+.spec-guide-badge{
+  display:inline-block;
+  padding:5px 10px;
+  margin-bottom:12px;
+  border:1px solid #3577d4;
+  border-radius:999px;
+  color:#60a5fa;
+  background:#0b1a2f;
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.05em;
+}
+
+.spec-guide-head h2{
+  margin:0 0 10px;
+  color:#f8fafc;
+  font-size:24px;
+  line-height:1.35;
+}
+
+.spec-guide-head p{
+  margin:0;
+  max-width:900px;
+  color:#9fb0c8;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.spec-guide-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.spec-guide-card{
+  min-height:250px;
+  padding:22px 18px;
+  border:1px solid #293b55;
+  border-radius:14px;
+  background:linear-gradient(180deg,#142033,#0e1725);
+  transition:transform .18s ease,border-color .18s ease;
+}
+
+.spec-guide-card:hover{
+  transform:translateY(-3px);
+  border-color:#3b82f6;
+}
+
+.spec-guide-icon{
+  width:48px;
+  height:48px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:18px;
+  border-radius:13px;
+  color:white;
+  font-size:23px;
+  font-weight:900;
+}
+
+.spec-guide-card.purple .spec-guide-icon{
+  background:linear-gradient(135deg,#7c3aed,#6366f1);
+  box-shadow:0 0 22px rgba(124,58,237,.35);
+}
+
+.spec-guide-card.green .spec-guide-icon{
+  background:linear-gradient(135deg,#059669,#22c55e);
+  box-shadow:0 0 22px rgba(34,197,94,.30);
+}
+
+.spec-guide-card.orange .spec-guide-icon{
+  background:linear-gradient(135deg,#d97706,#f59e0b);
+  box-shadow:0 0 22px rgba(245,158,11,.30);
+}
+
+.spec-guide-card.blue .spec-guide-icon{
+  background:linear-gradient(135deg,#2563eb,#3b82f6);
+  box-shadow:0 0 22px rgba(59,130,246,.30);
+}
+
+.spec-guide-card h3{
+  margin:0 0 12px;
+  color:#f8fafc;
+  font-size:16px;
+  line-height:1.5;
+}
+
+.spec-guide-card p{
+  margin:0;
+  color:#9fb0c8;
+  font-size:13px;
+  line-height:1.75;
+}
+
+
+/* FAQ */
+
+.spec-faq{
+  margin-top:18px;
+  padding:24px;
+  border:1px solid #263b57;
+  border-radius:18px;
+  background:
+    radial-gradient(circle at top left,rgba(59,130,246,.08),transparent 30%),
+    #111c2e;
+}
+
+.spec-faq-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+}
+
+.spec-faq-title > span{
+  width:38px;
+  height:38px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,#2563eb,#3b82f6);
+  color:#fff;
+  font-size:20px;
+  font-weight:900;
+}
+
+.spec-faq-title small{
+  display:block;
+  margin-bottom:2px;
+  color:#60a5fa;
+  font-size:10px;
+  font-weight:800;
+}
+
+.spec-faq-title h2{
+  margin:0;
+  color:#f8fafc;
+  font-size:20px;
+}
+
+.spec-faq details{
+  margin-top:9px;
+  overflow:hidden;
+  border:1px solid #293d5a;
+  border-radius:12px;
+  background:#0c1624;
+}
+
+.spec-faq summary{
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 16px;
+  color:#f1f5f9;
+  font-size:13px;
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+}
+
+.spec-faq summary::-webkit-details-marker{
+  display:none;
+}
+
+.spec-faq summary b{
+  margin-left:auto;
+  color:#60a5fa;
+  transition:transform .2s ease;
+}
+
+.spec-faq details[open] summary b{
+  transform:rotate(180deg);
+}
+
+.faq-number{
+  width:30px;
+  height:30px;
+  flex:0 0 30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:#2563eb;
+  color:#fff;
+  font-size:10px;
+  font-weight:900;
+}
+
+.faq-answer{
+  padding:0 56px 17px;
+  color:#9fb0c8;
+  font-size:13px;
+  line-height:1.75;
+}
+
+
+/* 모바일 */
+
+@media(max-width:850px){
+
+  .spec-guide-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:600px){
+
+  .spec-guide{
+    padding:18px 14px;
+    border-radius:14px;
+  }
+
+  .spec-guide-head h2{
+    font-size:20px;
+  }
+
+  .spec-guide-grid{
+    grid-template-columns:1fr;
+  }
+
+  .spec-guide-card{
+    min-height:auto;
+  }
+
+  .spec-faq{
+    padding:18px 14px;
+  }
+
+  .spec-faq-title h2{
+    font-size:17px;
+  }
+
+  .faq-answer{
+    padding:0 16px 16px;
+  }
+
+}
+  </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3238904354498849"
+     crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+<main class="wrap">
+
+  <div class="brand">
+    BUSON2 · 아이온2 효율 계산기
+  </div>
+
+  <section class="hero">
+
+    <h1>아이온2 날개 강화 계산기</h1>
+
+    <p class="lead">
+      가진 날개와 강화 단계를 고르면 다음에 어느 날개를 올려야 비용 대비 딜이 가장 많이 오르는지 순서대로 알려줍니다.
+      유일·전승·희귀 42종의 보유 효과와 강화 확률은 NC 공식 확률표(2026-12-23 갱신)를 그대로 씁니다.
+    </p>
+
+    <div class="actions">
+
+      <a class="btn primary" href="/#wing">
+        계산기 열기
+      </a>
+
+      <a class="btn secondary" href="/upgrade/">
+        장비 스펙업 추천
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <section class="grid">
+
+    <article class="card">
+      <h2>다음에 올릴 날개</h2>
+      <p>
+        날개마다 +5까지, +10까지 올리는 비용과 예상 딜을 계산해 딜 1%당 비용이 낮은 순서로 세웁니다.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>가진 키나로 어디까지</h2>
+      <p>
+        쓸 수 있는 키나를 넣으면 어느 날개를 몇 강까지 올리는 게 가장 이득인지 한 번에 보여줍니다.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>천지창조까지 남은 비용</h2>
+      <p>
+        유일 날개 15종을 +10으로 만드는 데 남은 키나·조율석·강화석과 타이틀을 얻었을 때의 예상 딜을 계산합니다.
+      </p>
+    </article>
+
+    <article class="card">
+      <h2>성공률 몇 %로 누를까</h2>
+      <p>
+        기본 확률로 누를 때와 재료를 더 넣어 100%로 누를 때의 평균 비용을 단계마다 비교합니다.
+      </p>
+    </article>
+
+  </section>
+
+  <style>
+    .bo-data{margin:40px 0 0}
+    .bo-data h2{margin:0 0 8px;color:#fff;font-size:22px}
+    .bo-data h3{margin:26px 0 8px;color:#dfe8f7;font-size:17px}
+    .bo-data .bo-sub{margin:0 0 12px;color:#9cabc2;font-size:14px;line-height:1.7}
+    .bo-data .bo-sub b{color:#ffd166}
+    .bo-data ul.bo-sub{padding-left:20px}
+    .bo-data .bo-wrap{overflow-x:auto;border:1px solid #263043;border-radius:12px;background:#0d131c}
+    .bo-data table{width:100%;border-collapse:collapse;font-size:14px}
+    .bo-data th,.bo-data td{padding:10px 12px;border-bottom:1px solid #1f2837;text-align:center}
+    .bo-data th{background:#141b28;color:#dfe8f7;font-weight:800}
+    .bo-data tbody tr:last-child td{border-bottom:0}
+    .bo-data th.l,.bo-data td.l{text-align:left}
+    .bo-data tr.top td{color:#ffd166;font-weight:800}
+    .bo-data td.go{color:#8df0bd;font-weight:800}
+    .bo-data td.no{color:#ff9d9d;font-weight:800}
+    .bo-data .bo-note{margin:10px 0 0;color:#7e8ea7;font-size:12.5px;line-height:1.7}
+    .bo-data .bo-note a,.bo-data .bo-sub a{color:#91a7ff}
+    @media(max-width:560px){.bo-data table{font-size:12.5px}.bo-data th,.bo-data td{padding:8px 5px;word-break:keep-all}}
+  </style>
+  <section class="bo-data">
+    <h2>날개는 +5까지 넓게, 그다음 +10</h2>
+    <p class="bo-sub">
+      날개는 <b>장착하지 않아도 가진 것만으로 보유 효과가 붙고</b>, 강화하면 그 효과가 올라갑니다. 효과는 +1마다 똑같은 폭으로 오르는데 비용은 뒤로 갈수록 커집니다.
+      유일 날개를 +5에서 +10으로 올리면 얻는 효과는 +0에서 +5까지와 같지만 키나는 <b>4.5배</b> 듭니다. 그래서 딜이 오르는 날개를 모두 +5까지 올린 뒤에 +10으로 가는 게 대체로 이득입니다.
+    </p>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th class="l">날개 1개 평균</th><th>키나</th><th>조율석(유일)</th><th>강화석</th></tr>
+        </thead>
+        <tbody>
+          <tr class="top"><td class="l">유일 +0 → +5</td><td>357만</td><td>30개</td><td>13,356개</td></tr>
+          <tr><td class="l">유일 +5 → +10</td><td>1,600만</td><td>130개</td><td>63,800개</td></tr>
+          <tr><td class="l">전승 +0 → +5</td><td>197만</td><td>19개</td><td>7,200개</td></tr>
+          <tr><td class="l">전승 +5 → +10</td><td>399만</td><td>34개</td><td>15,840개</td></tr>
+          <tr><td class="l">희귀 +0 → +5</td><td>115만</td><td>12개</td><td>4,200개</td></tr>
+          <tr><td class="l">희귀 +5 → +10</td><td>234만</td><td>22개</td><td>9,240개</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      기본 확률로 누르고, 실패하면 재료만 잃고 단계는 그대로인 것으로 계산한 평균입니다. 실제 부담은 조율석(유일) 값에 크게 달라집니다. 조율석을 개당 30만 키나로 치면 유일 날개 하나를 +5까지 올리는 데 약 1,250만, +10까지는 약 6,750만 키나입니다.
+    </p>
+
+    <h3>딜이 오르는 날개 18종</h3>
+    <p class="bo-sub">
+      모두 유일 등급이라 비용은 같습니다. 그래서 <b>오르는 능력치가 곧 순서</b>입니다. 아래는 예시 스탯으로 계산한 예상 딜입니다.
+    </p>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th class="l">날개</th><th class="l">+10 효과</th><th>+5 딜</th><th>+10 딜</th></tr>
+        </thead>
+        <tbody>
+          <tr class="top"><td class="l">악몽</td><td class="l">강타 2%</td><td>0.95%</td><td>1.90%</td></tr>
+          <tr><td class="l">투사 · 푸른 전광 · 뒤틀린 공허</td><td class="l">무기 피해 증폭 2%</td><td>0.77%</td><td>1.54%</td></tr>
+          <tr><td class="l">숲 정령 · 푸른 파도</td><td class="l">PVE 피해 증폭 3%</td><td>0.65%</td><td>1.30%</td></tr>
+          <tr><td class="l">일깨운 긍지 · 타락한 황금깃</td><td class="l">후방 피해 증폭 2%</td><td>0.64%</td><td>1.28%</td></tr>
+          <tr><td class="l">드라마타 둥지</td><td class="l">피해 증폭 2%</td><td>0.43%</td><td>0.87%</td></tr>
+          <tr><td class="l">어둠의 장막 · 아크 데바의 태동하는 · 찬란한 사랑 · 고대 아울라우</td><td class="l">PVE 공격력 40</td><td>0.29%</td><td>0.58%</td></tr>
+          <tr><td class="l">허상의 메아리</td><td class="l">최대 공격력 40</td><td>0.23%</td><td>0.46%</td></tr>
+          <tr><td class="l">공허의 탈리스라 · 데바의 최상급</td><td class="l">추가 공격력 30</td><td>0.22%</td><td>0.44%</td></tr>
+          <tr><td class="l">구원받은 타락 · 잠식된 금빛</td><td class="l">전방 피해 증폭 2%</td><td>0.16%</td><td>0.32%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      예시 스탯: 공격력 7,000 · 피해 증폭 60% · PVE 40% · 보스 30% · 무기 피해 증폭 30% · 강타 35%(보스 저항 30%) · 후방 80% · 파티 버프 없음. 강화로 오르는 효과만 계산했고, 처음부터 붙어 있는 보유 효과는 뺐습니다.
+      <br>스탯에 따라 순서가 바뀝니다. 강타가 보스 강타 저항(30%)보다 낮으면 악몽의 날개는 효과가 0일 수 있고, 전방에서 치는 직업은 전방·후방 날개의 순서가 서로 바뀝니다. <a href="/#wing">계산기</a>에서 내 스탯으로 확인하세요.
+    </p>
+    <p class="bo-sub" style="margin-top:14px">
+      치명타(별의 축복·푸른 나비·크로메데·화려한 황금 문양), 명중(무아·봄 꽃 나비), 관통(검은 파편) 날개는 순위에 없습니다. 쓸모가 없어서가 아니라 이 수치를 딜 비율로 바꾸는 공식이 공개되지 않아서 뺐습니다.
+    </p>
+
+    <h3>성공률은 기본 그대로가 평균은 싸고, 100%는 조금 비싼 대신 안전합니다</h3>
+    <p class="bo-sub">
+      유일 날개는 +4부터 재료를 더 넣어 성공률을 10%p씩 올릴 수 있습니다. 키나만 비교하면 이렇습니다.
+    </p>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th>단계</th><th>기본 확률</th><th>기본으로 누르면</th><th>100%로 누르면</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>+4</td><td>90%</td><td>93만</td><td>96만</td></tr>
+          <tr><td>+5</td><td>80%</td><td>120만</td><td>128만</td></tr>
+          <tr><td>+6</td><td>50%</td><td>240만</td><td>240만</td></tr>
+          <tr><td>+7</td><td>50%</td><td>250만</td><td>255만</td></tr>
+          <tr><td>+8</td><td>50%</td><td>260만</td><td>280만</td></tr>
+          <tr><td>+9</td><td>40%</td><td>350만</td><td>380만</td></tr>
+          <tr><td>+10</td><td>30%</td><td>500만</td><td>500만</td></tr>
+          <tr class="top"><td>+0 → +10</td><td>—</td><td>1,957만</td><td>2,023만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      기본 확률로 +10까지 누르면 운이 나쁜 10명 중 1명은 키나만 2,744만 넘게 듭니다. 100%로 누르면 항상 2,023만으로 끝나고 차이는 평균 3%입니다. 다만 강화석은 7만 7천 개에서 10만 4천 개로 많이 늘어나니, 강화석이 모자라면 기본 확률이 낫습니다.
+      +3까지와 전승·희귀 날개는 원래 100%입니다.
+    </p>
+
+    <h3>천지창조 타이틀까지</h3>
+    <p class="bo-sub">
+      유일 날개 15종을 모두 +10으로 만들면 얻는 타이틀입니다. 처음부터 올리면 평균 <b>키나 2억 9,360만 · 조율석(유일) 2,397개 · 강화석 116만 개</b>가 듭니다.
+      예시 스탯에서는 딜 날개 15종의 강화 효과가 딜 +16.6%, 타이틀 효과(PVE 피해 증폭 5.5%, 강타 4%)가 +6.3%입니다. 딜이 오르는 유일 날개가 18종이라, 조건을 채우려고 딜과 상관없는 날개를 올릴 필요는 없습니다.
+    </p>
+    <p class="bo-note">
+      출처: <a href="https://probability.plaync.com/aion2/view" target="_blank" rel="noopener">NC 확률정보 날개 강화 확률 · 날개 강화 단계별 보유 효과</a>, <a href="https://aion2.plaync.com/ko-kr/guidebook/view?title=%EB%82%A0%EA%B0%9C" target="_blank" rel="noopener">공식 가이드북 날개</a>. 타이틀 조건과 효과는 공식 표에 없어 <a href="https://www.inven.co.kr/board/aion2/6444/2434" target="_blank" rel="noopener">인벤 날개 강화 가이드</a>를 따랐습니다.
+    </p>
+  </section>
+
+
+
+<!-- ===== 날개 강화 가이드 영역 시작 ===== -->
+
+<section class="spec-guide">
+
+  <div class="spec-guide-head">
+    <span class="spec-guide-badge">BUSON2 GUIDE</span>
+    <h2>날개 강화 계산기 사용 방법</h2>
+    <p>
+      가진 날개의 강화 단계만 고르면 순서가 나옵니다.
+    </p>
+  </div>
+
+  <div class="spec-guide-grid">
+
+    <div class="spec-guide-card purple">
+      <div class="spec-guide-icon">①</div>
+      <h3>가진 날개 고르기</h3>
+      <p>
+        날개마다 지금 강화 단계를 고르세요. "딜 날개 모두 +0"을 누른 뒤 다른 것만 바꾸면 빠릅니다. 고른 내용은 이 브라우저에만 저장됩니다.
+      </p>
+    </div>
+
+    <div class="spec-guide-card green">
+      <div class="spec-guide-icon">②</div>
+      <h3>조율석 값 넣기</h3>
+      <p>
+        조율석(유일) 하나를 구하는 데 드는 키나를 넣으면 총비용에 더해집니다. 강화석은 모으고 있으면 비워 두세요.
+      </p>
+    </div>
+
+    <div class="spec-guide-card orange">
+      <div class="spec-guide-icon">③</div>
+      <h3>내 스탯 고르기</h3>
+      <p>
+        <a href="/spec/">스펙 계산기</a>에 스탯창 값을 넣거나 저장해 두면 그 값으로 계산합니다. 없으면 예시 스탯을 씁니다.
+      </p>
+    </div>
+
+    <div class="spec-guide-card blue">
+      <div class="spec-guide-icon">④</div>
+      <h3>위에서부터 올리기</h3>
+      <p>
+        순위 위쪽부터 올리면 됩니다. 쓸 수 있는 키나를 넣으면 날개별로 몇 강까지 올릴지 정리해 줍니다.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FAQ -->
+<section class="spec-faq">
+
+  <div class="spec-faq-title">
+    <span>?</span>
+    <div>
+      <small>FAQ</small>
+      <h2>아이온2 날개 강화 자주 묻는 질문</h2>
+    </div>
+  </div>
+
+  <details>
+    <summary>
+      <span class="faq-number">Q1</span>
+      장착하지 않은 날개도 강화하면 효과가 있나요?
+      <b>⌄</b>
+    </summary>
+    <div class="faq-answer">
+      네. 강화로 오르는 것은 보유 효과라서 장착하지 않아도 적용되고, 여러 날개의 효과가 함께 더해집니다. 장착 효과는 지금 낀 날개 하나만 적용되며 강화해도 오르지 않습니다.
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="faq-number">Q2</span>
+      강화에 실패하면 단계가 떨어지나요?
+      <b>⌄</b>
+    </summary>
+    <div class="faq-answer">
+      공식 확률표와 가이드북에 실패 벌칙이 적혀 있지 않아, 재료만 잃고 단계는 그대로인 것으로 계산합니다. 게임에서 다르게 나오면 <a href="/contact/" style="color:#91a7ff">알려주세요</a>.
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="faq-number">Q3</span>
+      예상 딜은 얼마나 정확한가요?
+      <b>⌄</b>
+    </summary>
+    <div class="faq-answer">
+      날개끼리 순서를 비교하는 용도입니다. 피해 증폭·강타 같은 비율 능력치는 스펙 계산기와 같은 식이고, PVE 공격력과 보스 공격력은 추가 공격력처럼 넣은 근사값입니다. 치명타·명중·관통은 넣지 않습니다.
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="faq-number">Q4</span>
+      강화 효과만 보고 날개를 사도 되나요?
+      <b>⌄</b>
+    </summary>
+    <div class="faq-answer">
+      날개에는 얻기만 해도 붙는 보유 효과가 따로 있습니다. 가진 날개를 고르면 "아직 없는 날개 중 얻기만 해도 딜이 오르는 것"을 함께 보여주니 거래소 값과 비교해 보세요. 날개 시세는 계산에 들어 있지 않습니다.
+    </div>
+  </details>
+
+  <details>
+    <summary>
+      <span class="faq-number">Q5</span>
+      12/23에 전후방 피해 증폭으로 합쳐졌는데 날개도 바뀌었나요?
+      <b>⌄</b>
+    </summary>
+    <div class="faq-answer">
+      아니요. 12/23 갱신본 공식 표에서 날개의 전방·후방 피해 증폭은 따로 남아 있습니다. 그래서 주로 치는 방향에 따라 가치가 달라집니다.
+    </div>
+  </details>
+
+</section>
+
+<!-- ===== 날개 강화 가이드 영역 끝 ===== -->
+
+  <footer class="bo-foot">
+  <style>
+    footer.bo-foot{max-width:1100px;margin:48px auto 0;padding:24px 16px 36px;border-top:1px solid #1d2633;color:#8a9ab0;font-size:13px;line-height:1.7;text-align:left}
+    footer.bo-foot .bo-foot-title{margin:0 0 6px;color:#c9d6ea;font-size:13px;font-weight:800}
+    footer.bo-foot nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0 0 14px}
+    footer.bo-foot a{color:#91a7ff;text-decoration:none}
+    footer.bo-foot a:hover{text-decoration:underline}
+    footer.bo-foot p{margin:0;color:#718096;font-size:12px}
+  </style>
+  <div class="bo-foot-title">BUSON2 계산기</div>
+  <nav aria-label="계산기">
+    <a href="/">메인</a>
+    <a href="/character/">캐릭터 검색·비교</a>
+    <a href="/spec/">스펙 계산기</a>
+    <a href="/upgrade/">스펙업 추천</a>
+    <a href="/driver/">버스 기사</a>
+    <a href="/sub/">부캐 버스</a>
+    <a href="/dungeon/">던전 파밍 DB</a>
+    <a href="/compare/">파밍 비교</a>
+    <a href="/party/">성역 파티 배치</a>
+    <a href="/arcana/">아르카나</a>
+    <a href="/pet/">펫작 시뮬</a>
+    <a href="/enhance/">강화·마석</a>
+    <a href="/soul/">영혼 조율</a>
+    <a href="/giwon/">주신의 기원</a>
+    <a href="/wing/">날개 강화</a>
+  </nav>
+  <div class="bo-foot-title">가이드 · 안내</div>
+  <nav aria-label="가이드와 안내">
+    <a href="/guide/bus-profit/">버스 수익 가이드</a>
+    <a href="/guide/od-efficiency/">오드 효율 가이드</a>
+    <a href="/guide/spec-efficiency/">스펙 효율 가이드</a>
+    <a href="/guide/dungeon-efficiency/">던전 효율 가이드</a>
+    <a href="/guide/sub-bus-vs-hq/">부캐 버스 vs 본부</a>
+    <a href="/guide/party-buff/">파티 버프 수치</a>
+    <a href="/guide/enhance-cost/">강화·돌파 비용</a>
+    <a href="/guide/pet-cost/">펫작 기대 비용</a>
+    <a href="/guide/pet-lock-order/">펫작 잠금 순서</a>
+    <a href="/guide/pet-fullset/">펫작 풀세팅 비용</a>
+    <a href="/guide/seal-breakthrough/">델트라스 인장 돌파</a>
+    <a href="/guide/magic-stone/">영석 비교</a>
+    <a href="/patch/">패치 요약</a>
+    <a href="/about/">소개</a>
+    <a href="/notes/">운영일지</a>
+    <a href="/contact/">문의</a>
+    <a href="/privacy/">개인정보처리방침</a>
+  </nav>
+  <p>© BUSON2. 본 사이트는 게임 내 효율 계산을 돕기 위한 비공식 팬 도구이며 NCSOFT·아이온2 공식 서비스와 무관합니다. 계산 결과는 참고용입니다.</p>
+</footer>
+
+</main>
+
+</body>
+</html>
