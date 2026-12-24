@@ -298,6 +298,7 @@
       margin: 3px 0;
     }
   </style>
+  <link rel="stylesheet" href="/assets/m-table.css?v=20261225">
 </head>
 
 <body>
@@ -360,17 +361,17 @@
 
   <h2 id="step">2. 단계별 확률과 비용</h2>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-cards m-two">
     <table>
       <thead>
         <tr><th>단계</th><th>기본 확률</th><th>실패 시 보정</th><th>평균 시도</th><th>중간값</th><th>상위 10%</th><th>천장 (확정)</th><th>1회 키나 · 돌파석</th></tr>
       </thead>
       <tbody>
-        <tr><td>+1</td><td>33%</td><td>+5%</td><td>2.54회</td><td>2회</td><td>5회</td><td>15번째</td><td>150만 · 10개</td></tr>
-        <tr><td>+2</td><td>25%</td><td>+4%</td><td>3.14회</td><td>3회</td><td>6회</td><td>20번째</td><td>200만 · 15개</td></tr>
-        <tr><td>+3</td><td>16.5%</td><td>+3%</td><td>4.19회</td><td>4회</td><td>8회</td><td>29번째</td><td>260만 · 20개</td></tr>
-        <tr><td>+4</td><td>12.5%</td><td>+2%</td><td>5.25회</td><td>5회</td><td>10회</td><td>45번째</td><td>350만 · 25개</td></tr>
-        <tr class="top"><td>+5</td><td>10%</td><td>+1%</td><td>6.84회</td><td>6회</td><td>14회</td><td>91번째</td><td>450만 · 30개</td></tr>
+        <tr><td data-label="단계" class="m-head">+1</td><td data-label="기본 확률">33%</td><td data-label="실패 시 보정">+5%</td><td data-label="평균 시도">2.54회</td><td data-label="중간값">2회</td><td data-label="상위 10%">5회</td><td data-label="천장 (확정)">15번째</td><td data-label="1회 키나 · 돌파석">150만 · 10개</td></tr>
+        <tr><td data-label="단계" class="m-head">+2</td><td data-label="기본 확률">25%</td><td data-label="실패 시 보정">+4%</td><td data-label="평균 시도">3.14회</td><td data-label="중간값">3회</td><td data-label="상위 10%">6회</td><td data-label="천장 (확정)">20번째</td><td data-label="1회 키나 · 돌파석">200만 · 15개</td></tr>
+        <tr><td data-label="단계" class="m-head">+3</td><td data-label="기본 확률">16.5%</td><td data-label="실패 시 보정">+3%</td><td data-label="평균 시도">4.19회</td><td data-label="중간값">4회</td><td data-label="상위 10%">8회</td><td data-label="천장 (확정)">29번째</td><td data-label="1회 키나 · 돌파석">260만 · 20개</td></tr>
+        <tr><td data-label="단계" class="m-head">+4</td><td data-label="기본 확률">12.5%</td><td data-label="실패 시 보정">+2%</td><td data-label="평균 시도">5.25회</td><td data-label="중간값">5회</td><td data-label="상위 10%">10회</td><td data-label="천장 (확정)">45번째</td><td data-label="1회 키나 · 돌파석">350만 · 25개</td></tr>
+        <tr class="top"><td data-label="단계" class="m-head">+5</td><td data-label="기본 확률">10%</td><td data-label="실패 시 보정">+1%</td><td data-label="평균 시도">6.84회</td><td data-label="중간값">6회</td><td data-label="상위 10%">14회</td><td data-label="천장 (확정)">91번째</td><td data-label="1회 키나 · 돌파석">450만 · 30개</td></tr>
       </tbody>
     </table>
   </div>
@@ -447,7 +448,7 @@
     1만 명이 동시에 도전한다고 하면 이렇게 줄어듭니다.
   </p>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-tight">
     <table>
       <thead>
         <tr><th>단계</th><th>시작</th><th>+1 (33%)</th><th>+2 (25%)</th><th>+3 (16.5%)</th><th>+4 (12.5%)</th><th>+5 (10%)</th></tr>
@@ -470,15 +471,15 @@
     델트라스 인장을 만들려면 먼저 유일 인장을 5돌파해야 합니다. 유일 인장 돌파는 확률이 두 배라 빨리 끝나지만, 돌파석(유일)이 단계마다 10~50개씩 들어갑니다.
   </p>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-cards">
     <table>
       <thead>
         <tr><th class="l">구간</th><th>평균 시도</th><th>평균 키나</th><th>평균 돌파석</th><th>상위 10% 키나 · 돌파석</th><th>한 번에 성공</th></tr>
       </thead>
       <tbody>
-        <tr><td class="l">유일 인장 1~5돌파</td><td>13.8회</td><td>4,453만</td><td>488개 (유일)</td><td>6,910만 · 760개</td><td>0.54% (184명 중 1명)</td></tr>
-        <tr><td class="l">델트라스 인장 (영웅) 1~5돌파</td><td>22.0회</td><td>7,015만</td><td>493개 (영웅)</td><td>1억 570만 · 735개</td><td>0.017% (5,877명 중 1명)</td></tr>
-        <tr class="top"><td class="l">돌파만 합계</td><td>35.8회</td><td>1억 1,468만</td><td>유일 488 + 영웅 493</td><td>-</td><td>-</td></tr>
+        <tr><td data-label="구간" class="m-head l">유일 인장 1~5돌파</td><td data-label="평균 시도">13.8회</td><td data-label="평균 키나">4,453만</td><td data-label="평균 돌파석">488개 (유일)</td><td data-label="상위 10% 키나 · 돌파석">6,910만 · 760개</td><td data-label="한 번에 성공">0.54% (184명 중 1명)</td></tr>
+        <tr><td data-label="구간" class="m-head l">델트라스 인장 (영웅) 1~5돌파</td><td data-label="평균 시도">22.0회</td><td data-label="평균 키나">7,015만</td><td data-label="평균 돌파석">493개 (영웅)</td><td data-label="상위 10% 키나 · 돌파석">1억 570만 · 735개</td><td data-label="한 번에 성공">0.017% (5,877명 중 1명)</td></tr>
+        <tr class="top"><td data-label="구간" class="m-head l">돌파만 합계</td><td data-label="평균 시도">35.8회</td><td data-label="평균 키나">1억 1,468만</td><td data-label="평균 돌파석">유일 488 + 영웅 493</td><td data-label="상위 10% 키나 · 돌파석">-</td><td data-label="한 번에 성공">-</td></tr>
       </tbody>
     </table>
   </div>

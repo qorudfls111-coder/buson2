@@ -1,0 +1,35 @@
+/* 휴대폰에서 표가 옆으로 잘리지 않게 한다. 설명 페이지가 모두 같이 쓴다
+   기본: 글씨와 여백을 줄여 화면 폭에 맞춘다
+   m-cards: 칸이 많은 표는 한 줄을 카드 한 장으로 바꾼다. 칸 이름은 td의 data-label */
+@media(max-width:700px){
+  :is(.table-wrap,.bo-wrap,.m-fit) table{width:100%;min-width:0!important;font-size:12.5px}
+  :is(.table-wrap,.bo-wrap,.m-fit) :is(th,td){padding:8px 5px;white-space:normal!important;word-break:keep-all;overflow-wrap:break-word}
+
+  .m-cards.m-cards{overflow:visible!important;border:0!important;background:none!important}
+  .m-cards.m-cards table{display:block;width:100%;min-width:0!important;border:0;background:none}
+  .m-cards.m-cards thead{display:none}
+  .m-cards.m-cards :is(tbody,tr){display:block}
+  .m-cards.m-cards tr{margin:0 0 8px;padding:9px 12px;border:1px solid #263d59;border-radius:10px;background:#101c2d}
+  .m-cards.m-cards td{min-width:0;background:none;white-space:normal!important;word-break:keep-all;display:grid;grid-template-columns:7.5em 1fr;gap:10px;padding:2px 0;border:0;font-size:13px;line-height:1.6;text-align:left}
+  .m-cards.m-cards td::before{content:attr(data-label);color:#8fa9c7;font-size:12.5px;font-weight:700}
+  .m-cards.m-cards td.m-head{display:block;margin:0 0 4px;padding:0 0 5px;border-bottom:1px solid #263d59;color:#fff;font-size:14.5px;font-weight:800}
+  .m-cards.m-cards td.m-head::before{content:none}
+  .m-cards.m-cards tr.top{border-color:#5c4a17}
+  .m-cards.m-cards tr.top td.m-head{color:#ffd166}
+
+  /* m-two: 칸이 많고 줄도 많은 표. 카드 안을 두 칸씩 나눠 길이를 줄인다 */
+  .m-two.m-cards tr{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+  .m-two.m-cards.m-cards td{display:block;font-size:12.5px}
+  .m-two.m-cards.m-cards td::before{margin-right:7px;font-size:12px;font-weight:600}
+  .m-two.m-cards td.m-head{order:-1;grid-column:1/-1}
+  /* m-stack: 값이 긴 표는 이름 아래에 값을 둔다 */
+  .m-stack.m-two.m-cards.m-cards td:not(.m-head)::before{display:block;margin:0}
+  /* 표 중간의 구분 줄(원정, 초월 등) */
+  .m-cards.m-cards tr.m-sec{display:block;margin:14px 0 6px;padding:0;border:0;background:none}
+  .m-cards.m-cards tr.m-sec td{display:block;padding:0;border:0;background:none;color:#9db8ff;font-size:14px;font-weight:800}
+  .m-cards.m-cards tr.m-sec td::before{content:none}
+
+  /* m-tight: 짧은 숫자만 있는 표. 조금 더 줄여 표 모양 그대로 둔다 */
+  .m-tight.m-tight table{font-size:11.5px;letter-spacing:-.3px}
+  .m-tight.m-tight :is(th,td){padding:7px 2px}
+}

@@ -298,6 +298,7 @@
       margin: 3px 0;
     }
   </style>
+  <link rel="stylesheet" href="/assets/m-table.css?v=20261225">
 </head>
 
 <body>
@@ -385,21 +386,21 @@
     "1회 확률"은 각인 1번(영석 1개)에 성공할 확률이고, 중간값은 절반이 그 안에 성공하는 개수, 상위 10%는 운이 나쁜 10명 중 1명이 쓰는 개수입니다.
   </p>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-cards">
     <table>
       <thead>
         <tr><th class="l" rowspan="2">목표</th><th colspan="3">상급 영석</th><th colspan="3">상급 심연의 영석</th></tr>
         <tr><th>1회 확률</th><th>평균</th><th>중간 · 상위 10%</th><th>1회 확률</th><th>평균</th><th>중간 · 상위 10%</th></tr>
       </thead>
       <tbody>
-        <tr class="top"><td class="l">전후방 피증 +100</td><td>0.748%</td><td>134개</td><td>93 · 307개</td><td>0.748%</td><td>134개</td><td>93 · 307개</td></tr>
-        <tr><td class="l">피해·무기·치명타 피증 +100 (특정 1종)</td><td>0.374%</td><td>267개</td><td>185 · 614개</td><td>0.374%</td><td>267개</td><td>185 · 614개</td></tr>
-        <tr><td class="l">피증 계열 +100 아무거나 (4종)</td><td>1.86%</td><td>54개</td><td>37 · 123개</td><td>1.86%</td><td>54개</td><td>37 · 123개</td></tr>
-        <tr><td class="l">공격력 +10</td><td>7.28%</td><td>13.7개</td><td>10 · 31개</td><td>4.42%</td><td>22.6개</td><td>16 · 51개</td></tr>
-        <tr><td class="l">생명력 +160</td><td>9.90%</td><td>10.1개</td><td>7 · 23개</td><td>6.93%</td><td>14.4개</td><td>10 · 33개</td></tr>
-        <tr><td class="l">PVP 피해 증폭 +200</td><td>-</td><td>-</td><td>-</td><td>0.748%</td><td>134개</td><td>93 · 307개</td></tr>
-        <tr><td class="l">공격력 +10 두 줄 이상</td><td>0.218%</td><td>458개</td><td>-</td><td>0.080%</td><td>1,257개</td><td>-</td></tr>
-        <tr><td class="l">피증 계열 +100 두 줄 이상</td><td>0.014%</td><td>7,165개</td><td>-</td><td>0.014%</td><td>7,165개</td><td>-</td></tr>
+        <tr class="top"><td data-label="목표" class="m-head l">전후방 피증 +100</td><td data-label="상급 1회 확률">0.748%</td><td data-label="상급 평균">134개</td><td data-label="상급 중간 · 상위 10%">93 · 307개</td><td data-label="심연 1회 확률">0.748%</td><td data-label="심연 평균">134개</td><td data-label="심연 중간 · 상위 10%">93 · 307개</td></tr>
+        <tr><td data-label="목표" class="m-head l">피해·무기·치명타 피증 +100 (특정 1종)</td><td data-label="상급 1회 확률">0.374%</td><td data-label="상급 평균">267개</td><td data-label="상급 중간 · 상위 10%">185 · 614개</td><td data-label="심연 1회 확률">0.374%</td><td data-label="심연 평균">267개</td><td data-label="심연 중간 · 상위 10%">185 · 614개</td></tr>
+        <tr><td data-label="목표" class="m-head l">피증 계열 +100 아무거나 (4종)</td><td data-label="상급 1회 확률">1.86%</td><td data-label="상급 평균">54개</td><td data-label="상급 중간 · 상위 10%">37 · 123개</td><td data-label="심연 1회 확률">1.86%</td><td data-label="심연 평균">54개</td><td data-label="심연 중간 · 상위 10%">37 · 123개</td></tr>
+        <tr><td data-label="목표" class="m-head l">공격력 +10</td><td data-label="상급 1회 확률">7.28%</td><td data-label="상급 평균">13.7개</td><td data-label="상급 중간 · 상위 10%">10 · 31개</td><td data-label="심연 1회 확률">4.42%</td><td data-label="심연 평균">22.6개</td><td data-label="심연 중간 · 상위 10%">16 · 51개</td></tr>
+        <tr><td data-label="목표" class="m-head l">생명력 +160</td><td data-label="상급 1회 확률">9.90%</td><td data-label="상급 평균">10.1개</td><td data-label="상급 중간 · 상위 10%">7 · 23개</td><td data-label="심연 1회 확률">6.93%</td><td data-label="심연 평균">14.4개</td><td data-label="심연 중간 · 상위 10%">10 · 33개</td></tr>
+        <tr><td data-label="목표" class="m-head l">PVP 피해 증폭 +200</td><td data-label="상급 1회 확률">-</td><td data-label="상급 평균">-</td><td data-label="상급 중간 · 상위 10%">-</td><td data-label="심연 1회 확률">0.748%</td><td data-label="심연 평균">134개</td><td data-label="심연 중간 · 상위 10%">93 · 307개</td></tr>
+        <tr><td data-label="목표" class="m-head l">공격력 +10 두 줄 이상</td><td data-label="상급 1회 확률">0.218%</td><td data-label="상급 평균">458개</td><td data-label="상급 중간 · 상위 10%">-</td><td data-label="심연 1회 확률">0.080%</td><td data-label="심연 평균">1,257개</td><td data-label="심연 중간 · 상위 10%">-</td></tr>
+        <tr><td data-label="목표" class="m-head l">피증 계열 +100 두 줄 이상</td><td data-label="상급 1회 확률">0.014%</td><td data-label="상급 평균">7,165개</td><td data-label="상급 중간 · 상위 10%">-</td><td data-label="심연 1회 확률">0.014%</td><td data-label="심연 평균">7,165개</td><td data-label="심연 중간 · 상위 10%">-</td></tr>
       </tbody>
     </table>
   </div>

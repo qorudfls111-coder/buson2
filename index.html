@@ -4336,6 +4336,24 @@ min-height:56px;
 .pt-roster-table td:nth-child(3n+2){border-left:2px solid #324566}
 .pt-copy-btn{min-width:44px;padding:5px 8px;font-size:12px;font-weight:800;background:#16233a;border:1px solid #2c3a55;border-radius:6px;color:#9db8ff;cursor:pointer}
 .pt-copy-btn:hover{background:#1c2e4a}
+.pt-roster-table tbody th i{display:none}
+@media(max-width:700px){
+.pt-roster-wrap{overflow:visible;border:0}
+.pt-roster-table.pt-roster-table{display:block;min-width:0}
+.pt-roster-table thead{display:none}
+.pt-roster-table tbody{display:block}
+.pt-roster-table tbody tr{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:6px;margin-bottom:8px;padding:9px 10px;border:1px solid #263043;border-radius:11px;background:#0d131c}
+.pt-roster-table tbody th{grid-column:1/-1;padding:0;border:0;background:none;text-align:left}
+.pt-roster-table tbody th i{display:inline;font-style:normal}
+.pt-roster-table.pt-roster-table tbody td{padding:0;border:0}
+.pt-roster-table input,.pt-roster-table select{min-width:0;padding:7px 6px}
+.an-calc-wrap.m-tight .an-calc-table img{display:none}
+.an-calc-wrap.m-tight .an-calc-table :is(select,.an-target-input){width:auto;min-width:0;max-width:44px;padding:4px 2px;font-size:12px}
+.an-calc-wrap.m-tight .an-calc-table .an-target-input{width:32px}
+.an-calc-wrap.m-tight .an-calc-table th{word-break:normal}
+.an-calc-wrap.m-tight .an-calc-table select{max-width:38px;padding:4px 0}
+.compare-table-wrap.m-cards .compare-rank-badge{display:inline-flex;width:auto}
+}
 
 .pt-role-check{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pt-role-item{padding:12px 14px;border-radius:12px;border:1px solid #263043;background:#0d131c}
@@ -4854,6 +4872,16 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 }
 
 </style>
+<link rel="stylesheet" href="/assets/m-table.css?v=20261225">
+<script>
+// 휴대폰에서 표를 카드로 보여줄 때(m-table.css의 m-cards) 쓸 칸 이름을 붙인다. head: 카드 제목이 될 칸
+function mLabels(root, head=0){
+ root?.querySelectorAll('.m-cards table').forEach(t=>{
+  const names=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((d,i)=>{ d.dataset.label=names[i]||''; d.classList.toggle('m-head',i===head); }));
+ });
+}
+</script>
 </main>
 
 <footer><div class="wrap">BUSON2 · 계산 결과는 입력값과 실제 게임 운영 방식에 따라 달라질 수 있습니다.</div></footer>
@@ -5955,7 +5983,7 @@ function buildCompare(){
     }).join('');
 
   $('#compareBox').innerHTML=`
-    <div class="compare-table-wrap">
+    <div class="compare-table-wrap m-cards m-two m-stack">
       <table>
         <thead>
           <tr>
@@ -5971,6 +5999,7 @@ function buildCompare(){
       </table>
     </div>
   `;
+  mLabels($('#compareBox'),1);
 }
 
 let newsLoaded=false;
@@ -7657,13 +7686,13 @@ function renderPartyRoster(){
 
   let bodyRows='';
   for(let p=0;p<n;p++){
-    let row=`<tr><th>${p+1}</th>`;
+    let row=`<tr><th>${p+1}<i>번 유저</i></th>`;
     for(let c=0;c<roundCount;c++){
       const savedChar=saved?.players?.[p]?.[c];
       const defaultJob=savedChar?.job || PARTY_JOBS[(p+c)%PARTY_JOBS.length];
       const savedName=savedChar?.name || '';
       const savedCp=savedChar?.cp || '';
-      row+=`<td><input id="pt_p${p}_c${c}_name" placeholder="닉네임" value="${savedName.replace(/"/g,'&quot;')}"></td>`;
+      row+=`<td><input id="pt_p${p}_c${c}_name" placeholder="${c===0?'본캐':'부캐'+c} 이름" value="${savedName.replace(/"/g,'&quot;')}"></td>`;
       row+=`<td><select id="pt_p${p}_c${c}_job">${ptJobOptions(defaultJob)}</select></td>`;
       row+=`<td><input id="pt_p${p}_c${c}_cp" class="num-comma" placeholder="전투력" inputmode="numeric" value="${savedCp}"></td>`;
     }
@@ -8987,7 +9016,7 @@ function anRenderCalcTable(){
     ${shortfallHtml}
 
     <div class="an-calc-section-title">⚔️ 액티브 스킬 (스킬 포인트 + 데바니온 + 반지 + 아르카나)</div>
-    <div class="an-calc-wrap">
+    <div class="an-calc-wrap m-fit m-tight">
       <table class="an-calc-table">
         <thead><tr><th>스킬명</th><th>스킬 포인트</th><th>데바니온</th><th>반지</th><th>아르카나</th><th>합계</th><th>목표</th><th>부족</th></tr></thead>
         <tbody>${activeRows}</tbody>
@@ -8995,7 +9024,7 @@ function anRenderCalcTable(){
     </div>
 
     <div class="an-calc-section-title">🛡️ 패시브 스킬 (스킬 포인트 + 데바니온 + 장비 + 아르카나)</div>
-    <div class="an-calc-wrap">
+    <div class="an-calc-wrap m-fit m-tight">
       <table class="an-calc-table">
         <thead><tr><th>스킬명</th><th>스킬 포인트</th><th>데바니온</th><th>장비</th><th>아르카나</th><th>합계</th><th>목표</th><th>부족</th></tr></thead>
         <tbody>${passiveRows}</tbody>
@@ -9461,11 +9490,11 @@ function rcRenderExpect(){
       <div class="rc-expect-cell"><span>평균 골드</span><b>${rcNum(plan.opt.c*RC_GOLD_PER)}</b></div>
     </div>
     <div class="rc-expect-sub">운이 보통일 때(중앙값) 결정 ${rcNum(plan.median)}개 · 운이 나쁠 때(상위 10%) ${rcNum(plan.p90)}개 · 매우 나쁠 때(상위 5%) ${rcNum(plan.p95)}개</div>
-    <div class="rc-plan-wrap"><table class="rc-plan-table">
+    <div class="rc-plan-wrap m-fit"><table class="rc-plan-table">
       <thead><tr><th class="l">잠그는 방식</th><th>평균 분석</th><th>평균 영혼 결정</th><th>평균 골드</th></tr></thead>
       <tbody>${row('가장 싸게 (추천)',plan.opt,true)}${row('뜨는 대로 바로 잠금',plan.greedy)}${row('어려운 목표부터 차례로',plan.hard)}</tbody>
     </table></div>
-    <div class="rc-plan-wrap"><table class="rc-plan-table">
+    <div class="rc-plan-wrap m-fit"><table class="rc-plan-table">
       <thead><tr><th>목표 슬롯</th><th>1회 확률</th><th>이 슬롯만 노릴 때</th><th>지금 상태에서 뜨면</th></tr></thead>
       <tbody>${slotRows}</tbody>
     </table></div>
@@ -9598,7 +9627,8 @@ function enCalc(){
       <div class="rc-stat"><span>${bc?(bc.priced?bc.label+' 환산 총 비용'+(bc.missing.length?' ('+bc.missing.join(', ')+' 시세 제외)':''):bc.label+' 시세 입력 시 총 비용'):'운이 나쁠 때(상위 10%) 키나'}</span><b>${bc?(bc.priced?rcNum(kina+bc.cost):'-'):rcNum(q(K,.9))}</b></div>
     </div>
     <div class="rc-expect-sub" style="margin:0 0 12px">시도 횟수 — 운이 보통일 때(중앙값) ${rcNum(q(T,.5))}회 · 나쁠 때(상위 10%) ${rcNum(q(T,.9))}회 · 매우 나쁠 때(상위 5%) ${rcNum(q(T,.95))}회 · 최악 근처(상위 1%) ${rcNum(q(T,.99))}회 / 키나 상위 5% ${rcNum(q(K,.95))} (시뮬레이션 2만 회)</div>
-    <div class="an-calc-wrap"><table class="rc-table" style="min-width:860px"><thead><tr><th>목표 단계</th><th>기본 확률</th><th>실패 시 보정</th><th>확정(천장)</th><th class="en-per">1회 키나</th><th class="en-per">1회 재료</th><th>평균 시도</th><th>평균 키나</th><th>평균 재료</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+    <div class="an-calc-wrap m-cards m-two m-stack"><table class="rc-table" style="min-width:860px"><thead><tr><th>목표 단계</th><th>기본 확률</th><th>실패 시 보정</th><th>확정(천장)</th><th class="en-per">1회 키나</th><th class="en-per">1회 재료</th><th>평균 시도</th><th>평균 키나</th><th>평균 재료</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+  mLabels($('#en_result'));
   enSimRender();
 }
 /* 직접 강화 */
@@ -9893,7 +9923,7 @@ function specRenderImportReport(name, r) {
   const atkRow = r.atk?.ok ? `<tr><th>공격력 증가<br><small style="color:#8fa6bd;font-weight:600">파괴·위력 제외</small></th><td><b>${round(r.atk.total)}%</b></td><td class="sp-imp-src">${Object.entries(r.atk.src).map(([k, v]) => `<span>${k} ${round(v)}%</span>`).join('') || '<span class="none">해당 없음</span>'}<span>→ 입력칸에 자동으로 넣음</span></td></tr>` : '';
   box.innerHTML = `<div class="sp-imp">
     <div class="sp-imp-head"><b>📋 ${charDvEsc(name)} % 스탯 참고표 (공식 정보 합산)</b><button type="button" onclick="document.getElementById('sp_import_report').innerHTML=''">닫기</button></div>
-    <div class="an-calc-wrap"><table class="sp-imp-table"><thead><tr><th>스탯</th><th>공식 정보 합계</th><th>출처별 내역</th></tr></thead><tbody>${atkRow}${rows}</tbody></table></div>
+    <div class="an-calc-wrap m-fit"><table class="sp-imp-table"><thead><tr><th>스탯</th><th>공식 정보 합계</th><th>출처별 내역</th></tr></thead><tbody>${atkRow}${rows}</tbody></table></div>
     <div class="sp-imp-note">
       <b>% 입력칸에는 게임 스탯창(스탯 정보 → 세부 스탯) 값을 그대로 넣어주세요.</b> 이 표는 공식 캐릭터 정보로 모은 값이라 <b>스킬 패시브 효과, 펫(종족 이해도) 옵션, 날개 효과, 장착하지 않은 칭호의 보유 효과</b>가 빠져 실제보다 낮습니다. 게임 값과의 차이가 곧 이 출처들의 몫이니, 어디서 올랐는지 확인하는 용도로 쓰세요.<br>
       돌파 효과(11/11부터 피해 증폭)와 잠재력도 출처별로 나눠 보여줍니다. 마석의 증폭 수치는 +100 = 1%로 계산했습니다. 아르카나 세트의 "생명력 N% 이상일 때" 효과는 포함했고, 신석 효과(확률 발동)는 제외했습니다.
@@ -10011,7 +10041,7 @@ function ccTextRow(label, a, b, scoreA, scoreB) {
 }
 function ccSection(title, rows) {
   const A = cleanCharName(CC.a.info.profile?.characterName || CC.a.c.name), B = cleanCharName(CC.b.info.profile?.characterName || CC.b.c.name);
-  return `<div class="cc-sec-title">${title}</div><div class="an-calc-wrap"><table class="cc-table">
+  return `<div class="cc-sec-title">${title}</div><div class="an-calc-wrap m-fit"><table class="cc-table">
     <thead><tr><th>항목</th><th><span class="cc-badge a">A</span> ${charDvEsc(A)}</th><th><span class="cc-badge b">B</span> ${charDvEsc(B)}</th><th>차이 (B−A)</th></tr></thead>
     <tbody>${rows}</tbody></table></div>`;
 }
@@ -12966,7 +12996,7 @@ function soShow() {
     </div>
     ${next >= 0 ? `<div class="so-tip">👉 지금은 <b>${next + 1}번째 줄 (${charDvEsc(SO.lines[next])})</b>${junk > 1 ? '부터 바꾸세요. 목표가 아닌 줄 중 나올 확률이 낮은 옵션부터 바꿔야 그다음 조율에서 목표가 나올 확률이 조금 더 높습니다.' : '만 바꾸면 됩니다.'}</div>` : ''}
     ${save && r.mean - save.mean > 0.5 ? `<div class="so-tip">💡 가장 비싼 옵션은 <b>${charDvEsc(save.n)}</b>입니다. 이 옵션 하나를 포기하면 평균 ${soNum(save.mean)}개로 줄어듭니다 (−${soNum(r.mean - save.mean)}개).</div>` : ''}
-    ${steps.length > 1 ? `<div class="an-calc-wrap" style="margin-top:12px"><table class="an-calc-table so-steps"><thead><tr><th>목표 옵션</th><th>처음부터 평균</th><th>이번 몫</th></tr></thead><tbody>${steps.join('')}</tbody></table></div>` : ''}
+    ${steps.length > 1 ? `<div class="an-calc-wrap m-fit m-tight" style="margin-top:12px"><table class="an-calc-table so-steps"><thead><tr><th>목표 옵션</th><th>처음부터 평균</th><th>이번 몫</th></tr></thead><tbody>${steps.join('')}</tbody></table></div>` : ''}
     ${r.ready > 0.00005 && !from ? `<div class="so-sub">새로 각인(초기화)했을 때 목표가 한 번에 나올 확률: ${(r.ready * 100).toFixed(r.ready < 0.01 ? 2 : 1)}%</div>` : ''}`;
 }
 

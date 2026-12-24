@@ -302,6 +302,7 @@
       margin: 3px 0;
     }
   </style>
+  <link rel="stylesheet" href="/assets/m-table.css?v=20261225">
 </head>
 
 <body>
@@ -383,16 +384,16 @@
 
   <h2 id="result">2. 풀세팅 평균 비용</h2>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-cards">
     <table>
       <thead>
         <tr><th class="l">잠그는 방식</th><th>평균 영혼 결정</th><th>평균 골드</th><th>평균 분석</th><th>중간값</th><th>상위 10%</th></tr>
       </thead>
       <tbody>
-        <tr><td class="l">순서대로 3·9 → 2·5·8 → 6 → 1·4·7</td><td>111.3만</td><td>2억 2,254만</td><td>5,271회</td><td>100.2만</td><td>182.5만</td></tr>
-        <tr><td class="l">뜨는 대로 바로 잠금</td><td>85.5만</td><td>1억 7,095만</td><td>2,559회</td><td>72.8만</td><td>155.0만</td></tr>
-        <tr class="top"><td class="l">추천 규칙 (4장)</td><td>78.5만</td><td>1억 5,706만</td><td>2,674회</td><td>66.8만</td><td>140.8만</td></tr>
-        <tr><td class="l">계산상 최적</td><td>77.8만</td><td>1억 5,554만</td><td>2,826회</td><td>66.1만</td><td>137.9만</td></tr>
+        <tr><td data-label="잠그는 방식" class="m-head l">순서대로 3·9 → 2·5·8 → 6 → 1·4·7</td><td data-label="평균 영혼 결정">111.3만</td><td data-label="평균 골드">2억 2,254만</td><td data-label="평균 분석">5,271회</td><td data-label="중간값">100.2만</td><td data-label="상위 10%">182.5만</td></tr>
+        <tr><td data-label="잠그는 방식" class="m-head l">뜨는 대로 바로 잠금</td><td data-label="평균 영혼 결정">85.5만</td><td data-label="평균 골드">1억 7,095만</td><td data-label="평균 분석">2,559회</td><td data-label="중간값">72.8만</td><td data-label="상위 10%">155.0만</td></tr>
+        <tr class="top"><td data-label="잠그는 방식" class="m-head l">추천 규칙 (4장)</td><td data-label="평균 영혼 결정">78.5만</td><td data-label="평균 골드">1억 5,706만</td><td data-label="평균 분석">2,674회</td><td data-label="중간값">66.8만</td><td data-label="상위 10%">140.8만</td></tr>
+        <tr><td data-label="잠그는 방식" class="m-head l">계산상 최적</td><td data-label="평균 영혼 결정">77.8만</td><td data-label="평균 골드">1억 5,554만</td><td data-label="평균 분석">2,826회</td><td data-label="중간값">66.1만</td><td data-label="상위 10%">137.9만</td></tr>
       </tbody>
     </table>
   </div>
@@ -506,7 +507,7 @@
 
   <p>추천 규칙으로 20만 번 시뮬레이션했을 때, 영혼 결정을 이만큼 쓰기 전에 끝날 확률입니다.</p>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-tight">
     <table>
       <thead>
         <tr><th>영혼 결정</th><th>31.1만</th><th>44.7만</th><th>66.8만</th><th>99.0만</th><th>140.8만</th><th>248.7만</th></tr>

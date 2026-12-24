@@ -298,6 +298,7 @@
       margin: 3px 0;
     }
   </style>
+  <link rel="stylesheet" href="/assets/m-table.css?v=20261225">
 </head>
 
 <body>
@@ -350,7 +351,7 @@
     분석 1회 비용은 잠근 슬롯 수로 정해집니다. 3개까지는 완만하지만 4개부터 크게 뛰어서, 8개를 잠그면 잠금이 없을 때의 11배가 됩니다.
   </p>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-tight">
     <table>
       <thead>
         <tr><th>잠근 슬롯</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr>
@@ -375,14 +376,14 @@
     1회 확률은 강타가 0.24%(평균 420회)로 혼자 어렵고, 딜 %는 8.57%, 공격은 6.67%로 금방 뜹니다.
   </p>
 
-  <div class="table-wrap">
+  <div class="table-wrap m-cards">
     <table>
       <thead>
         <tr><th class="l">잠그는 방식</th><th>평균 영혼 결정</th><th>평균 골드</th><th>평균 분석</th><th>중간값</th><th>운 나쁠 때 (상위 10%)</th></tr>
       </thead>
       <tbody>
-        <tr><td class="l">뜨는 대로 바로 잠금</td><td>48,920</td><td>978만</td><td>421회</td><td>32,995</td><td>114,900</td></tr>
-        <tr class="top"><td class="l">강타가 뜰 때까지 다른 칸은 안 잠금</td><td>21,472</td><td>429만</td><td>448회</td><td>15,720</td><td>46,205</td></tr>
+        <tr><td data-label="잠그는 방식" class="m-head l">뜨는 대로 바로 잠금</td><td data-label="평균 영혼 결정">48,920</td><td data-label="평균 골드">978만</td><td data-label="평균 분석">421회</td><td data-label="중간값">32,995</td><td data-label="운 나쁠 때 (상위 10%)">114,900</td></tr>
+        <tr class="top"><td data-label="잠그는 방식" class="m-head l">강타가 뜰 때까지 다른 칸은 안 잠금</td><td data-label="평균 영혼 결정">21,472</td><td data-label="평균 골드">429만</td><td data-label="평균 분석">448회</td><td data-label="중간값">15,720</td><td data-label="운 나쁠 때 (상위 10%)">46,205</td></tr>
       </tbody>
     </table>
   </div>
