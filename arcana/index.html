@@ -16,8 +16,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://buson2.com/assets/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>아이온2 아르카나 계산기 | 카드 스킬 레벨 합산·목표 부족 스킬</title>
-<meta name="description" content="아이온2 아르카나 카드를 등록하고 스킬 포인트·데바니온·장비·아르카나로 올린 스킬 레벨 합계와 목표 대비 부족한 스킬을 확인하세요. 캐릭터 검색으로 불러오기를 지원합니다.">
+<title>아이온2 아르카나 계산기 · 시뮬 | 직업별 스킬 목록과 확률</title>
+<meta name="description" content="아이온2 아르카나 카드를 바꿔 끼워 보며 스킬 레벨 합계와 모자란 스킬을 계산하는 시뮬레이터입니다. 9개 직업 카드 스킬 목록, 원하는 스킬이 붙을 확률, 4레벨이 될 확률을 공식 확률로 정리했습니다.">
 
   <meta name="robots" content="index, follow">
 
@@ -26,8 +26,8 @@
   <meta property="og:type" content="website">
    <meta property="og:site_name" content="버스온2">
   <meta property="og:url" content="https://buson2.com/arcana/">
-  <meta property="og:title" content="아이온2 아르카나 계산기 | 카드 스킬 레벨 합산 - 버스온2">
-  <meta property="og:description" content="아이온2 아르카나 카드 조합의 스킬 레벨 합계를 계산하고, 목표 레벨에 부족한 스킬을 어느 카드로 채울 수 있는지 확인해보세요.">
+  <meta property="og:title" content="아이온2 아르카나 계산기 · 시뮬 | 직업별 스킬과 확률 - 버스온2">
+  <meta property="og:description" content="아이온2 아르카나 카드 조합의 스킬 레벨 합계를 계산하고, 직업별 카드 스킬 목록과 원하는 스킬이 붙을 확률을 확인해보세요.">
   <meta property="og:image" content="https://buson2.com/assets/og-image.png">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -37,9 +37,9 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "아이온2 아르카나 계산기 | 카드 스킬 레벨 합산 - 버스온2",
+  "name": "아이온2 아르카나 계산기 · 시뮬 | 직업별 스킬과 확률 - 버스온2",
   "url": "https://buson2.com/arcana/",
-  "description": "아이온2 아르카나 카드 조합의 스킬 레벨 합계를 계산하고, 목표 레벨에 부족한 스킬을 어느 카드로 채울 수 있는지 확인해보세요.",
+  "description": "아이온2 아르카나 카드 조합의 스킬 레벨 합계를 계산하고, 직업별 카드 스킬 목록과 원하는 스킬이 붙을 확률을 확인해보세요.",
   "inLanguage": "ko-KR",
   "isPartOf": {
     "@type": "WebSite",
@@ -453,13 +453,62 @@
   <div class="brand">BUSON2 · 아이온2 효율 계산기</div>
 
   <section class="hero">
-    <h1>아이온2 아르카나 계산기</h1>
+    <h1>아이온2 아르카나 계산기 · 시뮬</h1>
     <p class="lead">보유한 아르카나 카드를 등록하면 스킬 포인트·데바니온·장비 스킬 레벨과 합쳐 직업별 스킬 총 레벨을 계산하고, 목표에 모자란 스킬은 어떤 카드로 채울 수 있는지 알려줍니다. 캐릭터 검색으로 내 캐릭터를 불러오면 카드와 스킬 레벨이 자동으로 채워집니다.</p>
     <div class="actions">
-      <a class="btn primary" href="/#arcana">아르카나 계산기 사용하기</a>
+      <a class="btn primary" href="/#arcana">내 카드로 계산하기</a>
+      <a class="btn secondary" href="#skills">직업별 스킬 목록</a>
       <a class="btn secondary" href="/giwon/">주신의 기원 시뮬레이터</a>
       <a class="btn secondary" href="/">BUSON2 메인으로</a>
     </div>
+  </section>
+
+  <section class="bo-data" id="odds" style="margin:34px 0 40px">
+    <h2>원하는 스킬이 붙을 확률</h2>
+    <p class="bo-sub">
+      유일 카드 한 장에는 서로 다른 스킬 4개가 붙습니다. 아래는 원하는 스킬이 <b>한 장에 모두</b> 들어 있을 확률입니다.
+      예를 들어 양피지에서 원하는 스킬 3개가 다 붙은 카드는 다섯 장에 한 장꼴입니다.
+    </p>
+    <div class="bo-wrap m-tight">
+      <table>
+        <thead>
+          <tr><th class="l">카드</th><th>나오는 스킬</th><th>원하는 1개</th><th>2개 모두</th><th>3개 모두</th><th>4개 모두</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="l">양피지 · 나침반</td><td>6개</td><td>66.7%</td><td>40%</td><td>20%</td><td>6.7%</td></tr>
+          <tr><td class="l">종 · 거울</td><td>5개</td><td>80%</td><td>60%</td><td>40%</td><td>20%</td></tr>
+          <tr><td class="l">성배 · 천칭</td><td>22개</td><td>18.2%</td><td>2.6%</td><td>0.26%</td><td>0.01%</td></tr>
+          <tr class="grp"><td colspan="6">연성에서 스킬 1개를 고르고 뽑을 때 (고른 스킬 포함)</td></tr>
+          <tr><td class="l">양피지 · 나침반</td><td>6개</td><td>100%</td><td>60%</td><td>30%</td><td>10%</td></tr>
+          <tr><td class="l">종 · 거울</td><td>5개</td><td>100%</td><td>75%</td><td>50%</td><td>25%</td></tr>
+          <tr><td class="l">성배 · 천칭</td><td>22개</td><td>100%</td><td>14.3%</td><td>1.4%</td><td>0.08%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">전승 카드는 스킬 3개, 희귀는 2개, 일반은 1개가 붙어 확률이 더 낮습니다.</p>
+
+    <h3>원하는 스킬이 4레벨까지 오를 확률</h3>
+    <p class="bo-sub">
+      스킬은 모두 1레벨에서 시작하고, 유일 카드를 끝까지 강화하면 5번 오릅니다. 오를 때마다 아직 4레벨이 아닌 스킬 중 하나가 같은 확률로 뽑힙니다.
+    </p>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th class="l">끝까지 강화했을 때</th><th>확률</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="l">원하는 스킬 1개가 3레벨 이상</td><td>37.2%</td></tr>
+          <tr><td class="l">원하는 스킬 1개가 4레벨</td><td>10.4%</td></tr>
+          <tr><td class="l">원하는 스킬 2개가 모두 3레벨 이상</td><td>8.2%</td></tr>
+          <tr><td class="l">원하는 스킬 2개가 4레벨과 3레벨</td><td>2.3%</td></tr>
+          <tr><td class="l">아무 스킬이나 1개가 4레벨</td><td>41.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      가장 흔한 결과는 3·3·2·1레벨(35%)입니다. 마음에 안 들면 카드를 새로 구하기 전에 10만 키나짜리 <a href="#redist">재분배</a>부터 해보세요.
+      <br>출처: <a href="https://probability.plaync.com/aion2/view?probCategoryId=6af3c608db19cde47609a939" rel="noopener">NC 확률정보 아르카나 옵션 부여 확률</a>(2026-12-23 갱신본)의 확률과 규칙으로 BUSON2가 계산했습니다.
+    </p>
   </section>
 
   <section class="grid">
@@ -506,7 +555,8 @@
     .bo-data .bo-note a{color:#91a7ff}
   </style>
   <section class="bo-data">
-    <h2>직업별 아르카나 카드 스킬 목록</h2>
+    <h2 id="skills">직업별 아르카나 카드 스킬 목록</h2>
+    <p class="bo-sub">바로 가기: <a href="#c-gladiator" style="color:#91a7ff">검성</a> · <a href="#c-templar" style="color:#91a7ff">수호성</a> · <a href="#c-assassin" style="color:#91a7ff">살성</a> · <a href="#c-ranger" style="color:#91a7ff">궁성</a> · <a href="#c-sorcerer" style="color:#91a7ff">마도성</a> · <a href="#c-spiritmaster" style="color:#91a7ff">정령성</a> · <a href="#c-chanter" style="color:#91a7ff">호법성</a> · <a href="#c-cleric" style="color:#91a7ff">치유성</a> · <a href="#c-brawler" style="color:#91a7ff">권성</a></p>
     <p class="bo-sub">양피지·나침반은 정해진 액티브 6개, 종·거울은 정해진 패시브 5개 중에서만 스킬이 붙습니다. 성배와 천칭은 모든 스킬이 가능합니다.</p>
     <div class="bo-wrap m-cards">
       <table style="min-width:900px">
@@ -514,15 +564,15 @@
           <tr><th>직업</th><th class="l">양피지 (액티브)</th><th class="l">나침반 (액티브)</th><th class="l">종 (패시브)</th><th class="l">거울 (패시브)</th></tr>
         </thead>
         <tbody>
-          <tr><td data-label="직업" class="m-head">검성</td><td data-label="양피지 (액티브)" class="l">내려찍기 · 파멸의 맹타 · 도약 찍기 · 예리한 일격 · 발목 베기 · 공중 결박</td><td data-label="나침반 (액티브)" class="l">분쇄 파동 · 절단의 맹타 · 돌진 일격 · 유린의 검 · 충격 해제 · 검기 난무</td><td data-label="종 (패시브)" class="l">공격 준비 · 생존 자세 · 생존 의지 · 피의 흡수 · 파괴 충동</td><td data-label="거울 (패시브)" class="l">충격 적중 · 노련한 반격 · 약점 파악 · 살기 파열 · 보호의 갑옷</td></tr>
-          <tr><td data-label="직업" class="m-head">수호성</td><td data-label="양피지 (액티브)" class="l">심판 · 맹렬한 일격 · 징벌 · 쇠약의 맹타 · 포획 · 섬멸</td><td data-label="나침반 (액티브)" class="l">연속 난타 · 비호의 일격 · 방패 돌격 · 방패 강타 · 섬광 난무 · 충격 해제</td><td data-label="종 (패시브)" class="l">격앙 · 체력 강화 · 단죄의 가호 · 수호의 인장 · 모욕의 포효</td><td data-label="거울 (패시브)" class="l">충격 적중 · 철벽 방어 · 고통 차단 · 생존 의지 · 비호의 방패</td></tr>
-          <tr><td data-label="직업" class="m-head">살성</td><td data-label="양피지 (액티브)" class="l">심장 찌르기 · 빠른 베기 · 문양 폭발 · 회오리 베기 · 암습 · 그림자 낙하</td><td data-label="나침반 (액티브)" class="l">맹수의 포효 · 기습 · 폭풍 난무 · 섬광 베기 · 침투 · 충격 해제</td><td data-label="종 (패시브)" class="l">강습 자세 · 육감 극대화 · 기습 자세 · 회생의 계약 · 독 바르기</td><td data-label="거울 (패시브)" class="l">배후 강타 · 충격 적중 · 빈틈 노리기 · 방어 균열 · 각오</td></tr>
-          <tr><td data-label="직업" class="m-head">궁성</td><td data-label="양피지 (액티브)" class="l">저격 · 속사 · 송곳 화살 · 파열 화살 · 폭발의 덫 · 올가미 화살</td><td data-label="나침반 (액티브)" class="l">조준 화살 · 광풍 화살 · 표적 화살 · 제압 화살 · 충격 해제 · 화살 난사</td><td data-label="종 (패시브)" class="l">사냥꾼의 결의 · 경계의 눈 · 회생의 계약 · 속박의 눈 · 바람의 활력</td><td data-label="거울 (패시브)" class="l">집중의 눈 · 사냥꾼의 혼 · 근접 사격 · 집중 포화 · 저항의 결의</td></tr>
-          <tr><td data-label="직업" class="m-head">마도성</td><td data-label="양피지 (액티브)" class="l">불꽃 화살 · 불꽃 작살 · 불꽃 폭발 · 빙결 폭발 · 집중의 기원 · 지옥의 화염</td><td data-label="나침반 (액티브)" class="l">얼음 사슬 · 혹한의 바람 · 빙결 · 겨울의 속박 · 화염 난사 · 충격 해제</td><td data-label="종 (패시브)" class="l">불의 표식 · 냉기 소환 · 냉기의 로브 · 저항의 은혜 · 회생의 계약</td><td data-label="거울 (패시브)" class="l">대지의 로브 · 불꽃의 로브 · 정기 흡수 · 강화의 은혜 · 생기 증발</td></tr>
-          <tr><td data-label="직업" class="m-head">정령성</td><td data-label="양피지 (액티브)" class="l">냉기 충격 · 원소 융합 · 협공: 저주 · 공간 지배 · 소환: 땅의 정령 · 소환: 불의 정령</td><td data-label="나침반 (액티브)" class="l">화염 전소 · 연속 난사 · 소환: 바람의 정령 · 소환: 물의 정령 · 영혼의 절규 · 충격 해제</td><td data-label="종 (패시브)" class="l">정령 강림 · 정령 타격 · 원소 결집 · 정령 교감 · 정령 회생</td><td data-label="거울 (패시브)" class="l">정신 집중 · 회생의 계약 · 침식 · 연속 역류 · 정령 보호</td></tr>
-          <tr><td data-label="직업" class="m-head">호법성</td><td data-label="양피지 (액티브)" class="l">암격쇄 · 격파쇄 · 회전격 · 돌진 격파 · 파동격 · 열파격</td><td data-label="나침반 (액티브)" class="l">백열격 · 쾌유의 주문 · 타격쇄 · 질풍 난무 · 진동쇄 · 충격 해제</td><td data-label="종 (패시브)" class="l">공격 준비 · 생명의 축복 · 생존 의지 · 보호진 · 격노의 주문</td><td data-label="거울 (패시브)" class="l">충격 적중 · 고취의 주문 · 대지의 약속 · 바람의 약속 · 십자 방어</td></tr>
-          <tr><td data-label="직업" class="m-head">치유성</td><td data-label="양피지 (액티브)" class="l">단죄 · 쾌유의 광휘 · 대지의 응보 · 고통의 연쇄 · 벽력 · 약화의 낙인</td><td data-label="나침반 (액티브)" class="l">심판의 번개 · 재생의 빛 · 치유의 빛 · 신성한 기운 · 벼락 난사 · 충격 해제</td><td data-label="종 (패시브)" class="l">주신의 은총 · 불사의 장막 · 따뜻한 가호 · 생존 의지 · 집중의 기도</td><td data-label="거울 (패시브)" class="l">치유력 강화 · 대지의 은총 · 찬란한 가호 · 주신의 가호 · 회복 차단</td></tr>
-          <tr><td data-label="직업" class="m-head">권성</td><td data-label="양피지 (액티브)" class="l">연격 · 폭주 · 연환권 · 회전각 · 폭렬권 · 승천타</td><td data-label="나침반 (액티브)" class="l">비각 · 질풍격 · 태풍 연타 · 지면 강타 · 철산고 · 충격 해제</td><td data-label="종 (패시브)" class="l">정신 전환 · 정면 돌파 · 폭주 증폭 · 충격타 · 회생의 계약</td><td data-label="거울 (패시브)" class="l">전선 유지 · 위세 · 충격 적중 · 거대한 분노 · 경량화</td></tr>
+          <tr id="c-gladiator" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">검성</td><td data-label="양피지 (액티브)" class="l">내려찍기 · 파멸의 맹타 · 도약 찍기 · 예리한 일격 · 발목 베기 · 공중 결박</td><td data-label="나침반 (액티브)" class="l">분쇄 파동 · 절단의 맹타 · 돌진 일격 · 유린의 검 · 충격 해제 · 검기 난무</td><td data-label="종 (패시브)" class="l">공격 준비 · 생존 자세 · 생존 의지 · 피의 흡수 · 파괴 충동</td><td data-label="거울 (패시브)" class="l">충격 적중 · 노련한 반격 · 약점 파악 · 살기 파열 · 보호의 갑옷</td></tr>
+          <tr id="c-templar" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">수호성</td><td data-label="양피지 (액티브)" class="l">심판 · 맹렬한 일격 · 징벌 · 쇠약의 맹타 · 포획 · 섬멸</td><td data-label="나침반 (액티브)" class="l">연속 난타 · 비호의 일격 · 방패 돌격 · 방패 강타 · 섬광 난무 · 충격 해제</td><td data-label="종 (패시브)" class="l">격앙 · 체력 강화 · 단죄의 가호 · 수호의 인장 · 모욕의 포효</td><td data-label="거울 (패시브)" class="l">충격 적중 · 철벽 방어 · 고통 차단 · 생존 의지 · 비호의 방패</td></tr>
+          <tr id="c-assassin" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">살성</td><td data-label="양피지 (액티브)" class="l">심장 찌르기 · 빠른 베기 · 문양 폭발 · 회오리 베기 · 암습 · 그림자 낙하</td><td data-label="나침반 (액티브)" class="l">맹수의 포효 · 기습 · 폭풍 난무 · 섬광 베기 · 침투 · 충격 해제</td><td data-label="종 (패시브)" class="l">강습 자세 · 육감 극대화 · 기습 자세 · 회생의 계약 · 독 바르기</td><td data-label="거울 (패시브)" class="l">배후 강타 · 충격 적중 · 빈틈 노리기 · 방어 균열 · 각오</td></tr>
+          <tr id="c-ranger" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">궁성</td><td data-label="양피지 (액티브)" class="l">저격 · 속사 · 송곳 화살 · 파열 화살 · 폭발의 덫 · 올가미 화살</td><td data-label="나침반 (액티브)" class="l">조준 화살 · 광풍 화살 · 표적 화살 · 제압 화살 · 충격 해제 · 화살 난사</td><td data-label="종 (패시브)" class="l">사냥꾼의 결의 · 경계의 눈 · 회생의 계약 · 속박의 눈 · 바람의 활력</td><td data-label="거울 (패시브)" class="l">집중의 눈 · 사냥꾼의 혼 · 근접 사격 · 집중 포화 · 저항의 결의</td></tr>
+          <tr id="c-sorcerer" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">마도성</td><td data-label="양피지 (액티브)" class="l">불꽃 화살 · 불꽃 작살 · 불꽃 폭발 · 빙결 폭발 · 집중의 기원 · 지옥의 화염</td><td data-label="나침반 (액티브)" class="l">얼음 사슬 · 혹한의 바람 · 빙결 · 겨울의 속박 · 화염 난사 · 충격 해제</td><td data-label="종 (패시브)" class="l">불의 표식 · 냉기 소환 · 냉기의 로브 · 저항의 은혜 · 회생의 계약</td><td data-label="거울 (패시브)" class="l">대지의 로브 · 불꽃의 로브 · 정기 흡수 · 강화의 은혜 · 생기 증발</td></tr>
+          <tr id="c-spiritmaster" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">정령성</td><td data-label="양피지 (액티브)" class="l">냉기 충격 · 원소 융합 · 협공: 저주 · 공간 지배 · 소환: 땅의 정령 · 소환: 불의 정령</td><td data-label="나침반 (액티브)" class="l">화염 전소 · 연속 난사 · 소환: 바람의 정령 · 소환: 물의 정령 · 영혼의 절규 · 충격 해제</td><td data-label="종 (패시브)" class="l">정령 강림 · 정령 타격 · 원소 결집 · 정령 교감 · 정령 회생</td><td data-label="거울 (패시브)" class="l">정신 집중 · 회생의 계약 · 침식 · 연속 역류 · 정령 보호</td></tr>
+          <tr id="c-chanter" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">호법성</td><td data-label="양피지 (액티브)" class="l">암격쇄 · 격파쇄 · 회전격 · 돌진 격파 · 파동격 · 열파격</td><td data-label="나침반 (액티브)" class="l">백열격 · 쾌유의 주문 · 타격쇄 · 질풍 난무 · 진동쇄 · 충격 해제</td><td data-label="종 (패시브)" class="l">공격 준비 · 생명의 축복 · 생존 의지 · 보호진 · 격노의 주문</td><td data-label="거울 (패시브)" class="l">충격 적중 · 고취의 주문 · 대지의 약속 · 바람의 약속 · 십자 방어</td></tr>
+          <tr id="c-cleric" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">치유성</td><td data-label="양피지 (액티브)" class="l">단죄 · 쾌유의 광휘 · 대지의 응보 · 고통의 연쇄 · 벽력 · 약화의 낙인</td><td data-label="나침반 (액티브)" class="l">심판의 번개 · 재생의 빛 · 치유의 빛 · 신성한 기운 · 벼락 난사 · 충격 해제</td><td data-label="종 (패시브)" class="l">주신의 은총 · 불사의 장막 · 따뜻한 가호 · 생존 의지 · 집중의 기도</td><td data-label="거울 (패시브)" class="l">치유력 강화 · 대지의 은총 · 찬란한 가호 · 주신의 가호 · 회복 차단</td></tr>
+          <tr id="c-brawler" style="scroll-margin-top:80px"><td data-label="직업" class="m-head">권성</td><td data-label="양피지 (액티브)" class="l">연격 · 폭주 · 연환권 · 회전각 · 폭렬권 · 승천타</td><td data-label="나침반 (액티브)" class="l">비각 · 질풍격 · 태풍 연타 · 지면 강타 · 철산고 · 충격 해제</td><td data-label="종 (패시브)" class="l">정신 전환 · 정면 돌파 · 폭주 증폭 · 충격타 · 회생의 계약</td><td data-label="거울 (패시브)" class="l">전선 유지 · 위세 · 충격 적중 · 거대한 분노 · 경량화</td></tr>
         </tbody>
       </table>
     </div>
@@ -542,34 +592,16 @@
       </table>
     </div>
     <p class="bo-note">
-      모든 직업의 나침반 목록에 충격 해제가 들어 있습니다. 카드 스킬 목록은 NC 확률정보 &gt; 아르카나 옵션 부여 확률(2026-12-09 갱신본)에서
+      모든 직업의 나침반 목록에 충격 해제가 들어 있습니다. 카드 스킬 목록은 NC 확률정보 &gt; 아르카나 옵션 부여 확률(2026-12-23 갱신본)에서
       9개 직업을 모두 대조했습니다. 게임과 다르면 <a href="/contact/">문의</a>로 알려주세요.
     </p>
 
-    <h3>스킬이 붙는 확률 (2026-12-09 기준)</h3>
-    <div class="bo-wrap">
-      <table>
-        <thead>
-          <tr><th class="l">카드</th><th>나올 수 있는 스킬</th><th class="l">첫 번째 칸에 원하는 스킬이 나올 확률</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="l">성배</td><td>22개</td><td class="l">약 4.55%</td></tr>
-          <tr><td class="l">천칭</td><td>21~22개</td><td class="l">약 4.55~4.76%</td></tr>
-          <tr><td class="l">양피지 · 나침반</td><td>6개</td><td class="l">약 16.7%</td></tr>
-          <tr><td class="l">종 · 거울</td><td>5개</td><td class="l">20%</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="bo-note">
-      유일 카드는 스킬 4개, 전승 3개, 희귀 2개, 일반 1개가 붙습니다.
-      스킬은 1레벨로 시작해 카드 강화로 1레벨씩 오르고, 스킬 하나는 최대 4레벨입니다.
-    </p>
-
-    <h3>스킬 레벨 재분배 (11/11 추가)</h3>
+    <h3 id="redist">스킬 레벨 재분배 (11/11 추가)</h3>
     <p class="bo-note">
       강화가 원하지 않는 스킬에 몰렸다면 재분배로 레벨만 다시 나눌 수 있습니다. 붙어 있는 스킬은 그대로이고, 1회에 10만 키나가 들며,
       항상 이전과 다른 결과가 나옵니다. 스킬 하나의 최대 레벨(4)은 넘지 않습니다.
-      목표에 모자란 스킬이 이미 카드에 붙어 있다면 새 카드를 구하기 전에 재분배부터 계산해 보세요.
+      원하는 스킬 1개를 4레벨로 만들 확률은 한 번에 10~15%라서 평균 7~10번, 70만~100만 키나쯤 듭니다.
+      공식 설명의 "균등 확률"이 두 가지로 읽혀 범위로 적었습니다.
     </p>
   </section>
 

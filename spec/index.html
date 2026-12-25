@@ -16,8 +16,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="https://buson2.com/assets/apple-touch-icon.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>아이온2 스펙 계산기 | 강타·피해증폭 비교</title>
-<meta name="description" content="아이온2 강타, 완벽, 피해증폭, 공격력 등 주요 스탯의 효율을 계산하고 비교하세요. 던전별 명중컷·치명타컷 표와 파티 버프 반영, 캐릭터 불러오기를 지원합니다.">
+<title>아이온2 스펙 계산기 | 강타 효율 · 강타저항 · 피해증폭 비교</title>
+<meta name="description" content="아이온2 강타 1%는 딜 몇 %일까요? 보스 강타저항(지금 던전 약 40%)을 뺀 실제 발동률로 강타·피해증폭·전후방 효율을 비교합니다. 던전별 명중컷·치명타컷 표도 있습니다.">
 
   <meta name="robots" content="index, follow">
 
@@ -26,7 +26,7 @@
   <meta property="og:type" content="website">
    <meta property="og:site_name" content="버스온2">
   <meta property="og:url" content="https://buson2.com/spec/">
-  <meta property="og:title" content="아이온2 스펙 계산기 | 강타·피해증폭·공격력 효율 비교 - 버스온2">
+  <meta property="og:title" content="아이온2 스펙 계산기 | 강타 효율·강타저항·피해증폭 비교 - 버스온2">
   <meta property="og:description" content="아이온2 스펙 계산기에서 강타, 피해증폭, 공격력, 무기 피해증폭, 치명타 피해증폭 등 스탯 효율을 계산하고 비교해보세요.">
   <meta property="og:image" content="https://buson2.com/assets/og-image.png">
 
@@ -37,7 +37,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "아이온2 스펙 계산기 | 강타·피해증폭·공격력 효율 비교",
+  "name": "아이온2 스펙 계산기 | 강타 효율·강타저항·피해증폭 비교",
   "url": "https://buson2.com/spec/",
   "description": "아이온2 스펙 계산기에서 강타, 피해증폭, 공격력, 무기 피해증폭, 치명타 피해증폭 등 스탯 효율을 계산하고 비교해보세요.",
   "inLanguage": "ko-KR",
@@ -480,6 +480,81 @@
   </section>
 
 
+  <section class="bo-data" id="smash" style="margin:34px 0 40px">
+    <h2>강타 효율: 강타 1%는 딜 몇 %일까?</h2>
+    <p class="bo-sub">
+      강타가 터지면 피해가 2배가 됩니다. 실제로 터지는 확률은 <b>내 강타 + 파티 강타 − 보스 강타 저항</b>이고, 지금 던전의 강타 저항은 약 40%입니다.
+      그래서 내 강타가 60%면 실제로는 20%만 터지고, 이때 강타 1%는 딜을 0.83% 올립니다.
+    </p>
+
+    <h3>보스 강타 저항</h3>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th class="l">던전</th><th>강타 저항</th><th class="l">근거</th></tr>
+        </thead>
+        <tbody>
+          <tr class="top"><td class="l">광신의 우루구구 협곡 · 에라쿠스 유적</td><td style="white-space:nowrap">약 40%</td><td class="l"><a href="https://www.inven.co.kr/board/aion2/6388/312603" rel="noopener" style="color:#91a7ff">인벤 12/12</a> · <a href="https://www.inven.co.kr/board/aion2/6448/34327" rel="noopener" style="color:#91a7ff">11/20</a></td></tr>
+          <tr><td class="l">공허의 아르카니스 · 서리바람 협곡</td><td style="white-space:nowrap">약 40%</td><td class="l"><a href="https://www.inven.co.kr/board/aion2/6450/23070" rel="noopener" style="color:#91a7ff">인벤 12/25</a> (던전을 따로 잰 글은 없음)</td></tr>
+          <tr><td class="l">비탄의 설원</td><td style="white-space:nowrap">약 40%</td><td class="l"><a href="https://www.inven.co.kr/board/aion2/6444/2251" rel="noopener" style="color:#91a7ff">인벤 9/10</a></td></tr>
+          <tr><td class="l">챕터1 원정 · 초월</td><td style="white-space:nowrap">약 30%</td><td class="l"><a href="https://www.inven.co.kr/board/aion2/6444/2251" rel="noopener" style="color:#91a7ff">인벤 9/10</a></td></tr>
+          <tr><td class="l">다음 성역</td><td style="white-space:nowrap">50% 예상</td><td class="l">이용자 예상, 확정 아님</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      공식 수치가 아니라 이용자들이 추정한 값입니다. 새 던전도 30%로 본 <a href="https://www.inven.co.kr/board/aion2/6438/28479" rel="noopener">11/13 댓글</a>이 있어 확정된 값으로 보지는 마세요.
+    </p>
+
+    <h3>1% 올릴 때 딜 상승: 강타 · 피해증폭 · 전후방</h3>
+    <p class="bo-sub">
+      셋은 똑같은 식으로 계산됩니다. 그래서 <b>지금 합계가 가장 낮은 칸에 1%를 넣는 게 가장 이득</b>입니다.
+    </p>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th>지금 합계</th><th>강타 · 피해증폭 · 전후방 +1%</th><th>치명타 피해증폭 +1%</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>0%</td><td>딜 +1.00%</td><td>딜 +0.57%</td></tr>
+          <tr><td>20%</td><td>+0.83%</td><td>+0.51%</td></tr>
+          <tr><td>40%</td><td>+0.71%</td><td>+0.47%</td></tr>
+          <tr><td>60%</td><td>+0.63%</td><td>+0.43%</td></tr>
+          <tr><td>80%</td><td>+0.56%</td><td>+0.39%</td></tr>
+          <tr><td>100%</td><td>+0.50%</td><td>+0.36%</td></tr>
+          <tr><td>150%</td><td>+0.40%</td><td>+0.31%</td></tr>
+          <tr><td>200%</td><td>+0.33%</td><td>+0.27%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      <b>강타</b>는 스탯창 수치가 아니라 보스 저항을 뺀 실제 발동률로 봅니다. 저항보다 낮으면 올려도 효과가 없습니다.
+      <br><b>피해증폭</b>은 피해·PVE·보스 피해 증폭과 파티 버프를 모두 더한 값입니다. 보통 100%를 넘어서 1%의 효과가 가장 작습니다.
+      <br><b>전후방</b>은 전후방에 내가 주로 치는 방향의 피해 증폭을 더한 값입니다. 치명타 확률은 80%로 계산했습니다.
+    </p>
+
+    <h3>펫 이해도: 강타와 전후방 중 무엇을 남길까?</h3>
+    <p class="bo-sub">
+      펫 한 칸의 최대치는 강타 2.4%, 전후방 3%입니다. 내 전후방 피해증폭이 아래 값보다 <b>낮으면 전후방, 높으면 강타</b>가 이득입니다.
+    </p>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th>내 강타 (파티 버프 포함)</th><th>실제 발동 (저항 40%)</th><th>기준이 되는 전후방</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>50%</td><td>10%</td><td>37.5%</td></tr>
+          <tr><td>60%</td><td>20%</td><td>50%</td></tr>
+          <tr><td>70%</td><td>30%</td><td>62.5%</td></tr>
+          <tr><td>80%</td><td>40%</td><td>75%</td></tr>
+          <tr><td>90%</td><td>50%</td><td>87.5%</td></tr>
+          <tr><td>100%</td><td>60%</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:16px 0 0"><a class="btn primary" href="/#spec">내 스탯으로 계산하기</a></p>
+  </section>
+
   <section class="grid">
 
     <article class="card">
@@ -655,7 +730,7 @@
           <tr><td class="l">피해 · PVE · 보스 피해 증폭</td><td>0</td><td class="l">각각 상한 200%, 파티 피해 증폭과 한 칸에 합산. 돌파 효과(단계당 1%)는 스탯창 값에 이미 포함</td></tr>
           <tr><td class="l">일반 스킬 예상 치명타율</td><td>80%</td><td class="l">최대 80%, 치명 시 50% + 치명타 피해 증폭만큼 추가</td></tr>
           <tr><td class="l">주 공격 방향 · 유지율</td><td>후방 · 80%</td><td class="l">방향 피해 증폭 × 해당 방향 유지 비율</td></tr>
-          <tr><td class="l">보스 강타 저항</td><td>30%</td><td class="l">내 강타 + 파티 강타에서 빼고 남은 만큼 강타 발동</td></tr>
+          <tr><td class="l">보스 강타 저항</td><td>40%</td><td class="l">내 강타 + 파티 강타에서 빼고 남은 만큼 강타 발동 (12/25에 30%에서 바꿈, <a href="#smash">근거</a>)</td></tr>
           <tr><td class="l">다단히트</td><td>0</td><td class="l">첫 연타 +20%p, 이어지는 연타 +50%p를 더한 확률로 기대값 계산</td></tr>
           <tr><td class="l">힐러 버프</td><td>없음</td><td class="l">호법성·치유성 Lv25 버프 묶음 (<a href="/guide/party-buff/">수치 보기</a>)</td></tr>
           <tr><td class="l">수호성 버프</td><td>없음</td><td class="l">격앙 Lv35 + 고결의 갑주 = 피해 증폭 26.25%</td></tr>
@@ -706,9 +781,9 @@
       <div class="spec-guide-icon">◎</div>
       <h3>강타 효율은 어떻게 비교하나요?</h3>
       <p>
-        현재 강타 수치와 상대의 강타 저항을 기준으로 효율을 확인할 수 있습니다.
-        이미 강타 수치가 높은 상태라면 같은 수치를 추가하더라도
-        상대적인 효율이 달라질 수 있습니다.
+        내 강타에서 보스 강타 저항(지금 던전 약 40%)을 뺀 실제 발동률로 비교합니다.
+        실제 발동률이 높을수록 1%의 효과가 줄어듭니다.
+        자세한 표는 <a href="#smash" style="color:#91a7ff">강타 효율</a>에 있습니다.
       </p>
     </div>
 
@@ -764,9 +839,8 @@
       <b>⌄</b>
     </summary>
     <div class="faq-answer">
-      강타는 중요한 공격 스탯이지만 현재 수치와 상대의 강타 저항에 따라
-      추가 투자 효율이 달라질 수 있습니다.
-      다른 공격 옵션과 함께 비교하는 것이 좋습니다.
+      아닙니다. 보스 강타 저항(지금 던전 약 40%)보다 낮은 만큼은 효과가 없고, 넘긴 뒤에는 높을수록 1%의 효과가 줄어듭니다.
+      내 강타가 80%면 실제로는 40%가 터지고, 강타 1%는 딜을 0.71% 올립니다.
     </div>
   </details>
 
@@ -777,9 +851,9 @@
       <b>⌄</b>
     </summary>
     <div class="faq-answer">
-      현재 캐릭터의 스탯과 상대의 저항·내성,
-      전후방 유지율 등에 따라 달라집니다.
-      계산기에 현재 수치를 입력한 뒤 각각의 기대 효율을 비교해보세요.
+      강타가 보스 저항을 넘었다면 대개 강타입니다. 피해증폭은 피해·PVE·보스 피해 증폭이 모두 더해져 보통 100%를 넘기 때문에
+      1%의 효과가 0.5% 아래로 내려가는 반면, 실제 발동률이 60%보다 낮은 강타는 1%당 0.63% 이상 오릅니다.
+      정확한 순위는 계산기에 내 수치를 넣어 확인하세요.
     </div>
   </details>
 

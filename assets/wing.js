@@ -58,7 +58,7 @@ const WG_MAX = 10, WG_KEY = 'buson2-wings', WG_COLOR = ['#ffd166', '#6fb7ff', '#
 // 딜에 영향은 있지만 비율로 바꾸는 공식이 공개되지 않아 계산하지 않는 능력치
 const WG_UNKNOWN = new Set(['치명타', '전방 치명타', '후방 치명타', '추가 명중', '관통']);
 // 스탯을 모르는 사람에게 쓰는 예시 스탯
-const WG_EXAMPLE = { attackOn: 7000, destroy: 100, power: 100, atkExtra: 12, weaponMin: 0, weaponMax: 0, dmg: 60, weapon: 30, critDmg: 50, fb: 20, front: 5, back: 5, smash: 35, perfect: 20, multihit: 20, pve: 40, boss: 30 };
+const WG_EXAMPLE = { attackOn: 7000, destroy: 100, power: 100, atkExtra: 12, weaponMin: 0, weaponMax: 0, dmg: 60, weapon: 30, critDmg: 50, fb: 20, front: 5, back: 5, smash: 60, perfect: 20, multihit: 20, pve: 40, boss: 30 };
 const WG_TITLES = [
   { name: '천지창조', g: 0, n: 15, eff: '장착하면 PVE 피해 증폭 5.5% · 강타 4% · 추가 명중 90', stats: { 'PVE 피해 증폭%': 5.5, '강타%': 4 } },
   { name: '나를 따르라', g: 1, n: 5, eff: '장착하면 PVE 공격력 21 · 관통 180', stats: { 'PVE 공격력': 21 } },
