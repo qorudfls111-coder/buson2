@@ -956,6 +956,14 @@ main.wrap{
     </div>
   </div>
 
+  <div class="card" style="margin-top:18px" id="hitcut">
+    <div class="head">
+      <h2>🎯 명중·치명타 컷 계산</h2>
+      <p>던전을 고르면 음식·주문서·버프까지 더한 내 명중과 치명타가 충분한지, 얼마나 모자란지 알려줍니다.</p>
+    </div>
+    <div class="body" id="hc_body"></div>
+  </div>
+
   <div class="card" style="margin-top:18px">
     <div class="head">
       <h2>🧪 옵션 시뮬레이터</h2>
@@ -1753,8 +1761,8 @@ main.wrap{
       <div class="buson-icon icon-purple">↗</div>
       <h3>아이온2 스펙 계산기</h3>
       <p>
-        강타, 피해증폭 등 주요 스탯을 입력해
-        현재 세팅의 효율을 비교할 수 있습니다.
+        강타, 피해증폭 등 주요 스탯의 효율을 비교하고
+        던전별 명중·치명타 컷에 얼마나 모자란지 확인합니다.
       </p>
       <span class="buson-link purple">바로가기 →</span>
     </a>
@@ -4704,6 +4712,41 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .wg-titles strong{display:block;color:#ffd980;font-size:17px}
 .wg-titles small{display:block;margin-top:2px;color:#8fa3c4;font-size:11.5px;line-height:1.5}
 .wg-titles em{font-style:normal;color:#7f8ca3}
+#hitcut{scroll-margin-top:165px}
+#hc_body .fields{grid-template-columns:1fr 1fr;align-items:end}
+#hc_body .fields.hc-three{grid-template-columns:repeat(3,1fr);margin-top:8px}
+.hc-chk{display:flex!important;align-items:center;gap:7px;flex-wrap:wrap;min-height:0!important;margin:0!important;color:#dfe8f7;font-size:13px;cursor:pointer}
+.hc-chk input{width:auto;margin:0}
+.hc-chk small{color:#8fa3c4;font-size:12px}
+.hc-side{grid-column:1/-1}
+#hc_body .hc-three input{padding-left:11px;padding-right:4px}
+.hc-self{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.hc-out{margin-top:16px}
+.hc-out .btn{margin-top:12px}
+.hc-wait{padding:14px;border:1px dashed #2f3d55;border-radius:12px;color:#9cabc2;font-size:13px}
+.hc-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hc-card{padding:14px 15px;border:1px solid #293347;border-radius:12px;background:#0d131c}
+.hc-card.ok{border-color:#39795a;background:#0f2119}
+.hc-card.bad{border-color:#7a4343;background:#201315}
+.hc-card span{display:block;color:#9cabc2;font-size:12.5px;font-weight:700}
+.hc-card b{display:block;margin:2px 0;color:#fff;font-size:21px}
+.hc-card.ok b{color:#8df0bd}
+.hc-card.bad b{color:#ff9a9a}
+.hc-card em{display:block;color:#dfe8f7;font-size:13px;font-style:normal}
+.hc-card small{display:block;margin-top:5px;color:#9cabc2;font-size:12.5px;line-height:1.55}
+.hc-lines{margin:12px 0 0;padding:12px 14px 12px 30px;border:1px solid #263043;border-radius:12px;background:#101826;color:#c9d6ea;font-size:13.5px;line-height:1.75}
+.hc-lines b{color:#ffd980}
+.hc-table{width:100%;border-collapse:collapse;font-size:13px}
+.hc-table th,.hc-table td{padding:8px 6px;border-bottom:1px solid #1f2837;text-align:center}
+.hc-table th{color:#8fa3c4;font-size:12px}
+.hc-table .l{text-align:left}
+.hc-table small{display:block;color:#8fa3c4;font-size:11.5px}
+.hc-table small.ok{color:#8df0bd}
+.hc-table small.bad{color:#ff9a9a}
+.hc-table .hc-none{color:#6f7d94;font-size:12px}
+.hc-table tr.sec td{padding-top:12px;color:#91a7ff;font-weight:800;text-align:left}
+.hc-table tr.on td{background:#1a2234}
+@media(max-width:560px){.hc-card{padding:12px}.hc-card b{font-size:18px}}
 .wg-odds{width:100%;border-collapse:collapse;font-size:13px}
 .wg-odds th,.wg-odds td{padding:8px 6px;border-bottom:1px solid #1f2837;text-align:center}
 .wg-odds th{color:#8fa3c4;font-size:12px}
@@ -7142,23 +7185,23 @@ const DUNGEONS=[
   {id:'void-h',group:'공허의 아르카니스',contentType:'expedition',name:'공허의 아르카니스',difficulty:'어려움',reward:2700000,ode:60,bound:0,source:'official',entryLevel:55,cp:'1.15M',extra:''},
   {id:'fanatic-n',group:'광신',contentType:'expedition',name:'광신의 우루구구 협곡',difficulty:'보통',reward:2100000,ode:60,bound:0,source:'official',entryLevel:55,cp:'800K',extra:''},
   {id:'fanatic-h',group:'광신',contentType:'expedition',name:'광신의 우루구구 협곡',difficulty:'어려움',reward:2400000,ode:60,bound:0,source:'official',entryLevel:55,cp:'1.0M',extra:''},
-  {id:'deus-n-40',group:'데우스',contentType:'expedition',name:'잠식된 데우스 연구기지',difficulty:'보통',reward:1500000,ode:60,bound:750000,source:'official',entryLevel:50,cp:'',extra:''},
-  {id:'deus-h-60',group:'데우스',contentType:'expedition',name:'잠식된 데우스 연구기지',difficulty:'어려움',reward:1800000,ode:60,bound:900000,source:'official',entryLevel:50,cp:'',extra:''},
-  {id:'tadeba-n-40',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'보통',reward:1500000,ode:60,bound:750000,source:'official',entryLevel:50,cp:'',extra:''},
-  {id:'tadeba-h-60',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'어려움',reward:1800000,ode:60,bound:900000,source:'official',entryLevel:50,cp:'',extra:''},
-  {id:'pusum-n-40',group:'푸섬',contentType:'expedition',name:'푸른 숨의 섬',difficulty:'보통',reward:1200000,ode:60,bound:1200000,source:'official',entryLevel:45,cp:'',extra:''},
-  {id:'cradle-n',group:'무의 요람',contentType:'expedition',name:'무의 요람',difficulty:'보통',reward:900000,ode:60,bound:900000,source:'official',entryLevel:0,cp:'',extra:''},
-  {id:'fire-n',group:'불의 신전',contentType:'expedition',name:'불의 신전',difficulty:'보통',reward:765000,ode:60,bound:765000,source:'official',entryLevel:0,cp:'',extra:''},
-  {id:'urugugu-n',group:'우루구구',contentType:'expedition',name:'우루구구 협곡',difficulty:'보통',reward:600000,ode:60,bound:600000,source:'official',entryLevel:0,cp:'',extra:''},
-  {id:'draupnir-n',group:'드라웁니르',contentType:'expedition',name:'드라웁니르',difficulty:'보통',reward:450000,ode:60,bound:450000,source:'official',entryLevel:0,cp:'',extra:''},
+  {id:'deus-n-40',group:'데우스',contentType:'expedition',name:'잠식된 데우스 연구기지',difficulty:'보통',reward:1500000,ode:60,bound:750000,source:'official',entryLevel:50,cp:'400K',extra:''},
+  {id:'deus-h-60',group:'데우스',contentType:'expedition',name:'잠식된 데우스 연구기지',difficulty:'어려움',reward:1800000,ode:60,bound:900000,source:'official',entryLevel:50,cp:'500K',extra:''},
+  {id:'tadeba-n-40',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'보통',reward:1500000,ode:60,bound:750000,source:'official',entryLevel:50,cp:'400K',extra:''},
+  {id:'tadeba-h-60',group:'타데바',contentType:'expedition',name:'타락한 데바의 성',difficulty:'어려움',reward:1800000,ode:60,bound:900000,source:'official',entryLevel:50,cp:'500K',extra:''},
+  {id:'pusum-n-40',group:'푸섬',contentType:'expedition',name:'푸른 숨의 섬',difficulty:'보통',reward:1200000,ode:60,bound:1200000,source:'official',entryLevel:45,cp:'280K',extra:''},
+  {id:'cradle-n',group:'무의 요람',contentType:'expedition',name:'무의 요람',difficulty:'보통',reward:900000,ode:60,bound:900000,source:'official',entryLevel:0,cp:'200K',extra:''},
+  {id:'fire-n',group:'불의 신전',contentType:'expedition',name:'불의 신전',difficulty:'보통',reward:765000,ode:60,bound:765000,source:'official',entryLevel:0,cp:'120K',extra:''},
+  {id:'urugugu-n',group:'우루구구',contentType:'expedition',name:'우루구구 협곡',difficulty:'보통',reward:600000,ode:60,bound:600000,source:'official',entryLevel:0,cp:'100K',extra:''},
+  {id:'draupnir-n',group:'드라웁니르',contentType:'expedition',name:'드라웁니르',difficulty:'보통',reward:450000,ode:60,bound:450000,source:'official',entryLevel:0,cp:'80K',extra:''},
   {id:'frost-1',group:'서리바람 협곡',contentType:'transcendence',name:'서리바람 협곡',difficulty:'1단',reward:5300000,ode:80,bound:0,source:'official',entryLevel:55,cp:'950K',extra:''},
   {id:'frost-2',group:'서리바람 협곡',contentType:'transcendence',name:'서리바람 협곡',difficulty:'2단',reward:5800000,ode:80,bound:0,source:'official',entryLevel:55,cp:'1.15M',extra:''},
   {id:'frost-3',group:'서리바람 협곡',contentType:'transcendence',name:'서리바람 협곡',difficulty:'3단',reward:6300000,ode:80,bound:0,source:'official',entryLevel:55,cp:'1.3M',extra:''},
   {id:'erakus-1',group:'에라쿠스',contentType:'transcendence',name:'에라쿠스 유적',difficulty:'1단',reward:4800000,ode:80,bound:0,source:'official',entryLevel:55,cp:'800K',extra:''},
   {id:'erakus-2',group:'에라쿠스',contentType:'transcendence',name:'에라쿠스 유적',difficulty:'2단',reward:5300000,ode:80,bound:0,source:'official',entryLevel:55,cp:'1.0M',extra:''},
   {id:'erakus-3',group:'에라쿠스',contentType:'transcendence',name:'에라쿠스 유적',difficulty:'3단',reward:5800000,ode:80,bound:0,source:'official',entryLevel:55,cp:'1.2M',extra:''},
-  {id:'noiran-1-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'1단',reward:2000000,ode:80,bound:1000000,source:'official',entryLevel:50,cp:'',extra:''},
-  {id:'noiran-2-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'2단',reward:2400000,ode:80,bound:1200000,source:'official',entryLevel:50,cp:'',extra:''},
+  {id:'noiran-1-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'1단',reward:2000000,ode:80,bound:1000000,source:'official',entryLevel:50,cp:'400K',extra:''},
+  {id:'noiran-2-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'2단',reward:2400000,ode:80,bound:1200000,source:'official',entryLevel:50,cp:'500K',extra:''},
   {id:'noiran-3-40',group:'노이란',contentType:'transcendence',name:'노이란의 숨겨진 유산',difficulty:'3단',reward:2800000,ode:80,bound:1400000,source:'official',entryLevel:50,cp:'600K',extra:''},
   {id:'sunken-1',group:'가라앉은 신전',contentType:'transcendence',name:'가라앉은 생명의 신전',difficulty:'1단',reward:400000,ode:60,bound:400000,source:'official',entryLevel:45,cp:'100K',extra:''},
   {id:'sunken-2',group:'가라앉은 신전',contentType:'transcendence',name:'가라앉은 생명의 신전',difficulty:'2단',reward:600000,ode:60,bound:600000,source:'official',entryLevel:45,cp:'200K',extra:''},
@@ -7420,11 +7463,12 @@ function openTabFromHash(){
   const page = location.hash.replace("#", "");
   if(!page) return;
 
-  const tab = document.querySelector(`.tab[data-page="${page==='soul'||page==='giwon'||page==='wing'?'enh':(page==='patch'?'noticehub':page)}"]`);
+  const tab = document.querySelector(`.tab[data-page="${page==='soul'||page==='giwon'||page==='wing'?'enh':(page==='patch'?'noticehub':page==='cut'?'spec':page)}"]`);
   if(tab) tab.click();
   if(page==='soul'&&typeof soInit==='function') enSetMode('soul');
   if(page==='giwon'&&typeof giwonInit==='function') enSetMode('giwon');
   if(page==='wing'&&typeof wingInit==='function') enSetMode('wing');
+  if(page==='cut') document.getElementById('hitcut')?.scrollIntoView();
 }
 
 openTabFromHash();
@@ -9978,6 +10022,7 @@ async function charImportToSpec(c, btn) {
     if (wmin) put('sp_weapon_min', wmin);
     if (wmax) put('sp_weapon_max', wmax);
     if (r.atk?.ok) put('sp_atk_inc', Math.round(r.atk.total * 10) / 10);
+    if (typeof hcFromStats === 'function') hcFromStats(stats, b.info.profile?.className);
     const name = cleanCharName(c.name);
     specRenderImportReport(name, r);
     document.querySelector('.tab[data-page="spec"]')?.click();
@@ -13133,4 +13178,5 @@ if (location.hash === '#soul') enSetMode('soul');
 <script src="/assets/wing.js?v=20261224b"></script>
 <script src="/assets/upgrade-extra.js?v=20261224"></script>
 <script src="/assets/daevanion.js?v=20261225"></script>
+<script src="/assets/hitcut.js?v=20261225"></script>
 </body></html>

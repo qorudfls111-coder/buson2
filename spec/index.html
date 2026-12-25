@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>아이온2 스펙 계산기 | 강타·피해증폭 비교</title>
-<meta name="description" content="아이온2 강타, 완벽, 피해증폭, 공격력 등 주요 스탯의 효율을 계산하고 비교하세요. 캐릭터 불러오기와 치유성·호법성·수호성 파티 버프 반영을 지원합니다.">
+<meta name="description" content="아이온2 강타, 완벽, 피해증폭, 공격력 등 주요 스탯의 효율을 계산하고 비교하세요. 던전별 명중컷·치명타컷 표와 파티 버프 반영, 캐릭터 불러오기를 지원합니다.">
 
   <meta name="robots" content="index, follow">
 
@@ -502,6 +502,15 @@
 
 
     <article class="card">
+      <h2>명중·치명타 컷 계산</h2>
+      <p>
+        던전을 고르면 음식·주문서·버프까지 더한 명중과 치명타가 충분한지, 모자라면 딜이 얼마나 줄고
+        무엇을 먼저 올려야 하는지 알려줍니다. 던전별 값은 <a href="#cut" style="color:#91a7ff">아래 표</a>에 있습니다.
+      </p>
+    </article>
+
+
+    <article class="card">
       <h2>다음 스펙업 추천</h2>
       <p>
         입력하거나 저장한 스탯으로 <a href="/upgrade/" style="color:#91a7ff">다음 스펙업 추천</a>을 돌리면
@@ -572,6 +581,65 @@
     .bo-data .bo-note{margin:10px 0 0;color:#7e8ea7;font-size:12.5px;line-height:1.7}
     .bo-data .bo-note a{color:#91a7ff}
   </style>
+  <section class="bo-data" id="cut">
+    <h2>아이온2 던전별 명중컷 · 치명타컷</h2>
+    <p class="bo-sub">
+      음식과 버프를 모두 받은 상태로 마지막 보스를 칠 때 필요한 수치입니다. 공식 수치가 아니라
+      <a href="https://www.inven.co.kr/board/aion2/6444/2508" rel="noopener" style="color:#91a7ff">인벤 이용자들이 모은 값</a>(12/20)이라 조금 다를 수 있습니다.
+    </p>
+    <p style="margin:0 0 14px"><a class="btn primary" href="/#cut">내 명중·치명타로 계산하기</a></p>
+    <div class="bo-wrap">
+      <table>
+        <thead>
+          <tr><th class="l">던전</th><th>입장 전투력</th><th>명중컷</th><th>치명타컷</th></tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">초월</td></tr>
+          <tr><td class="l">서리바람 협곡 3단</td><td>1.3M</td><td>3,300</td><td>4,350</td></tr>
+          <tr><td class="l">에라쿠스 유적 3단</td><td>1.2M</td><td>3,250</td><td>3,900</td></tr>
+          <tr><td class="l">에라쿠스 유적 2단</td><td>1.0M</td><td>3,100</td><td>3,900</td></tr>
+          <tr><td class="l">에라쿠스 유적 1단</td><td>800K</td><td>2,950</td><td>3,700 <small>(글마다 3,550~3,800)</small></td></tr>
+          <tr><td class="l">노이란의 숨겨진 유산 3단</td><td>600K</td><td>2,900</td><td>3,200</td></tr>
+          <tr class="grp"><td colspan="4">원정</td></tr>
+          <tr><td class="l">공허의 아르카니스 어려움</td><td>1.15M</td><td>3,300</td><td>4,100</td></tr>
+          <tr><td class="l">광신의 우루구구 협곡 어려움</td><td>1.0M</td><td>3,200</td><td>4,100 <small>(글마다 3,900~4,100)</small></td></tr>
+          <tr><td class="l">광신의 우루구구 협곡 보통</td><td>800K</td><td>2,950</td><td>3,900 <small>(글마다 3,600~3,900)</small></td></tr>
+          <tr><td class="l">데우스 연구기지 어려움</td><td>500K</td><td>2,500</td><td>자료 없음</td></tr>
+          <tr><td class="l">데우스 연구기지 보통</td><td>400K</td><td>2,000</td><td>2,500</td></tr>
+          <tr class="grp"><td colspan="4">성역</td></tr>
+          <tr><td class="l">루드라 챌린지</td><td>1.2M</td><td>3,200</td><td>4,200 <small>(글마다 4,200~4,300)</small></td></tr>
+          <tr><td class="l">비탄의 설원 어려움</td><td>800K</td><td>2,950</td><td>3,700</td></tr>
+          <tr><td class="l">비탄의 설원 보통</td><td>750K</td><td>2,800</td><td>3,700</td></tr>
+          <tr><td class="l">비탄의 설원 쉬움</td><td>700K</td><td>2,700</td><td>3,000</td></tr>
+          <tr><td class="l">무스펠의 성배 어려움</td><td>450K</td><td>2,800</td><td>3,200</td></tr>
+          <tr><td class="l">무스펠의 성배 보통</td><td>400K</td><td>2,600</td><td>3,000</td></tr>
+          <tr><td class="l">무스펠의 성배 쉬움</td><td>380K</td><td>2,500</td><td>2,900</td></tr>
+          <tr><td class="l">침식의 정화소</td><td>200K</td><td>2,400</td><td>2,850</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bo-note">
+      광신의 우루구구 협곡 어려움의 치명타컷은 원래 표에 3,900이지만 다른 댓글 네 곳이 4,100이라고 해서 4,100으로 적었습니다.
+      서리바람 협곡 1·2단, 공허의 아르카니스 보통, 타락한 데바의 성, 노이란 1·2단은 모인 자료가 없습니다.
+    </p>
+    <h3>모자라면 얼마나 손해인가요?</h3>
+    <p class="bo-sub">
+      이용자 실험에서 명중과 치명타 모두 100 모자랄 때마다 확률이 약 10%p씩 나빠졌습니다.
+      명중이 모자라면 정면·측면 공격이 막혀 피해가 절반이 되고(최대 50% 확률), 후방 공격은 막히지 않습니다.
+      치명타 확률은 80%가 최대라서 컷을 넘긴 수치는 딜에 도움이 되지 않습니다.
+    </p>
+    <h3>내 최종 명중과 치명타 구하는 법</h3>
+    <p class="bo-sub">
+      명중은 스탯창 명중에 PVE 명중과 막기 관통을, 치명타는 스탯창 치명타에 전방 또는 후방 치명타를 더합니다.
+      여기에 음식·주문서·스킬로 오르는 수치를 더하는데, 명중은 정확과 자유, 치명타는 정확과 죽음만큼 더 오릅니다(100이 10%).
+      예를 들어 정확 123, 자유 110이면 명중 100짜리 음식이 실제로는 123.3 오릅니다.
+    </p>
+    <p class="bo-note">
+      실험 출처: <a href="https://gall.dcinside.com/mgallery/board/view/?id=aion2&amp;no=959029" rel="noopener">명중과 막기</a>,
+      <a href="https://gall.dcinside.com/mgallery/board/view/?id=aion2&amp;no=1335144" rel="noopener">치명타 확률</a>(올해 1월과 그 전에 한 실험이라 지금은 조금 다를 수 있습니다).
+    </p>
+  </section>
+
   <section class="bo-data">
     <h2>입력칸별 기본값과 계산 방식</h2>
     <p class="bo-sub">스펙 계산기의 각 입력칸이 계산에 어떻게 쓰이는지와 처음 열었을 때의 기본값입니다.</p>
