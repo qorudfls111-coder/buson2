@@ -76,7 +76,7 @@ function wgPrice() { return { j: WGS.j, g: WGS.g }; }
 // 조율석 값은 날개 강화 탭과 스펙업 추천 탭이 같이 쓴다
 function wgSetPrice(k, v, from) {
   WGS[k] = Math.max(0, parseNum(v)); wgSave();
-  [`wg_${k}`, `up_p_${k}`].forEach(id => { const e = wgEl(id); if (e && id !== from) e.value = WGS[k] ? nf(WGS[k]) : ''; });
+  [`wg_${k}`, `up_p_${k}`, `dg_p_${k}`].forEach(id => { const e = wgEl(id); if (e && id !== from) e.value = WGS[k] ? nf(WGS[k]) : ''; });
   if (wgEl('wg_main')?.dataset.ready) wgShow();
   upRender();
 }

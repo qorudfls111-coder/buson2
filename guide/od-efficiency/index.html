@@ -38,7 +38,7 @@
   "description": "아이온2 던전별 오드 1개당 키나를 12/23 패치 기준 실제 수치로 정리했습니다. 서리바람 협곡·에라쿠스 유적·공허의 아르카니스·광신의 우루구구 협곡·노이란 등 24개 구간 순위표와 오드 1,000개 기준 기대 키나, 버스 기사로 오드 효율을 올리는 계산까지 확인하세요.",
   "inLanguage": "ko-KR",
   "datePublished": "2026-08-24",
-  "dateModified": "2026-12-23",
+  "dateModified": "2026-12-25",
   "author": { "@type": "Organization", "name": "BUSON2", "url": "https://buson2.com/about/" },
   "publisher": { "@type": "Organization", "name": "버스온2", "url": "https://buson2.com/" },
   "mainEntityOfPage": "https://buson2.com/guide/od-efficiency/"
@@ -324,12 +324,13 @@
   </div>
 
   <h1>아이온2 오드 효율 계산 가이드</h1>
-  <p class="updated">최종 업데이트 2026-12-23 · 작성 BUSON2 운영자 · 수치는 NC 공식 확률 정보(2026-12-23 갱신)와 공식 업데이트 노트 기준</p>
+  <p class="updated">최종 업데이트 2026-12-25 · 작성 BUSON2 운영자 · 수치는 NC 공식 확률 정보(2026-12-23 갱신)와 공식 업데이트 노트 기준</p>
 
   <p class="intro">
     오드는 쓸 수 있는 양이 정해져 있어서, 같은 오드로 키나를 얼마나 버느냐가 파밍 효율을 가릅니다.
     이 글은 12/23 업데이트까지 반영한 던전 보상으로 <b>던전별 오드 1개당 키나</b>를 전부 계산해
     순위로 정리하고, 오드 1,000개를 썼을 때 실제로 얼마나 차이가 나는지 보여드립니다.
+    12/25부터는 상점에 팔 수 있는 실렌티움과 결정까지 더해서 계산합니다.
   </p>
 
   <div class="toc">
@@ -363,59 +364,75 @@
   <h2 id="formula">2. 오드 효율 계산식</h2>
 
   <div class="box">
-    <div class="formula">오드 1개당 키나 = 한 판 기본 키나 ÷ 한 판 소비 오드</div>
+    <div class="formula">오드 1개당 키나 = (한 판 확정 키나 + 판매분) ÷ 한 판 소비 오드</div>
   </div>
 
   <p>
-    예를 들어 노이란의 숨겨진 유산 3단은 오드 80개로 한 판에 280만 키나(각인 140만 + 비각인 140만)를 받으니
-    2,800,000 ÷ 80 = <span class="hl">오드 1개당 35,000 키나</span>입니다.
-    같은 방식으로 푸른 숨의 섬(60오드·120만)은 20,000 키나라서,
-    오드 1개를 노이란 3단에 쓰면 푸른 숨의 섬보다 1.75배를 벌게 됩니다.
+    판매분은 큐브에서 확정으로 나오는 실렌티움과 결정을 잡화 상인에게 판 금액입니다.
+    예를 들어 노이란의 숨겨진 유산 3단은 오드 80개로 한 판에 확정 키나 280만(각인 140만 + 비각인 140만)을 받고,
+    실렌티움 24개와 결정 56개를 팔면 61만이 더 나옵니다.
+    그래서 (2,800,000 + 610,000) ÷ 80 = <span class="hl">오드 1개당 42,625 키나</span>입니다.
+    같은 방식으로 푸른 숨의 섬(60오드·120만 + 7만)은 21,167 키나라서,
+    오드 1개를 노이란 3단에 쓰면 푸른 숨의 섬보다 약 2배를 벌게 됩니다.
+  </p>
+  <div class="table-wrap m-tight">
+    <table>
+      <thead><tr><th class="l">팔 수 있는 보상</th><th>상점 판매가 (1개)</th></tr></thead>
+      <tbody>
+        <tr><td class="l">실렌티움</td><td>5,000</td></tr>
+        <tr><td class="l">고결한 결정</td><td>5,000</td></tr>
+        <tr><td class="l">빛나는 고결한 결정 · 순수한 결정 · 정화의 결정</td><td>10,000</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">
+    판매가는 공식 자료가 아니라 인벤 이용자 글 <a href="https://www.inven.co.kr/board/aion2/6444/2481" rel="noopener">두</a> <a href="https://www.inven.co.kr/board/aion2/6444/2482" rel="noopener">곳</a>에서 확인했습니다. 팔면 각인 키나를 받습니다.
+    결정은 아르카나를 만들 때, 실렌티움은 주간 의뢰에도 쓰니 직접 쓸 계획이라면 확정 키나만 보세요.
   </p>
 
 
   <h2 id="ranking">3. 전체 던전 오드 효율 순위표</h2>
 
   <p>
-    오드를 쓰는 정복 원정과 초월 던전을 오드 1개당 키나 순서로 정렬했습니다. 한 판 키나는 보스를 모두 잡았을 때 큐브 1회에서 받는 확정 키나의 합계입니다.
+    오드를 쓰는 정복 원정과 초월 던전을 오드 1개당 키나(확정 키나 + 판매분) 순서로 정렬했습니다. 확정 키나와 판매분은 보스를 모두 잡고 큐브를 1회 열었을 때의 합계입니다.
   </p>
 
   <div class="table-wrap m-cards m-two">
     <table>
       <thead>
-        <tr><th>순위</th><th class="l">던전 · 난이도</th><th>콘텐츠</th><th>소비 오드</th><th>한 판 키나</th><th>키나 종류</th><th>오드 1당 키나</th></tr>
+        <tr><th>순위</th><th class="l">던전 · 난이도</th><th>콘텐츠</th><th>소비 오드</th><th>확정 키나</th><th>판매분</th><th>키나 종류</th><th>오드 1당 키나 (합계)</th></tr>
       </thead>
       <tbody>
-        <tr class="top"><td data-label="순위">1</td><td data-label="던전 · 난이도" class="m-head l">서리바람 협곡 3단 (12/23 · 에라쿠스와 합쳐 주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">630만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">78,750</td></tr>
-        <tr><td data-label="순위">2</td><td data-label="던전 · 난이도" class="m-head l">서리바람 협곡 2단 (12/23 · 에라쿠스와 합쳐 주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">580만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">72,500</td></tr>
-        <tr><td data-label="순위">2</td><td data-label="던전 · 난이도" class="m-head l">에라쿠스 유적 3단 (주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">580만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">72,500</td></tr>
-        <tr><td data-label="순위">4</td><td data-label="던전 · 난이도" class="m-head l">서리바람 협곡 1단 (12/23 · 에라쿠스와 합쳐 주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">530만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">66,250</td></tr>
-        <tr><td data-label="순위">4</td><td data-label="던전 · 난이도" class="m-head l">에라쿠스 유적 2단 (주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">530만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">66,250</td></tr>
-        <tr><td data-label="순위">6</td><td data-label="던전 · 난이도" class="m-head l">에라쿠스 유적 1단 (주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">480만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">60,000</td></tr>
-        <tr><td data-label="순위">7</td><td data-label="던전 · 난이도" class="m-head l">공허의 아르카니스 어려움 (12/23)</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">270만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">45,000</td></tr>
-        <tr><td data-label="순위">8</td><td data-label="던전 · 난이도" class="m-head l">공허의 아르카니스 보통 (12/23)</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">240만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">40,000</td></tr>
-        <tr><td data-label="순위">8</td><td data-label="던전 · 난이도" class="m-head l">광신의 우루구구 협곡 어려움</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">240만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">40,000</td></tr>
-        <tr><td data-label="순위">10</td><td data-label="던전 · 난이도" class="m-head l">광신의 우루구구 협곡 보통</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">210만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나">35,000</td></tr>
-        <tr><td data-label="순위">10</td><td data-label="던전 · 난이도" class="m-head l">노이란의 숨겨진 유산 3단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">280만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나">35,000</td></tr>
-        <tr><td data-label="순위">12</td><td data-label="던전 · 난이도" class="m-head l">데우스 · 타락한 데바의 성 어려움</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">180만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나">30,000</td></tr>
-        <tr><td data-label="순위">12</td><td data-label="던전 · 난이도" class="m-head l">노이란의 숨겨진 유산 2단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">240만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나">30,000</td></tr>
-        <tr><td data-label="순위">14</td><td data-label="던전 · 난이도" class="m-head l">데우스 · 타락한 데바의 성 보통</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">150만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나">25,000</td></tr>
-        <tr><td data-label="순위">14</td><td data-label="던전 · 난이도" class="m-head l">노이란의 숨겨진 유산 1단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="한 판 키나">200만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나">25,000</td></tr>
-        <tr><td data-label="순위">16</td><td data-label="던전 · 난이도" class="m-head l">푸른 숨의 섬</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">120만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">20,000</td></tr>
-        <tr><td data-label="순위">16</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 4단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">120만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">20,000</td></tr>
-        <tr><td data-label="순위">18</td><td data-label="던전 · 난이도" class="m-head l">무의 요람</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">90만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">15,000</td></tr>
-        <tr><td data-label="순위">18</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 3단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">90만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">15,000</td></tr>
-        <tr><td data-label="순위">20</td><td data-label="던전 · 난이도" class="m-head l">불의 신전</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">76.5만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">12,750</td></tr>
-        <tr><td data-label="순위">21</td><td data-label="던전 · 난이도" class="m-head l">우루구구 협곡</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">60만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">10,000</td></tr>
-        <tr><td data-label="순위">21</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 2단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">60만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">10,000</td></tr>
-        <tr><td data-label="순위">23</td><td data-label="던전 · 난이도" class="m-head l">드라웁니르</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">45만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">7,500</td></tr>
-        <tr><td data-label="순위">24</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 1단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="한 판 키나">40만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나">6,667</td></tr>
+        <tr class="top"><td data-label="순위">1</td><td data-label="던전 · 난이도" class="m-head l">서리바람 협곡 3단 (12/23 · 에라쿠스와 합쳐 주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">630만</td><td data-label="판매분">43만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">84,125</td></tr>
+        <tr><td data-label="순위">2</td><td data-label="던전 · 난이도" class="m-head l">서리바람 협곡 2단 (12/23 · 에라쿠스와 합쳐 주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">580만</td><td data-label="판매분">43만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">77,875</td></tr>
+        <tr><td data-label="순위">2</td><td data-label="던전 · 난이도" class="m-head l">에라쿠스 유적 3단 (주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">580만</td><td data-label="판매분">43만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">77,875</td></tr>
+        <tr><td data-label="순위">4</td><td data-label="던전 · 난이도" class="m-head l">서리바람 협곡 1단 (12/23 · 에라쿠스와 합쳐 주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">530만</td><td data-label="판매분">43만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">71,625</td></tr>
+        <tr><td data-label="순위">4</td><td data-label="던전 · 난이도" class="m-head l">에라쿠스 유적 2단 (주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">530만</td><td data-label="판매분">43만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">71,625</td></tr>
+        <tr><td data-label="순위">6</td><td data-label="던전 · 난이도" class="m-head l">에라쿠스 유적 1단 (주 5회)</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">480만</td><td data-label="판매분">43만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">65,375</td></tr>
+        <tr><td data-label="순위">7</td><td data-label="던전 · 난이도" class="m-head l">공허의 아르카니스 어려움 (12/23)</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">270만</td><td data-label="판매분">7.5만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">46,250</td></tr>
+        <tr><td data-label="순위">8</td><td data-label="던전 · 난이도" class="m-head l">노이란의 숨겨진 유산 3단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">280만</td><td data-label="판매분">61만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나 (합계)">42,625</td></tr>
+        <tr><td data-label="순위">9</td><td data-label="던전 · 난이도" class="m-head l">공허의 아르카니스 보통 (12/23)</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">240만</td><td data-label="판매분">7.5만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">41,250</td></tr>
+        <tr><td data-label="순위">9</td><td data-label="던전 · 난이도" class="m-head l">광신의 우루구구 협곡 어려움</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">240만</td><td data-label="판매분">7.5만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">41,250</td></tr>
+        <tr><td data-label="순위">11</td><td data-label="던전 · 난이도" class="m-head l">광신의 우루구구 협곡 보통</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">210만</td><td data-label="판매분">7.5만</td><td data-label="키나 종류">비각인</td><td data-label="오드 1당 키나 (합계)">36,250</td></tr>
+        <tr><td data-label="순위">12</td><td data-label="던전 · 난이도" class="m-head l">노이란의 숨겨진 유산 2단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">240만</td><td data-label="판매분">43.5만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나 (합계)">35,438</td></tr>
+        <tr><td data-label="순위">13</td><td data-label="던전 · 난이도" class="m-head l">데우스 · 타락한 데바의 성 어려움</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">180만</td><td data-label="판매분">7.5만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나 (합계)">31,250</td></tr>
+        <tr><td data-label="순위">14</td><td data-label="던전 · 난이도" class="m-head l">노이란의 숨겨진 유산 1단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">80</td><td data-label="확정 키나">200만</td><td data-label="판매분">33만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나 (합계)">29,125</td></tr>
+        <tr><td data-label="순위">15</td><td data-label="던전 · 난이도" class="m-head l">데우스 · 타락한 데바의 성 보통</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">150만</td><td data-label="판매분">7.5만</td><td data-label="키나 종류">반반</td><td data-label="오드 1당 키나 (합계)">26,250</td></tr>
+        <tr><td data-label="순위">16</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 4단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="확정 키나">120만</td><td data-label="판매분">12.5만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">22,083</td></tr>
+        <tr><td data-label="순위">17</td><td data-label="던전 · 난이도" class="m-head l">푸른 숨의 섬</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">120만</td><td data-label="판매분">7만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">21,167</td></tr>
+        <tr><td data-label="순위">18</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 3단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="확정 키나">90만</td><td data-label="판매분">11만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">16,833</td></tr>
+        <tr><td data-label="순위">19</td><td data-label="던전 · 난이도" class="m-head l">무의 요람</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">90만</td><td data-label="판매분">7만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">16,167</td></tr>
+        <tr><td data-label="순위">20</td><td data-label="던전 · 난이도" class="m-head l">불의 신전</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">76.5만</td><td data-label="판매분">5만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">13,583</td></tr>
+        <tr><td data-label="순위">21</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 2단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="확정 키나">60만</td><td data-label="판매분">6.5만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">11,083</td></tr>
+        <tr><td data-label="순위">22</td><td data-label="던전 · 난이도" class="m-head l">우루구구 협곡</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">60만</td><td data-label="판매분">5만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">10,833</td></tr>
+        <tr><td data-label="순위">23</td><td data-label="던전 · 난이도" class="m-head l">드라웁니르</td><td data-label="콘텐츠">원정</td><td data-label="소비 오드">60</td><td data-label="확정 키나">45만</td><td data-label="판매분">5만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">8,333</td></tr>
+        <tr><td data-label="순위">24</td><td data-label="던전 · 난이도" class="m-head l">가라앉은 생명의 신전 1단</td><td data-label="콘텐츠">초월</td><td data-label="소비 오드">60</td><td data-label="확정 키나">40만</td><td data-label="판매분">6만</td><td data-label="키나 종류">각인</td><td data-label="오드 1당 키나 (합계)">7,667</td></tr>
       </tbody>
     </table>
   </div>
 
   <p class="src">
-    멤버십으로 큐브를 2회 열면 오드와 키나가 모두 두 배(120·160오드)라 오드 1당 키나는 같습니다. 표에는 1회 기준만 적었습니다.
+    멤버십으로 큐브를 2회 열면 오드와 보상이 모두 두 배(120·160오드)라 오드 1당 키나는 같습니다. 표에는 1회 기준만 적었습니다.
     '반반'은 각인 키나와 비각인 키나가 같은 금액씩 나온다는 뜻입니다.
     공허의 아르카니스의 오드 60은 공식 노트에 없어 게임 화면으로 확인한 값입니다.
   </p>
@@ -425,17 +442,25 @@
 
   <h3>서리바람 협곡·에라쿠스 유적이 압도적이지만 둘을 합쳐 주 5회뿐입니다</h3>
   <p>
-    두 초월 던전은 가장 낮은 에라쿠스 1단(60,000)도 바로 다음인 공허의 아르카니스 어려움(45,000)의 <b>1.33배</b>입니다.
+    두 초월 던전은 가장 낮은 에라쿠스 1단(65,375)도 바로 다음인 공허의 아르카니스 어려움(46,250)의 <b>1.41배</b>입니다.
     다만 12/23부터 두 던전이 최종 보스 처치 횟수를 함께 써서 <b>합쳐 주 5회</b>까지만 잡을 수 있습니다.
     같은 5판이면 서리바람 협곡이 같은 전투력대 에라쿠스보다 판당 50만을 더 주니,
     들어갈 수 있는 캐릭터라면 <b>서리바람 협곡 5판(400오드)을 먼저 채우고</b>(950K 미만이면 에라쿠스), 남은 오드를 다음 순위 던전에 쓰는 순서가 맞습니다.
   </p>
 
-  <h3>비각인 키나만 보면 차이가 더 벌어집니다</h3>
+  <h3>결정까지 세면 노이란이 올라갑니다</h3>
   <p>
-    광신의 우루구구 협곡 보통과 노이란 3단은 합계로는 둘 다 35,000이지만, 비각인 키나만 세면
-    광신 보통은 35,000 그대로이고 노이란 3단은 절반인 17,500입니다. 비각인 키나가 필요하다면 광신의 우루구구 협곡이 두 배 유리합니다.
-    12/23에 추가된 공허의 아르카니스도 전부 비각인 키나입니다.
+    확정 키나만 보면 노이란 3단과 광신의 우루구구 협곡 보통은 둘 다 35,000입니다.
+    그런데 노이란은 한 판에 결정이 56개 나와서 판매분이 61만이고, 광신은 실렌티움만 나와 7.5만입니다.
+    합치면 노이란 3단(42,625)이 광신 보통(36,250)은 물론 공허의 아르카니스 보통과 광신 어려움(41,250)보다도 높습니다.
+    노이란 1·2단도 같은 전투력대의 데우스 · 타락한 데바의 성보다 약 11~13% 더 법니다.
+  </p>
+
+  <h3>비각인 키나만 보면 순서가 뒤집힙니다</h3>
+  <p>
+    노이란은 확정 키나의 절반이 각인 키나이고 판매분도 각인 키나로 받습니다. 비각인 키나만 세면
+    노이란 3단은 17,500, 광신 보통은 35,000, 공허의 아르카니스 보통은 40,000입니다.
+    비각인 키나가 필요하다면 광신과 공허가 두 배 이상 유리합니다.
   </p>
 
   <h3>이번 주에 많이 돌았다면 비각인 키나가 줄어듭니다</h3>
@@ -449,7 +474,7 @@
   <h2 id="budget">5. 오드 1,000개로 버는 키나</h2>
 
   <p>
-    오드 1,000개를 쓴다고 가정하고, 판 단위로 딱 떨어지게 계산했습니다(남는 오드는 따로 표시).
+    오드 1,000개를 쓴다고 가정하고, 판 단위로 딱 떨어지게 계산했습니다(남는 오드는 따로 표시). 총 키나는 판매분을 포함한 값이고, 괄호 안은 확정 키나만 센 값입니다.
   </p>
 
   <div class="table-wrap">
@@ -458,22 +483,22 @@
         <tr><th class="l">던전 · 난이도</th><th>판수</th><th>총 키나</th><th>남는 오드</th></tr>
       </thead>
       <tbody>
-        <tr class="top"><td class="l">서리바람 3단 5판 + 공허 어려움 10판</td><td>15판</td><td>5,850만</td><td>0</td></tr>
-        <tr><td class="l">에라쿠스 3단 5판 + 광신 어려움 10판 (12/9 기준 최고)</td><td>15판</td><td>5,300만</td><td>0</td></tr>
-        <tr><td class="l">공허의 아르카니스 어려움 (60오드)</td><td>16판</td><td>4,320만</td><td>40</td></tr>
-        <tr><td class="l">광신의 우루구구 협곡 어려움 (60오드)</td><td>16판</td><td>3,840만</td><td>40</td></tr>
-        <tr><td class="l">광신의 우루구구 협곡 보통 (60오드)</td><td>16판</td><td>3,360만</td><td>40</td></tr>
-        <tr><td class="l">노이란의 숨겨진 유산 3단 (80오드)</td><td>12판</td><td>3,360만</td><td>40</td></tr>
-        <tr><td class="l">데우스 · 타락한 데바의 성 어려움 (60오드)</td><td>16판</td><td>2,880만</td><td>40</td></tr>
-        <tr><td class="l">데우스 · 타락한 데바의 성 보통 (60오드)</td><td>16판</td><td>2,400만</td><td>40</td></tr>
-        <tr><td class="l">푸른 숨의 섬 (60오드)</td><td>16판</td><td>1,920만</td><td>40</td></tr>
+        <tr class="top"><td class="l">서리바람 3단 5판 + 공허 어려움 10판</td><td>15판</td><td>6,140만 (5,850만)</td><td>0</td></tr>
+        <tr><td class="l">에라쿠스 3단 5판 + 광신 어려움 10판</td><td>15판</td><td>5,590만 (5,300만)</td><td>0</td></tr>
+        <tr><td class="l">공허의 아르카니스 어려움 (60오드)</td><td>16판</td><td>4,440만 (4,320만)</td><td>40</td></tr>
+        <tr><td class="l">노이란의 숨겨진 유산 3단 (80오드)</td><td>12판</td><td>4,092만 (3,360만)</td><td>40</td></tr>
+        <tr><td class="l">광신의 우루구구 협곡 어려움 (60오드)</td><td>16판</td><td>3,960만 (3,840만)</td><td>40</td></tr>
+        <tr><td class="l">광신의 우루구구 협곡 보통 (60오드)</td><td>16판</td><td>3,480만 (3,360만)</td><td>40</td></tr>
+        <tr><td class="l">데우스 · 타락한 데바의 성 어려움 (60오드)</td><td>16판</td><td>3,000만 (2,880만)</td><td>40</td></tr>
+        <tr><td class="l">데우스 · 타락한 데바의 성 보통 (60오드)</td><td>16판</td><td>2,520만 (2,400만)</td><td>40</td></tr>
+        <tr><td class="l">푸른 숨의 섬 (60오드)</td><td>16판</td><td>2,032만 (1,920만)</td><td>40</td></tr>
       </tbody>
     </table>
   </div>
 
   <p>
-    같은 오드 1,000개라도 어디에 쓰느냐에 따라 <b>1,920만에서 5,850만까지 약 3배</b> 차이가 납니다.
-    전투력 1.3M이 되면 12/9 기준 최고 조합(5,300만)보다 한 주 550만을 더 법니다.
+    같은 오드 1,000개라도 어디에 쓰느냐에 따라 <b>2,032만에서 6,140만까지 약 3배</b> 차이가 납니다.
+    전투력 1.3M이 되면 에라쿠스 3단과 광신 어려움을 도는 것(5,590만)보다 550만을 더 법니다.
     여기에 오드를 쓰지 않는 성역 보상은 따로 더해집니다. 성역별 보상은
     <a href="/guide/dungeon-efficiency/#sanctuary">던전 파밍 효율 가이드</a>에 정리했습니다.
   </p>
@@ -482,18 +507,18 @@
   <h2 id="time">6. 오드 효율과 시간 효율이 갈리는 경우</h2>
 
   <div class="box">
-    <div class="formula">시간당 키나 = 한 판 키나 × 60 ÷ 판당 걸리는 분</div>
+    <div class="formula">시간당 키나 = 한 판 키나(판매분 포함) × 60 ÷ 판당 걸리는 분</div>
   </div>
 
   <p>
-    광신의 우루구구 협곡 어려움(40,000)은 노이란 3단(35,000)보다 오드 효율이 좋지만, 한 판 보상은 노이란 3단(280만)이 광신 어려움(240만)보다 큽니다.
-    즉 <b>노이란 3단 한 판이 광신 어려움 한 판보다 약 1.17배 이상 오래 걸리지 않는 한</b>,
-    시간이 부족한 날에는 노이란 3단이, 오드가 부족한 날에는 광신 어려움이 유리합니다.
+    공허의 아르카니스 어려움(46,250)은 노이란 3단(42,625)보다 오드 효율이 좋지만, 한 판 보상은 노이란 3단(341만)이 공허 어려움(277.5만)보다 큽니다.
+    즉 <b>노이란 3단 한 판이 공허 어려움 한 판보다 약 1.23배 이상 오래 걸리지 않는 한</b>,
+    시간이 부족한 날에는 노이란 3단이, 오드가 부족한 날에는 공허 어려움이 유리합니다.
   </p>
 
   <p>
     클리어 시간은 파티와 스펙마다 달라서 BUSON2 던전 DB에서는 판당 시간을 직접 입력하게 되어 있습니다(기본 7분).
-    기본값 7분으로 계산하면 서리바람 3단은 시간당 약 5,400만, 에라쿠스 3단은 약 4,971만, 노이란 3단은 약 2,400만, 공허 어려움은 약 2,314만, 광신 어려움은 약 2,057만 키나입니다.
+    기본값 7분으로 계산하면 서리바람 3단은 시간당 약 5,769만, 에라쿠스 3단은 약 5,340만, 노이란 3단은 약 2,923만, 공허 어려움은 약 2,379만, 광신 어려움은 약 2,121만 키나입니다.
     12/9부터 노이란도 1인 모드가 생겼지만 혼자 잡으면 판당 시간이 길어지니, 본인 클리어 시간을 넣어 다시 정렬해보세요.
   </p>
 
@@ -502,7 +527,7 @@
 
   <p>
     버스 기사는 던전 기본 키나에 손님 버스비까지 받기 때문에 같은 오드로 버는 키나가 크게 늘어납니다.
-    타락한 데바의 성 어려움(60오드·180만)에서 손님 2명에게 1판 175만씩(2판 350만 버스) 받는 경우를 계산해보면 다음과 같습니다.
+    타락한 데바의 성 어려움(60오드·180만)에서 손님 2명에게 1판 175만씩(2판 350만 버스) 받는 경우를 계산해보면 다음과 같습니다. 이 예시는 확정 키나만 넣었고, 실렌티움을 팔면 한 판에 7.5만이 더 붙습니다.
   </p>
 
   <div class="box example">
@@ -525,21 +550,22 @@
 
   <h3>큐브를 2회 열면 오드 효율이 좋아지나요?</h3>
   <p>
-    아닙니다. 오드도 키나도 두 배라서 오드 1당 키나는 변하지 않습니다.
+    아닙니다. 오드도 보상도 두 배라서 오드 1당 키나는 변하지 않습니다.
     대신 한 판에 두 판어치를 받으니 시간당 키나가 두 배가 됩니다. 오드는 넉넉한데 시간이 부족할 때 쓰면 됩니다.
   </p>
 
   <h3>에라쿠스·서리바람에 못 들어가거나 주 5회를 다 쓰면 어디가 제일 좋나요?</h3>
   <p>
-    전투력 950K 이상이면 공허의 아르카니스(어려움 45,000 · 보통 40,000), 그 아래면 광신의 우루구구 협곡(어려움 40,000 · 보통 35,000)과 노이란 3단(35,000)입니다.
-    전투력 800K가 안 된다면 노이란 3단(600K)이 가장 높습니다. 전투력 구간별 추천은
+    전투력 1.15M 이상이면 공허의 아르카니스 어려움(46,250), 600K부터 1.14M까지는 노이란 3단(42,625)입니다.
+    비각인 키나가 필요하면 950K부터는 공허의 아르카니스 보통, 800K부터는 광신의 우루구구 협곡 보통이 낫습니다. 전투력 구간별 추천은
     <a href="/guide/dungeon-efficiency/">던전 파밍 효율 가이드</a>를 참고하세요.
   </p>
 
   <h3>드롭 아이템이나 재료는 계산에 들어가나요?</h3>
   <p>
-    들어가지 않습니다. 이 글의 수치는 모두 큐브에서 확정으로 나오는 키나 기준이고, 드롭 아이템·재료는 시세가 계속 바뀌어서 제외했습니다.
-    아이템을 팔아 추가로 버는 금액이 크다면 그만큼 실제 효율은 더 높아집니다.
+    확정으로 나오고 상점 판매가가 정해진 실렌티움과 결정만 들어갑니다.
+    조율석·돌파석 조각은 확정으로 나오지만 각인이라 팔 수 없어서 뺐습니다. 직접 쓸 재료라면 <a href="/dungeon/">던전 DB</a>에서 조율석 시세를 넣어 아낀 비용까지 더해볼 수 있습니다.
+    확률로 나오는 장비·오드·제련석은 뺐으니, 그만큼 실제 효율은 더 높을 수 있습니다.
   </p>
 
   <p class="src">
