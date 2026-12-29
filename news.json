@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-30 01:47 KST",
+  "updated_at": "2026-12-30 07:42 KST",
   "update": [
+    {
+      "title": "[안내] 12/30(수) 업데이트 노트",
+      "date": "2026-12-29",
+      "time": "19:30",
+      "datetime": "2026-12-29 19:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6b340a385afb1398135185a3"
+    },
     {
       "title": "[안내] 12/23(수) 업데이트 노트 (12/23 10:30 수정)",
       "date": "2026-12-22",
@@ -119,13 +126,6 @@
       "time": "19:30",
       "datetime": "2026-09-15 19:30",
       "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6aa99cb8a279104f7d9d5c34"
-    },
-    {
-      "title": "[안내] 9/9(수) 업데이트 노트 (수정 9/9 12:35)",
-      "date": "2026-09-08",
-      "time": "19:30",
-      "datetime": "2026-09-08 19:30",
-      "url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6aa062386b722c561dc6a46c"
     }
   ],
   "notice": [
@@ -151,7 +151,7 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
-      "title": "[안내] 12/30(수) AION2 정기점검 안내",
+      "title": "[안내] 12/30(수) AION2 정기점검 안내 (완료)",
       "date": "2026-12-29",
       "time": "11:00",
       "datetime": "2026-12-29 11:00",
