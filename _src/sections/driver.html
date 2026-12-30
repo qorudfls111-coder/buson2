@@ -1,0 +1,251 @@
+<section id="page-driver">
+<div class="grid2">
+<div class="card"><div class="head"><h2>🚌 버스 기사 설정</h2><p>던전과 한 판 소비 오드를 고르면 한 판 기본 획득 키나가 자동으로 정해집니다.</p><p class="bo-patch-alert" style="margin:8px 0 0;padding:9px 12px;border:1px solid #5c4a17;border-left:3px solid #ffd166;border-radius:8px;background:#1d1a10;color:#f1e3b8;font-size:12.5px;line-height:1.7">📌 12/23 패치 반영: 원정 <b>공허의 아르카니스</b>(보통 240만 · 어려움 270만)와 초월 <b>서리바람 협곡</b>(1~3단 530만~630만, 오드 80)을 넣었습니다. 서리바람 협곡은 에라쿠스 유적과 최종 보스 처치 횟수를 함께 써서 둘을 합쳐 주 5회입니다. 공허의 아르카니스 오드 소모 60은 게임 화면으로 확인했습니다. 보상은 NC 공식 확률 정보(12/30 갱신) 기준입니다. <a href="/patch/2026-12-23/" style="color:#ffd166;font-weight:800">패치 요약 →</a></p></div><div class="body">
+<div class="fields">
+<div><label>콘텐츠 유형</label><select id="d_content_type">
+<option value="expedition" selected>원정</option>
+<option value="transcendence">초월</option>
+<option value="sanctuary">성역</option>
+</select></div>
+<div><label>던전</label><select id="d_dungeon"></select><div id="d_income_view" class="income-view"></div><select id="d_income" style="display:none" aria-hidden="true">
+<option value="2400000" data-ode="60">공허의 아르카니스 보통 - 240만</option>
+<option value="4800000" data-ode="120">공허의 아르카니스 보통 - 480만</option>
+<option value="2700000" data-ode="60">공허의 아르카니스 어려움 - 270만</option>
+<option value="5400000" data-ode="120">공허의 아르카니스 어려움 - 540만</option>
+<option value="2100000" data-ode="60" selected>광신 우루구구 보통 - 210만</option>
+<option value="4200000" data-ode="120">광신 우루구구 보통 - 420만</option>
+<option value="2400000" data-ode="60">광신 우루구구 어려움 - 240만</option>
+<option value="4800000" data-ode="120">광신 우루구구 어려움 - 480만</option>
+<option value="1500000" data-ode="60">데우스 보통 - 150만</option>
+<option value="3000000" data-ode="120">데우스 보통 - 300만</option>
+<option value="1800000" data-ode="60">데우스 어려움 - 180만</option>
+<option value="3600000" data-ode="120">데우스 어려움 - 360만</option>
+<option value="1500000" data-ode="60">타데바 보통 - 150만</option>
+<option value="3000000" data-ode="120">타데바 보통 - 300만</option>
+<option value="1800000" data-ode="60">타데바 어려움 - 180만</option>
+<option value="3600000" data-ode="120">타데바 어려움 - 360만</option>
+<option value="1200000" data-ode="60">푸른 숨의 섬 - 120만</option>
+<option value="2400000" data-ode="120">푸른 숨의 섬 - 240만</option>
+<option value="900000" data-ode="60">무의 요람 - 90만</option>
+<option value="1800000" data-ode="120">무의 요람 - 180만</option>
+<option value="765000" data-ode="60">불의 신전 - 76.5만</option>
+<option value="1530000" data-ode="120">불의 신전 - 153만</option>
+<option value="600000" data-ode="60">우루구구 협곡 - 60만</option>
+<option value="1200000" data-ode="120">우루구구 협곡 - 120만</option>
+<option value="450000" data-ode="60">드라웁니르 - 45만</option>
+<option value="900000" data-ode="120">드라웁니르 - 90만</option>
+<option value="5300000" data-ode="80">서리바람 협곡 1단 - 530만</option>
+<option value="10600000" data-ode="160">서리바람 협곡 1단 - 1060만</option>
+<option value="5800000" data-ode="80">서리바람 협곡 2단 - 580만</option>
+<option value="11600000" data-ode="160">서리바람 협곡 2단 - 1160만</option>
+<option value="6300000" data-ode="80">서리바람 협곡 3단 - 630만</option>
+<option value="12600000" data-ode="160">서리바람 협곡 3단 - 1260만</option>
+<option value="4800000" data-ode="80">에라쿠스 유적 1단 - 480만</option>
+<option value="9600000" data-ode="160">에라쿠스 유적 1단 - 960만</option>
+<option value="5300000" data-ode="80">에라쿠스 유적 2단 - 530만</option>
+<option value="10600000" data-ode="160">에라쿠스 유적 2단 - 1060만</option>
+<option value="5800000" data-ode="80">에라쿠스 유적 3단 - 580만</option>
+<option value="11600000" data-ode="160">에라쿠스 유적 3단 - 1160만</option>
+<option value="2000000" data-ode="80">노이란 1단 - 200만</option>
+<option value="4000000" data-ode="160">노이란 1단 - 400만</option>
+<option value="2400000" data-ode="80">노이란 2단 - 240만</option>
+<option value="4800000" data-ode="160">노이란 2단 - 480만</option>
+<option value="2800000" data-ode="80">노이란 3단 - 280만</option>
+<option value="5600000" data-ode="160">노이란 3단 - 560만</option>
+<option value="400000" data-ode="60">가라앉은 신전 1단 - 40만</option>
+<option value="800000" data-ode="120">가라앉은 신전 1단 - 80만</option>
+<option value="600000" data-ode="60">가라앉은 신전 2단 - 60만</option>
+<option value="1200000" data-ode="120">가라앉은 신전 2단 - 120만</option>
+<option value="900000" data-ode="60">가라앉은 신전 3단 - 90만</option>
+<option value="1800000" data-ode="120">가라앉은 신전 3단 - 180만</option>
+<option value="1200000" data-ode="60">가라앉은 신전 4단 - 120만</option>
+<option value="2400000" data-ode="120">가라앉은 신전 4단 - 240만</option>
+<option value="5000000" data-ode="0">비탄의 설원 쉬움 - 500만</option>
+<option value="10000000" data-ode="0">비탄의 설원 쉬움 (큐브 2회) - 1000만</option>
+<option value="7000000" data-ode="0">비탄의 설원 보통 - 700만</option>
+<option value="14000000" data-ode="0">비탄의 설원 보통 (큐브 2회) - 1400만</option>
+<option value="8000000" data-ode="0">비탄의 설원 어려움 - 800만</option>
+<option value="16000000" data-ode="0">비탄의 설원 어려움 (큐브 2회) - 1600만</option>
+<option value="3500000" data-ode="0">무스펠 쉬움 - 350만</option>
+<option value="7000000" data-ode="0">무스펠 쉬움 (큐브 2회) - 700만</option>
+<option value="5000000" data-ode="0">무스펠 보통 - 500만</option>
+<option value="10000000" data-ode="0">무스펠 보통 (큐브 2회) - 1000만</option>
+<option value="6000000" data-ode="0">무스펠 어려움 - 600만</option>
+<option value="12000000" data-ode="0">무스펠 어려움 (큐브 2회) - 1200만</option>
+<option value="4000000" data-ode="0">침식의 정화소 - 400만</option>
+<option value="8000000" data-ode="0">침식의 정화소 (큐브 2회) - 800만</option>
+<option value="2000000" data-ode="0">심연의 재련: 루드라 - 200만</option>
+<option value="4000000" data-ode="0">심연의 재련: 루드라 (큐브 2회) - 400만</option>
+
+</select></div>
+<div><label>팔 수 있는 보상</label><select id="d_loot">
+<option value="1" selected>실렌티움·결정 판매분 포함</option>
+<option value="0">확정 키나만</option>
+</select></div>
+<div><label>한 판 소비 오드</label><select id="d_ode">
+<option value="0" selected>0 오드</option>
+<option value="40">40 오드</option>
+<option value="60">60 오드</option>
+<option value="80">80 오드</option>
+<option value="120">120 오드</option>
+<option value="160">160 오드</option>
+</select></div>
+ <div>
+  <label>손님 1명당 총 버스비</label>
+  <div class="iwrap">
+    <input id="d_fare" class="money" value="0">
+    <span class="unit">키나</span>
+  </div>
+  <div id="d_fare_per_run" style="margin-top:8px;font-size:13px;font-weight:800;color:#8df0bd;">
+    1판당 1명 버스비: 0 키나
+  </div>
+</div>
+
+<div>
+  <label>계산할 판수</label>
+  <select id="d_fare_runs">
+    <option value="1" selected>1판</option>
+    <option value="2">2판</option>
+    <option value="3">3판</option>
+    <option value="4">4판</option>
+    <option value="5">5판</option>
+    <option value="6">6판</option>
+    <option value="7">7판</option>
+    <option value="8">8판</option>
+    <option value="9">9판</option>
+    <option value="10">10판</option>
+  </select>
+</div>
+
+<div>
+  <label id="d_passengers_label">손님 수</label>
+  <select id="d_passengers">
+    <option value="1">1명</option>
+    <option value="2">2명</option>
+    <option value="3">3명</option>
+    <option value="4" selected>4명</option>
+  </select>
+</div>
+
+<div>
+  <label>기사 수</label>
+  <select id="d_driverCount">
+    <option value="1" selected>1명</option>
+    <option value="2">2명</option>
+    <option value="3">3명</option>
+  </select>
+</div>
+
+<div>
+  <label>내 기사</label>
+  <select id="d_myDriver"></select>
+</div>
+</div>
+
+<div class="driver-config" style="margin-top:14px">
+<h3>💰 월드 거래소 버스비 정산</h3>
+<div class="note" id="marketNote">
+손님 1명당 버스비를 월드 거래소 판매가로 보고 자동 계산합니다.
+판매 수수료 20%와 등록 수수료 2%를 차감한 금액이 실제 수금액으로 반영됩니다.
+</div>
+</div>
+
+<div class="driver-config">
+<h3>🔁 기사별 수금 판수 설정</h3>
+<div id="driverBlocks" class="driver-blocks"></div>
+<div class="note" id="rotationNote"></div>
+</div>
+<!-- ===== 손님 수금 문구 생성기 ===== -->
+<div class="driver-config fare-copy-panel">
+  <h3>📋 손님 수금 문구</h3>
+
+  <div class="fare-copy-top">
+
+    <button
+      type="button"
+      class="btn secondary"
+      id="fare_fill_default"
+    >
+      현재 버스비 전체 적용
+    </button>
+  </div>
+
+  <div class="note">
+    현재 손님 수에 맞춰 입력칸이 자동 생성됩니다.
+    아이디와 수금액을 입력한 뒤 각 줄의 복사 버튼을 누르세요.
+  </div>
+
+  <div id="fare_copy_rows" class="fare-copy-rows"></div>
+
+  <div class="fare-copy-actions">
+    <button
+      type="button"
+      class="btn primary"
+      id="fare_copy_all"
+    >
+      전체 문구 복사
+    </button>
+
+    <span id="fare_copy_status"></span>
+  </div>
+
+</div>
+<!-- ===== 손님 수금 문구 생성기 끝 ===== -->
+<div class="saved" id="msg_driver"></div>
+</div></div>
+
+<div class="card"><div class="head"><h2>버스 기사 결과</h2><p>선택한 기사 기준으로 계산합니다.</p></div><div class="body">
+<div class="metrics">
+<div class="metric"><div class="k">평균 한 판 순수익</div><div class="v green" id="d_avg">-</div><div class="s" id="d_avg_short"></div></div>
+<div class="metric"><div class="k">설정 판수 총 순수익</div><div class="v" id="d_total">-</div><div class="s" id="d_total_short"></div></div>
+<div class="metric"><div class="k">오드 1당 순수익</div><div class="v" id="d_perOde">-</div><div class="s">평균 기준</div></div>
+<div class="metric"><div class="k">시간당 순수익</div><div class="v gold" id="d_hour">-</div><div class="s" id="d_hour_short"></div></div>
+<div class="metric"><div class="k">나에게 결제하는 손님 수</div><div class="v" id="d_paidRuns">-</div><div class="s">선택 기사 기준</div></div>
+<div class="metric"><div class="k">총 수금 버스비</div><div class="v" id="d_fareTotal">-</div><div class="s">선택 기사 기준</div></div>
+<div class="metric"><div class="k">월드 거래소 총 판매가</div><div class="v" id="d_marketGross">-</div><div class="s" id="d_marketGrossSub">수금판 × 손님 수 × 버스비</div></div>
+<div class="metric"><div class="k">월드 거래소 총 수수료</div><div class="v" id="d_marketFees">-</div><div class="s" id="d_marketFeesSub">20% 판매 수수료 + 등록비 2%</div></div>
+<div class="metric"><div class="k">실제 수금 버스비</div><div class="v green" id="d_marketNet">-</div><div class="s">월드 거래소 차감 후</div></div>
+<div class="metric"><div class="k">총 순수익</div><div class="v gold" id="d_grandTotal">-</div><div class="s">월드 거래소 실수령 반영</div></div>
+</div>
+<table><thead><tr><th>판</th><th>수금 기사</th><th>내 버스비 수금</th><th>내 순수익</th></tr></thead><tbody id="d_table"></tbody></table>
+<button type="button" class="btn primary" style="width:100%;margin-top:14px;" onclick="shareTabResult('driver', this)">🔗 이 계산 결과 공유 링크 복사하기</button>
+</div></div>
+<div class="spec-save-panel tab-save-panel" data-tab-save-slots="driver"></div>
+
+<div id="driverRecruitTemplates" class="card" style="margin-top:14px">
+  <div class="head">
+    <h2>📋 인기 버스 모집글</h2>
+    <p>자주 쓰는 모집글을 수정한 뒤 저장하거나 바로 복사하세요.</p>
+  </div>
+
+  <div class="body">
+    <div class="recruit-template">
+      <textarea id="recruit_text_1" rows="2">2인버스/2판350만/입구대기/기여도O</textarea>
+      <div class="actions">
+        <button type="button" class="btn secondary" onclick="saveRecruitTemplate(1)">💾 저장</button>
+        <button type="button" class="btn success" onclick="copyRecruitTemplate(1)">📋 복사</button>
+        <button type="button" class="btn secondary" onclick="resetRecruitTemplate(1)">↺ 기본값</button>
+      </div>
+    </div>
+
+    <div class="recruit-template">
+      <textarea id="recruit_text_2" rows="2">마족 올참딜버스/3판250만/기여도O</textarea>
+      <div class="actions">
+        <button type="button" class="btn secondary" onclick="saveRecruitTemplate(2)">💾 저장</button>
+        <button type="button" class="btn success" onclick="copyRecruitTemplate(2)">📋 복사</button>
+        <button type="button" class="btn secondary" onclick="resetRecruitTemplate(2)">↺ 기본값</button>
+      </div>
+    </div>
+
+    <div class="recruit-template">
+      <textarea id="recruit_text_3" rows="2">천족/2인버스/2판350만/미터기O/입구대기</textarea>
+      <div class="actions">
+        <button type="button" class="btn secondary" onclick="saveRecruitTemplate(3)">💾 저장</button>
+        <button type="button" class="btn success" onclick="copyRecruitTemplate(3)">📋 복사</button>
+        <button type="button" class="btn secondary" onclick="resetRecruitTemplate(3)">↺ 기본값</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>

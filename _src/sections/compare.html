@@ -1,0 +1,33 @@
+<section id="page-compare">
+  <div class="card compare-master-card">
+    <div class="head">
+      <h2>🏆 버스 기사 · 부캐 버스 종합 비교</h2>
+      <p>각 탭에 현재 입력된 값을 같은 오드 기준으로 환산해 가장 효율적인 방식을 비교합니다.</p>
+    </div>
+    <div class="body">
+
+      <div class="compare-settings">
+        <div>
+          <label>비교 기준 오드</label>
+          <div class="iwrap">
+            <input id="cmp_ode_budget" class="num-comma" inputmode="numeric" value="2000">
+            <span class="unit">오드</span>
+          </div>
+        </div>
+
+        <div class="compare-run-action">
+          <button class="btn primary" id="cmp_run" type="button" onclick="buildCompare()">현재 입력값으로 비교</button>
+        </div>
+      </div>
+
+      <div class="compare-help">
+버스 기사·부캐 버스 탭에 입력한 현재 값을 사용합니다.
+판당 소비 오드가 0인 방식은 오드 기준 비교에서 제외됩니다.
+      </div>
+
+      <div id="compareBest" class="compare-best-grid"></div>
+      <div id="compareBox"></div>
+
+    </div>
+  </div>
+</section>

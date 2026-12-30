@@ -384,6 +384,8 @@
     <div class="nav-links">
       <a href="/">홈</a>
       <a href="/spec/">스펙 계산기</a>
+      <a href="/upgrade/">스펙업 추천</a>
+      <a href="/enhance/">강화·마석</a>
       <a href="/driver/">버스 기사</a>
       <a href="/sub/">부캐 버스</a>
       <a href="/dungeon/">던전 DB</a>
@@ -448,7 +450,7 @@
   </div>
 
 
-  <!-- 쿠폰을 바꾸면 홈(index.html) 패치 요약 탭의 쿠폰 목록도 같이 고친다 -->
+
   <h2 id="coupon">지금 쓸 수 있는 쿠폰</h2>
   <p>
     공식 공지로 확인한 공개 쿠폰입니다(12/30 확인). 세 개 모두 <b>2027년 3월 3일(수) 정기점검 전까지</b>, 전체 서버에서 계정당 1회씩 등록할 수 있습니다.
@@ -538,10 +540,16 @@
       </tbody>
     </table>
   </div>
-  <p class="src">
-    최신 공지·업데이트·CM 아지트 목록은 <a href="/">BUSON2 메인</a>의 '아이온2 공식 소식'에서 자동으로 갱신됩니다.
-    전체 목록은 <a href="https://aion2.plaync.com/ko-kr/board/update/list" rel="noopener">AION2 공식 업데이트 게시판</a>에 있습니다.
-  </p>
+
+
+  <h2 id="news">최근 공식 소식</h2>
+  <p>공식 홈페이지의 공지·업데이트·CM아지트 제목을 자동으로 모아 보여줍니다. 누르면 공식 원문이 열립니다.</p>
+  <ul id="official-news">
+    <li><a href="https://aion2.plaync.com/ko-kr/board/notice/list" rel="noopener">AION2 공식 공지 게시판</a></li>
+    <li><a href="https://aion2.plaync.com/ko-kr/board/update/list" rel="noopener">AION2 공식 업데이트 게시판</a></li>
+    <li><a href="https://aion2.plaync.com/ko-kr/board/cm_story/list" rel="noopener">AION2 공식 CM아지트</a></li>
+  </ul>
+  <p class="src" id="official-news-at"></p>
 
 
   <div class="related">
@@ -605,5 +613,6 @@
 </footer>
 
 <script src="/assets/coupon.js?v=20261224"></script>
+<script src="/assets/news.js?v=20261230"></script>
 </body>
 </html>

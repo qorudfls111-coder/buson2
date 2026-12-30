@@ -1,0 +1,25 @@
+<section id="page-charcmp">
+  <div class="card">
+    <div class="head">
+      <h2>⚖️ 캐릭터 비교</h2>
+      <p>두 캐릭터를 검색해서 전투력·스탯·장비·스킬 레벨·데바니온을 나란히 비교합니다. 캐릭터 검색 상세 화면의 "⚖️ 비교에 추가" 버튼으로도 넣을 수 있습니다.</p>
+    </div>
+    <div class="body">
+      <div class="cc-pick-grid">
+        <div class="cc-slot" id="cc_slot_a">
+          <div class="cc-slot-title"><span class="cc-badge a">A</span> 캐릭터</div>
+          <div class="cc-search"><select id="cc_race_a"><option value="1">천족</option><option value="2">마족</option></select><input id="cc_kw_a" placeholder="닉네임 (전체 서버 검색)" onkeydown="if(event.key==='Enter')ccSearch('a')"><button type="button" onclick="ccSearch('a')">검색</button></div>
+          <div class="cc-results" id="cc_results_a"></div>
+          <div class="cc-picked" id="cc_picked_a"><div class="cc-empty">비교할 캐릭터를 검색해서 고르세요.</div></div>
+        </div>
+        <div class="cc-slot" id="cc_slot_b">
+          <div class="cc-slot-title"><span class="cc-badge b">B</span> 캐릭터</div>
+          <div class="cc-search"><select id="cc_race_b"><option value="1">천족</option><option value="2">마족</option></select><input id="cc_kw_b" placeholder="닉네임 (전체 서버 검색)" onkeydown="if(event.key==='Enter')ccSearch('b')"><button type="button" onclick="ccSearch('b')">검색</button></div>
+          <div class="cc-results" id="cc_results_b"></div>
+          <div class="cc-picked" id="cc_picked_b"><div class="cc-empty">비교할 캐릭터를 검색해서 고르세요.</div></div>
+        </div>
+      </div>
+      <div id="cc_result"></div>
+    </div>
+  </div>
+</section>

@@ -242,4 +242,4 @@ function hcInit() {
   if (o && hcEl('cutA').value + hcEl('cutC').value) hcCalc(); else hcPickDungeon();
 }
 hcInit();
-if (location.hash === '#cut') setTimeout(() => document.getElementById('hitcut')?.scrollIntoView(), 300);
+

@@ -425,4 +425,3 @@ function gwMyShow() {
   out.innerHTML = gwAdvice(m.t, m.s, m.b, m);
 }
 
-if (location.hash === '#giwon' && typeof enSetMode === 'function') enSetMode('giwon');

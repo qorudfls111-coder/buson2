@@ -1,0 +1,412 @@
+<section id="page-spec">
+  <div class="spec-grid">
+    <div class="card">
+      <div class="head">
+        <h2>⚔️ 내 스탯 입력 <span style="font-size:10px;color:#8df0bd;border:1px solid #275540;border-radius:999px;padding:3px 7px;vertical-align:middle">정밀 계산 v2</span></h2>
+        <p>현재 스탯을 기준으로 각 옵션을 올렸을 때의 예상 실딜 상승률을 비교합니다.</p>
+      </div>
+      <div class="body">
+        <div id="sp_import_report"></div>
+        <div class="subhead">공격력</div>
+        <div class="fields">
+          <div style="grid-column:1/-1"><label>공격력 (스탯창) <span class="muted">장비를 모두 착용한 상태의 스탯창 공격력</span></label><input id="sp_attack_on" class="num-comma" inputmode="numeric" value="0"></div>
+          <div><label>파괴 <span class="muted">1당 0.1%</span></label><input id="sp_destroy" class="num-comma" inputmode="numeric" value="0"></div>
+          <div><label>위력 <span class="muted">1당 0.1%</span></label><input id="sp_power" class="num-comma" inputmode="numeric" value="0"></div>
+          <div><label>주무기 최소 공격력 <span class="muted">예: 641 ~ 709(+350) → 641</span></label><input id="sp_weapon_min" class="num-comma" inputmode="numeric" value="0"></div>
+          <div><label>주무기 최대 공격력 <span class="muted">예: 641 ~ 709(+350) → 709</span></label><input id="sp_weapon_max" class="num-comma" inputmode="numeric" value="0"></div>
+          <div class="weapon-input-help" style="grid-column:1/-1;padding:12px 14px;border:1px solid #29405d;border-radius:10px;background:#0b1625;color:#b8c8db;font-size:13px;line-height:1.7"><b style="color:#79c7ff">무기 입력 방법</b>　게임에 <b>641 ~ 709(+350)</b> 이라고 보이면 <b>641 / 709</b>만 입력하세요.<br><b style="color:#ffd166">(+350)은 입력하지 않습니다.</b> 현재 스탯창 공격력에 이미 반영된 강화 수치라 다시 더하면 중복 계산됩니다.<br><span style="color:#8fa6bd">가더의 169(+350), 공격력 150·38 등도 별도 입력하지 않습니다. 현재 총 공격력에 이미 포함된 값으로 처리합니다.</span><br><span style="color:#8fa6bd">※ 현재 BUSON2에서는 ‘완벽’을 <b>무기 최대 공격력</b> 기반으로 계산하며, 가더 공격력은 최대값 기준에 별도로 합산하지 않고 주무기 범위만 사용합니다.</span></div>
+          <div style="grid-column:1/-1"><label>그 외 공격력 증가 % <span class="muted">데바니온 + 장비 각인 · 파괴와 위력 몫은 빼고 · 기본 12 = 데바니온 유스티엘 6% + 루미엘 6%</span></label><input id="sp_atk_inc" value="12">
+            <div class="sp-break-note"><b>돌파는 따로 입력하지 않습니다.</b> 11/11 패치로 돌파 효과가 공격력 증가에서 피해 증폭(무기·가더·장신구 단계당 +1%)으로 바뀌었고, 이 값은 게임 스탯창의 피해 증폭에 이미 들어 있습니다.</div>
+          </div>
+        </div>
+
+        <div class="subhead">증폭 스탯</div>
+        <div class="fields">
+          <div><label>피해 증폭 % <span class="max-roll">펫 맥옵 3.0% · 상한 200%</span></label><input id="sp_dmg" value="0"></div>
+          <div><label>무기 피해 증폭 % <span class="max-roll">펫 맥옵 2.4%</span></label><input id="sp_weapon" value="0"></div>
+          <div><label>치명타 피해 증폭 % <span class="max-roll">펫 맥옵 3.0%</span> <span class="muted">스탯창 값 그대로 · 기본 50%는 자동 반영</span></label><input id="sp_critdmg" value="0"></div>
+          <div><label>전후방 피해 증폭 % <span class="max-roll">펫 맥옵 3.0%</span> <span class="muted">펫·마석·영석 · 방향 상관없이 적용</span></label><input id="sp_fb" value="0"></div>
+          <div><label>전방 피해 증폭 % <span class="muted">아르카나·날개 등에 남은 전방 옵션</span></label><input id="sp_front" value="0"></div>
+          <div><label>후방 피해 증폭 % <span class="muted">아르카나·날개 등에 남은 후방 옵션</span></label><input id="sp_back" value="0"></div>
+          <div class="sp-break-note" style="grid-column:1/-1"><b>12/23 패치:</b> 펫(종족 이해도)·마석·영석의 전방·후방 피해 증폭이 <b>전후방 피해 증폭</b> 하나로 합쳐졌습니다(공격 방향과 상관없이 적용). 스탯창의 전후방·전방·후방 값을 각각 그대로 넣어주세요. 12/23 전에 저장한 값은 전방·후방 칸에 예전 값이 들어 있으니 한 번 다시 확인해주세요.</div>
+          <div><label>강타 % <span class="max-roll smash">펫 맥옵 2.4%</span></label><input id="sp_smash" value="0"></div>
+<div>
+  <label style="min-height:42px;display:flex;flex-direction:column;justify-content:flex-end;">
+    완벽 %
+    <span class="muted">최대공격력 기반 스킬데미지 + 추가피해 5%</span>
+  </label>
+  <input id="sp_perfect" value="0">
+</div>
+
+<div>
+  <label style="min-height:42px;display:flex;flex-direction:column;justify-content:flex-end;">
+    다단히트 %
+    <span class="muted">현재 수치 · +1% 효율 비교</span>
+  </label>
+  <input id="sp_multihit" value="0">
+</div>
+          <div><label>PVE 피해 증폭 % <span class="max-roll">펫 맥옵 3.0% · 상한 200%</span></label><input id="sp_pve" value="0"></div>
+          <div><label>보스 피해 증폭 % <span class="max-roll">펫 맥옵 3.0% · 상한 200%</span></label><input id="sp_boss" value="0"></div>
+        </div>
+
+        <div class="subhead">전투 환경 가정</div>
+        <div class="fields">
+          <div style="grid-column:1/-1">
+            <div class="sp-mode" role="group" aria-label="콘텐츠 종류">
+              <button type="button" class="sp-mode-btn active" data-sp-mode="party" aria-pressed="true">👥 파티</button>
+              <button type="button" class="sp-mode-btn" data-sp-mode="solo" aria-pressed="false">🙋 1인 모드 · 악몽</button>
+            </div>
+            <input type="hidden" id="sp_mode" value="party">
+            <div class="sp-mode-note" id="sp_mode_note"></div>
+          </div>
+          <div><label>일반 스킬 예상 치명타율 % <span class="muted">최대 80%</span></label><input id="sp_crit_rate" value="80"></div>
+          <div><label>주 공격 방향</label>
+            <select id="sp_direction">
+              <option value="back" selected>후방</option>
+              <option value="front">전방</option>
+            </select>
+          </div>
+          <div><label>주 방향 유지율 %</label><input id="sp_fb_rate" value="80"></div>
+          <div><label>보스 강타 저항 % <span class="muted">지금 던전 약 40% · 챕터1 30% · <a href="/spec/#smash" target="_blank" rel="noopener" style="color:#91a7ff">근거</a></span></label><input id="sp_smash_resist" value="40"></div>
+          <div><label>힐러 버프 <span class="muted">스킬 Lv25 기준 · <a href="/guide/party-buff/" target="_blank" rel="noopener" style="color:#91a7ff">수치 근거</a></span></label>
+            <select id="sp_party_healer">
+              <option value="none">없음</option>
+              <option value="hobeop">호법성 (불패의 진언 + 질풍의 권능)</option>
+              <option value="chiyu">치유성 (보호의 빛 + 대지의 축복)</option>
+            </select>
+            <div class="muted" id="sp_party_note" style="margin-top:4px"></div>
+          </div>
+          <div><label>수호성 버프</label>
+            <select id="sp_party_dmg">
+              <option value="0">없음</option>
+              <option value="26.25">격앙 Lv35(고결의 갑주) 피해 증폭 +26.25%</option>
+            </select>
+          </div>
+        </div>
+
+
+        <div class="subhead">상대 / 스킬 조건</div>
+        <div class="fields">
+          <div><label>대상 치명타 저항 %</label><input id="sp_target_crit_resist" value="0"></div>
+          <div><label>대상 피해 내성 %</label><input id="sp_target_dmg_resist" value="0"></div>
+          <div><label>대상 치명타 피해 내성 %</label><input id="sp_target_critdmg_resist" value="0"></div>
+          <div><label>대상 완벽 저항 % <span class="muted">실효 완벽 차감용</span></label><input id="sp_target_perfect_resist" value="0"></div>
+          <div><label>확정 치명 스킬 비중 %</label><input id="sp_guaranteed_crit_share" value="0"></div>
+        </div>
+
+        <div class="calc-trust-note">
+          <b>계산 기준</b>
+          <span>피해증폭·PVE·보스피증은 합산 후 대상 피해내성을 반영합니다. 전/후방은 실제 유지율로 가중 평균하며, 완벽은 입력한 주무기 최소~최대 공격력 범위를 기준으로 완벽 발동 시 최대공격력 기반 스킬데미지를 적용하고 추가 피해 5%를 반영한 기대값으로 계산합니다.</span>
+          <span class="trust-warn">무기 피해 증폭·공격력 효율은 장비 공격력/보스 방어력 정보가 없으면 근사 비교값입니다.</span>
+        </div>
+
+        <div class="actions spec-action-buttons" style="margin-top:14px">
+        </div>
+
+
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="head">
+        <h2>📊 실전 효율 분석</h2>
+        <p>현재 스펙을 일반 스킬 / 확정 치명 스킬 / 실제 딜사이클 혼합 기준으로 나눠 비교합니다.</p>
+      </div>
+      <div class="body">
+        <div class="spec-summary">
+          <div class="box"><div class="k">스탯창 공격력</div><div class="v gold" id="sp_base_attack">0</div><div class="s" id="sp_base_mult">공격력 증가 × 1.00</div></div>
+          <div class="box"><div class="k">무기 피해 증폭 적용</div><div class="v gold" id="sp_gear_attack">0</div><div class="s" id="sp_gear_mult">무피증 × 1.00</div></div>
+          <div class="box"><div class="k">실효 공격력</div><div class="v green" id="sp_effective_attack">0</div><div class="s">공격력 계열 비교값</div></div>
+        </div>
+
+        <div class="mode-grid">
+          <div class="mode-box">
+            <div class="mode-title">① 일반 스킬</div>
+            <div class="mode-big" id="sp_normal_score">0</div>
+            <div class="mode-desc">치명 저항 반영 · 치명 확률 최대 80%</div>
+          </div>
+          <div class="mode-box">
+            <div class="mode-title">② 확정 치명 스킬</div>
+            <div class="mode-big" id="sp_guaranteed_score">0</div>
+            <div class="mode-desc">치명 발생률 100% 고정</div>
+          </div>
+          <div class="mode-box accent">
+            <div class="mode-title">③ 내 딜사이클 혼합</div>
+            <div class="mode-big" id="sp_mixed_score">0</div>
+            <div class="mode-desc" id="sp_mixed_desc">확정 치명 비중 0%</div>
+          </div>
+        </div>
+
+        <div class="pill-row" id="sp_expectations"></div>
+
+        <div class="invest-panel">
+          <div class="invest-panel-head">
+            <div>
+              <b>💎 스펙 투자 효율</b>
+              <span>같은 투자량을 올렸을 때 예상 딜 상승률을 비교합니다.</span>
+            </div>
+            <div class="invest-fixed-basis">
+              비교 기준: <b>% 스탯 +1%</b> · <b>공격력 +10</b>
+            </div>
+          </div>
+
+          <div id="sp_invest_summary" class="invest-summary"></div>
+
+          <div class="maxroll-panel">
+            <div class="maxroll-head">
+              <div>
+                <b>🎯 펫 이해도 맥옵 기준 효율</b>
+                <span>각 옵션이 맥스 수치로 1줄 붙었을 때 현재 세팅의 예상 딜 상승률입니다.</span>
+              </div>
+            </div>
+            <div id="sp_maxroll_eff" class="maxroll-grid"></div>
+            <div class="maxroll-note">
+              기준: 피해증폭·PVE·보스·치피증·전/후방 3.0%, 무피증·강타 2.4%, 추가 공격력 +16, 최대 공격력 +20.
+              피해증폭/PVE/보스는 각 200% 상한을 적용합니다.
+            </div>
+          </div>
+
+          <div class="rank-tabs">
+            <button class="rank-tab active" data-rank-mode="mixed">내 딜사이클</button>
+            <button class="rank-tab" data-rank-mode="normal">일반 스킬</button>
+            <button class="rank-tab" data-rank-mode="guaranteed">확정 치명</button>
+          </div>
+
+          <div id="sp_rankings" class="eff-list"></div>
+          <div id="sp_invest_warning" class="invest-warning"></div>
+        </div>
+
+        <div class="note" style="margin-top:14px">
+          표시값은 절대 데미지가 아니라 현재 세팅 기준의 상대적 기대 딜 변화량입니다.
+          비교 기준은 % 스탯 +1%, 공격력 +10으로 고정되며 현재 세팅에 따른 실제 효율 순위를 확인할 수 있습니다.
+        </div>
+      </div>
+    </div>
+
+        <div class="spec-save-panel spec-save-wide">
+          <div class="spec-save-head">
+            <div>
+              <b>💾 내 스펙 저장</b>
+              <span>최대 5개까지 이 브라우저에 저장할 수 있습니다.</span>
+            </div>
+          </div>
+
+          <div class="spec-save-grid" id="specSaveGrid">
+            <div class="spec-save-slot" data-slot="1">
+              <div class="slot-top"><b>저장 1</b><span id="sp_slot_status_1">비어 있음</span></div>
+              <input id="sp_slot_name_1" class="slot-name" placeholder="예: 본캐 PVE" maxlength="20">
+              <div class="slot-actions">
+                <button type="button" class="slot-save" data-slot-save="1">저장</button>
+                <button type="button" class="slot-load" data-slot-load="1">불러오기</button>
+                <button type="button" class="slot-delete" data-slot-delete="1">삭제</button>
+              </div>
+            </div>
+            <div class="spec-save-slot" data-slot="2">
+              <div class="slot-top"><b>저장 2</b><span id="sp_slot_status_2">비어 있음</span></div>
+              <input id="sp_slot_name_2" class="slot-name" placeholder="예: 보스 세팅" maxlength="20">
+              <div class="slot-actions">
+                <button type="button" class="slot-save" data-slot-save="2">저장</button>
+                <button type="button" class="slot-load" data-slot-load="2">불러오기</button>
+                <button type="button" class="slot-delete" data-slot-delete="2">삭제</button>
+              </div>
+            </div>
+            <div class="spec-save-slot" data-slot="3">
+              <div class="slot-top"><b>저장 3</b><span id="sp_slot_status_3">비어 있음</span></div>
+              <input id="sp_slot_name_3" class="slot-name" placeholder="예: 강타 세팅" maxlength="20">
+              <div class="slot-actions">
+                <button type="button" class="slot-save" data-slot-save="3">저장</button>
+                <button type="button" class="slot-load" data-slot-load="3">불러오기</button>
+                <button type="button" class="slot-delete" data-slot-delete="3">삭제</button>
+              </div>
+            </div>
+            <div class="spec-save-slot" data-slot="4">
+              <div class="slot-top"><b>저장 4</b><span id="sp_slot_status_4">비어 있음</span></div>
+              <input id="sp_slot_name_4" class="slot-name" placeholder="예: 펫작 비교" maxlength="20">
+              <div class="slot-actions">
+                <button type="button" class="slot-save" data-slot-save="4">저장</button>
+                <button type="button" class="slot-load" data-slot-load="4">불러오기</button>
+                <button type="button" class="slot-delete" data-slot-delete="4">삭제</button>
+              </div>
+            </div>
+            <div class="spec-save-slot" data-slot="5">
+              <div class="slot-top"><b>저장 5</b><span id="sp_slot_status_5">비어 있음</span></div>
+              <input id="sp_slot_name_5" class="slot-name" placeholder="예: 테스트 세팅" maxlength="20">
+              <div class="slot-actions">
+                <button type="button" class="slot-save" data-slot-save="5">저장</button>
+                <button type="button" class="slot-load" data-slot-load="5">불러오기</button>
+                <button type="button" class="slot-delete" data-slot-delete="5">삭제</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="saved" id="sp_saved"></div>
+  </div>
+
+  <div class="card compare-card" style="margin-top:18px">
+    <div class="head">
+      <h2>🔁 스탯 A/B 비교</h2>
+      <p>현재 입력값 또는 내 스펙 저장 1~5번을 선택해 서로 비교할 수 있습니다.</p>
+    </div>
+    <div class="body">
+      <div class="ab-grid">
+        <div class="ab-box">
+          <b>A 세팅</b>
+          <label style="margin-top:12px">내 스펙 저장에서 선택</label>
+          <select id="sp_ab_slot_a">
+            <option value="">직접 저장한 A 사용</option>
+            <option value="1">저장 1</option>
+            <option value="2">저장 2</option>
+            <option value="3">저장 3</option>
+            <option value="4">저장 4</option>
+            <option value="5">저장 5</option>
+          </select>
+          <div id="sp_ab_a" class="ab-status">저장값 없음</div>
+          <button class="ab-save-btn" id="sp_save_a" type="button">현재 입력값을 A로 저장</button>
+        </div>
+        <div class="ab-box">
+          <b>B 세팅</b>
+          <label style="margin-top:12px">내 스펙 저장에서 선택</label>
+          <select id="sp_ab_slot_b">
+            <option value="">직접 저장한 B 사용</option>
+            <option value="1">저장 1</option>
+            <option value="2">저장 2</option>
+            <option value="3">저장 3</option>
+            <option value="4">저장 4</option>
+            <option value="5">저장 5</option>
+          </select>
+          <div id="sp_ab_b" class="ab-status">저장값 없음</div>
+          <button class="ab-save-btn" id="sp_save_b" type="button">현재 입력값을 B로 저장</button>
+        </div>
+        <div class="ab-result">
+          <div class="k">B가 A보다</div>
+          <div class="big" id="sp_ab_gain">—</div>
+          <div class="s">내 딜사이클 혼합 기준</div>
+          <div id="sp_ab_compare_names" style="margin-top:10px;color:#8294ab;font-size:11px;line-height:1.6"></div>
+        </div>
+      </div>
+
+      <div id="sp_ab_diff_wrap" class="ab-diff-wrap">
+        <div id="sp_ab_differences" class="ab-diff-list">
+          <span class="ab-diff-empty">A와 B 세팅을 선택하면 차이가 표시됩니다.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card gear-compare-card" style="margin-top:18px">
+    <div class="head">
+      <h2 id="gc_title">🛡️ 장비 교체 비교</h2>
+      <p id="gc_subtitle">현재 장비 한 부위와 교체할 장비의 옵션을 입력하면 현재 캐릭터 스펙을 기준으로 예상 실딜 변화를 비교합니다.</p>
+    </div>
+    <div class="body">
+      <div class="gear-compare-type">
+        <button type="button" class="gc-type active" data-gc-type="gear">🛡️ 장비</button>
+        <button type="button" class="gc-type" data-gc-type="pet">🐾 펫 이해도</button>
+        
+      </div>
+      <div class="gear-compare-guide" id="gc_guide">
+        <b>입력 방법</b>
+        현재 스탯창에는 기존 장비 옵션이 이미 반영되어 있습니다.
+        아래에는 <b>비교할 장비 한 부위의 옵션만</b> 입력하세요.
+        계산기는 <b>새 장비 − 현재 장비</b> 차이만 현재 스펙에 반영합니다.
+      </div>
+
+      <div class="gear-compare-grid">
+        <div class="gear-side current">
+          <div class="gear-side-title"><span>A</span><div><b id="gc_a_title">현재 장비</b><small id="gc_a_sub">지금 착용 중인 한 부위</small></div></div>
+          <div class="gear-fields">
+            <div><label>공격력</label><input id="gc_a_attack" class="num-comma" inputmode="numeric" value="0"></div>
+            <div><label>추가 공격력</label><input id="gc_a_addatk" class="num-comma" inputmode="numeric" value="0"></div>
+            <div><label>최대 공격력</label><input id="gc_a_maxatk" class="num-comma" inputmode="numeric" value="0"></div>
+            <div><label>피해 증폭 %</label><input id="gc_a_dmg" value="0"></div>
+            <div><label>무기 피해 증폭 %</label><input id="gc_a_weapon" value="0"></div>
+            <div><label>치명타 피해 증폭 %</label><input id="gc_a_critdmg" value="0"></div>
+            <div><label>전후방 피해 증폭 %</label><input id="gc_a_fb" value="0"></div>
+            <div><label>전방 피해 증폭 %</label><input id="gc_a_front" value="0"></div>
+            <div><label>후방 피해 증폭 %</label><input id="gc_a_back" value="0"></div>
+            <div><label>강타 %</label><input id="gc_a_smash" value="0"></div>
+            
+            <div><label>완벽 %</label><input id="gc_a_perfect" value="0"></div>
+            <div><label>PVE 피해 증폭 %</label><input id="gc_a_pve" value="0"></div>
+            <div><label>보스 피해 증폭 %</label><input id="gc_a_boss" value="0"></div>
+            <div><label>공격력 증가 %</label><input id="gc_a_atkinc" value="0"></div>
+          </div>
+        </div>
+
+        <div class="gear-swap-arrow">→</div>
+
+        <div class="gear-side new">
+          <div class="gear-side-title"><span>B</span><div><b id="gc_b_title">교체 장비</b><small id="gc_b_sub">바꿀 장비 한 부위</small></div></div>
+          <div class="gear-fields">
+            <div><label>공격력</label><input id="gc_b_attack" class="num-comma" inputmode="numeric" value="0"></div>
+            <div><label>추가 공격력</label><input id="gc_b_addatk" class="num-comma" inputmode="numeric" value="0"></div>
+            <div><label>최대 공격력</label><input id="gc_b_maxatk" class="num-comma" inputmode="numeric" value="0"></div>
+            <div><label>피해 증폭 %</label><input id="gc_b_dmg" value="0"></div>
+            <div><label>무기 피해 증폭 %</label><input id="gc_b_weapon" value="0"></div>
+            <div><label>치명타 피해 증폭 %</label><input id="gc_b_critdmg" value="0"></div>
+            <div><label>전후방 피해 증폭 %</label><input id="gc_b_fb" value="0"></div>
+            <div><label>전방 피해 증폭 %</label><input id="gc_b_front" value="0"></div>
+            <div><label>후방 피해 증폭 %</label><input id="gc_b_back" value="0"></div>
+            <div><label>강타 %</label><input id="gc_b_smash" value="0"></div>
+            <div><label>완벽 %</label><input id="gc_b_perfect" value="0"></div>
+            <div><label>PVE 피해 증폭 %</label><input id="gc_b_pve" value="0"></div>
+            <div><label>보스 피해 증폭 %</label><input id="gc_b_boss" value="0"></div>
+            <div><label>공격력 증가 %</label><input id="gc_b_atkinc" value="0"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gear-compare-actions">
+        <button class="btn primary" id="gc_calc" type="button">장비 비교하기</button>
+        <button class="btn secondary" id="gc_swap" type="button">A ↔ B 바꾸기</button>
+        <button class="btn secondary" id="gc_reset" type="button">입력 초기화</button>
+      </div>
+
+      <div id="gc_result" class="gear-compare-result">
+        <div class="gear-result-main">
+          <div class="gear-result-label">교체 예상 실딜 변화</div>
+          <div class="gear-result-big neutral" id="gc_gain">+0.00%</div>
+          <div class="gear-result-verdict" id="gc_verdict">옵션을 입력하고 비교해주세요.</div>
+        </div>
+        <div class="gear-result-modes">
+          <div><span>일반 스킬</span><b id="gc_normal">+0.00%</b></div>
+          <div><span>확정 치명</span><b id="gc_guaranteed">+0.00%</b></div>
+          <div class="accent"><span>내 딜사이클</span><b id="gc_mixed">+0.00%</b></div>
+        </div>
+        <div id="gc_deltas" class="gear-delta-list"></div>
+        <div id="gc_note" class="gear-result-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px" id="hitcut">
+    <div class="head">
+      <h2>🎯 명중·치명타 컷 계산</h2>
+      <p>던전을 고르면 음식·주문서·버프까지 더한 내 명중과 치명타가 충분한지, 얼마나 모자란지 알려줍니다.</p>
+    </div>
+    <div class="body" id="hc_body"></div>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <div class="head">
+      <h2>🧪 옵션 시뮬레이터</h2>
+      <p>새 장비/마석 옵션을 넣었을 때 현재 스펙 대비 예상 실딜 상승률을 계산합니다.</p>
+    </div>
+    <div class="body">
+      <div class="fields">
+        <div><label>공격력 (마석·장비)</label><input id="sim_attack" class="num-comma" inputmode="numeric" value="0"></div>
+        <div><label>무기 피해 증폭 %</label><input id="sim_weapon" value="0"></div>
+        <div><label>피해 증폭 %</label><input id="sim_dmg" value="0"></div>
+        <div><label>치명타 피해 증폭 %</label><input id="sim_critdmg" value="0"></div>
+        <div><label>전후방 피해 증폭 %</label><input id="sim_fb" value="0"></div>
+        <div><label>강타 %</label><input id="sim_smash" value="0"></div>
+      </div>
+      <div class="sim-result">
+        <div class="k">이 옵션 조합의 예상 실딜 상승</div>
+        <div class="big" id="sim_gain">+0.00%</div>
+        <div class="s" id="sim_effective">실효 공격력 0 → 0</div>
+      </div>
+    </div>
+  </div>
+</section>

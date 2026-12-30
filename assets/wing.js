@@ -212,7 +212,7 @@ const WG_HTML = `
 <div class="note" style="margin-top:14px;">
   기준: NC 아이온2 확률정보 &gt; <a href="https://probability.plaync.com/aion2/view" target="_blank" rel="noopener" style="color:#91a7ff">날개 강화 확률 · 날개 강화 단계별 보유 효과</a>(2026-12-30 갱신본). 성공 확률, 재료, 능력치는 공식 표 그대로입니다. 실패하면 재료만 잃고 단계는 그대로인 것으로 계산했습니다(공식 표에 실패 벌칙이 따로 없습니다).
   <br><b>예상 딜</b>은 보스전 기준으로 스펙 계산기와 같은 식을 씁니다. PVE 공격력과 보스 공격력은 추가 공격력처럼, 전방·후방 공격력은 방향 유지율만큼만 넣은 근사값입니다. 치명타·명중·관통은 비율로 바꾸는 공식이 공개되지 않아 계산에서 뺐습니다. 그래서 이런 날개가 쓸모없다는 뜻은 아닙니다.
-  <br><b>들어가지 않는 것</b>: 장착 효과(강화해도 오르지 않습니다), PVP, 방어 능력치의 가치. 장비 강화·돌파, 주신의 기원과 한 순위로 비교하려면 <a href="#upgrade" style="color:#91a7ff" onclick="document.querySelector('.tab[data-page=upgrade]').click();window.scrollTo(0,0);return false">스펙업 추천</a>을 쓰세요. 규칙과 예시 표는 <a href="/wing/" style="color:#91a7ff">날개 강화 가이드</a>에 있습니다.
+  <br><b>들어가지 않는 것</b>: 장착 효과(강화해도 오르지 않습니다), PVP, 방어 능력치의 가치. 장비 강화·돌파, 주신의 기원과 한 순위로 비교하려면 <a href="/upgrade/" style="color:#91a7ff" onclick="document.querySelector('.tab[data-page=upgrade]').click();window.scrollTo(0,0);return false">스펙업 추천</a>을 쓰세요. 규칙과 예시 표는 <a href="/wing/" style="color:#91a7ff">날개 강화 가이드</a>에 있습니다.
 </div>`;
 
 function wingInit() {
@@ -243,7 +243,7 @@ function wgSet(k, v) { WGS[k] = v; wgSave(); wgShow(); }
 
 function wgShow() {
   const s = wgSpec(), price = wgPrice(), rate = WGS.rate, r2 = v => Number(v.toFixed(2)).toLocaleString('ko-KR'), ex = WGS.basis === 'ex';
-  wgEl('wg_env').innerHTML = `${ex ? '<b>예시 스탯</b>으로 계산하고 있습니다. 스펙 계산기에 스탯창 값을 넣으면 내 순서가 나옵니다. ' : ''}공격력 ${nf(s.attackOn)} · 피해 증폭 ${r2(s.dmg)}% · 무기 피해 증폭 ${r2(s.weapon)}% · 강타 ${r2(s.smash)}% · ${s.direction === 'front' ? '전방' : '후방'} ${r2(s.fbRate)}% · 보스 강타 저항 ${r2(s.smashResist)}% <a href="#spec" style="color:#91a7ff" onclick="document.querySelector('.tab[data-page=spec]').click();window.scrollTo(0,0);return false">스펙 계산기에서 바꾸기 →</a>`;
+  wgEl('wg_env').innerHTML = `${ex ? '<b>예시 스탯</b>으로 계산하고 있습니다. 스펙 계산기에 스탯창 값을 넣으면 내 순서가 나옵니다. ' : ''}공격력 ${nf(s.attackOn)} · 피해 증폭 ${r2(s.dmg)}% · 무기 피해 증폭 ${r2(s.weapon)}% · 강타 ${r2(s.smash)}% · ${s.direction === 'front' ? '전방' : '후방'} ${r2(s.fbRate)}% · 보스 강타 저항 ${r2(s.smashResist)}% <a href="/spec/" style="color:#91a7ff" onclick="document.querySelector('.tab[data-page=spec]').click();window.scrollTo(0,0);return false">스펙 계산기에서 바꾸기 →</a>`;
   const list = wgSegments(s, price, rate), good = list.filter(x => x.gain > 1e-4), zero = list.filter(x => x.gain <= 1e-4), touched = wgTouched();
   let h = touched ? '' : '<div class="so-sub" style="margin:0 0 10px">아직 날개를 고르지 않아 <b>모두 +0으로 갖고 있다고 보고</b> 계산한 순서입니다. 1번에서 가진 날개를 고르면 내 순서로 바뀝니다.</div>';
   if (!price.j) h += '<div class="up-warn" style="margin:0 0 10px">조율석(유일) 값을 넣지 않아 비용에 키나만 들어 있습니다. 2번에 값을 넣으면 실제에 가까워집니다.</div>';
@@ -287,4 +287,4 @@ function wgBudget() {
 wgLoad();
 // 스펙 계산기에 다녀오면 바뀐 스탯으로 다시 계산한다
 document.querySelector('.tab[data-page="enh"]')?.addEventListener('click', () => { if (wgEl('wg_main')?.dataset.ready && wgEl('wg_main').style.display !== 'none') wingInit(); });
-if (location.hash === '#wing' && typeof enSetMode === 'function') enSetMode('wing');
+

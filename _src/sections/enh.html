@@ -1,0 +1,127 @@
+<section id="page-enh">
+  <div class="card">
+    <div class="head">
+      <h2>🔨 강화·돌파·마석·영혼 조율 시뮬레이터</h2>
+      <p>NC 공식 확률정보(장비 강화·돌파 강화·마석/영석·영혼 각인·주신의 기원·날개 강화 확률)를 기준으로 목표 강화 단계나 원하는 옵션까지 필요한 시도 횟수와 비용의 기대값을 계산하고 직접 굴려볼 수 있습니다.</p>
+    </div>
+    <div class="body">
+      <div class="subtabs" style="margin-bottom:14px"><button type="button" class="subtab active" id="en_mode_enh" onclick="enSetMode('enh')">장비 강화</button><button type="button" class="subtab" id="en_mode_brk" onclick="enSetMode('brk')">돌파 강화</button><button type="button" class="subtab" id="en_mode_ms" onclick="enSetMode('ms')">마석·영석</button><button type="button" class="subtab" id="en_mode_soul" onclick="enSetMode('soul')">영혼 조율</button><button type="button" class="subtab" id="en_mode_giwon" onclick="enSetMode('giwon')">주신의 기원</button><button type="button" class="subtab" id="en_mode_wing" onclick="enSetMode('wing')">날개 강화</button></div>
+      <div id="en_main">
+      <div class="en-fields">
+        <div><label>장비 대분류</label><select id="en_group" onchange="enSetGroup(this.value)"></select></div>
+        <div><label>장비 종류</label><select id="en_cat" onchange="enSetCat(this.value)"></select></div>
+        <div><label>등급</label><select id="en_grade" onchange="enSetGrade(this.value)"></select></div>
+        <div><label>장비 레벨</label><select id="en_lv" onchange="enSetLv(this.value)"></select></div>
+        <div><label>현재 강화</label><select id="en_from" onchange="enSetRange()"></select></div>
+        <div><label>목표 강화</label><select id="en_to" onchange="enSetRange()"></select></div>
+        <div style="display:none"><label id="en_price_label">돌파석 시세 (개당 키나, 선택)</label><input id="en_price" type="text" class="num-comma" inputmode="numeric" placeholder="입력하면 총 비용에 환산" oninput="enCalc()"></div>
+        <div style="display:none"><label>상급 돌파석 시세 (개당 키나, 선택)</label><input id="en_price2" type="text" class="num-comma" inputmode="numeric" placeholder="입력하면 총 비용에 환산" oninput="enCalc()"></div>
+      </div>
+      <div id="en_result"></div>
+      <div class="en-sim">
+        <h3>🎲 직접 강화해보기</h3>
+        <div id="en_sim_stats"></div>
+        <div class="rc-actions">
+          <button type="button" class="btn primary" onclick="enTry(1)">강화 1회</button>
+          <button type="button" class="btn secondary" onclick="enTry(10)">10회</button>
+          <button type="button" class="btn secondary" onclick="enTryToTarget()">목표까지 자동</button>
+          <button type="button" class="btn secondary" onclick="enSimReset()">초기화</button>
+        </div>
+        <div id="en_log" class="en-log"></div>
+      </div>
+      <div class="note" style="margin-top:14px;">
+        기준: NC 아이온2 확률정보 &gt; 장비 강화 확률·특수 강화·돌파 강화 확률(2026-12-30 갱신본, 전체 대조). 각 단계의 강화 확률에 "강화 실패 시 보정 확률"이 실패 횟수만큼 더해지며, 실패 시 패널티는 모두 "유지"입니다.
+        시도마다 키나와 재료(강화석, 용족의 정수, 돌파석 등 공식 표의 재료)가 소모된다고 계산합니다. 강화석은 거래할 수 없어 시세 환산 없이 개수로만 보여줍니다. 돌파 강화는 장비 레벨과 관계없이 등급(유일·영웅)과 부위별로 정해진 표를 씁니다. 영웅 무기·가더·방어구·목걸이·귀걸이·반지는 +7까지 돌파할 수 있고, +6·+7에는 원정·초월 재료와 기존 돌파석으로 만드는 상급 돌파석이 듭니다. 아뮬렛 강화 주문서는 계시·격전 아뮬렛이 서로 다른 아이템이지만 수량이 같아 한 이름으로 표시했습니다. 확률이 바뀌면 결과도 달라질 수 있습니다.
+        <br><b>돌파 1단계 효과(11/11 패치 이후)</b>: 무기·가더 공격력 30 + 피해 증폭 1% · 목걸이·귀걸이·반지·팔찌·브로치 공격력 20 + 방어력 40 + 피해 증폭 1% · 인장 무기 피해 증폭 1% · 아뮬렛 PVE 피해 증폭 1% · 방어구·망토 방어력 80 + 생명력 80 + 생명력 증가 1% + 피해 내성 1% · 허리띠 피해 내성 1%.
+      </div>
+      </div>
+      <div id="ms_main" style="display:none">
+        <div class="en-fields">
+          <div><label>마석 종류</label><select id="ms_stone" onchange="msSetStone(this.value)"></select></div>
+          <div><label>필요 개수</label><input id="ms_need" type="number" min="1" max="100" value="1" oninput="msCalc()"></div>
+          <div><label>마석 개당 가격 (키나, 선택)</label><input id="ms_price" type="text" class="num-comma" inputmode="numeric" placeholder="입력하면 총 비용에 환산" oninput="msCalc()"></div>
+          <div><label>&nbsp;</label><button type="button" class="btn secondary" style="width:100%;padding:10px" onclick="msClear()">목표 전체 해제</button></div>
+        </div>
+        <div class="ms-help">원하는 옵션마다 최소 등급을 누르세요. 고른 옵션 중 하나가 그 등급 이상으로 나오면 목표 달성입니다. 칸 안의 숫자는 옵션 수치, 아래는 해당 등급으로 나올 확률입니다.</div>
+        <div id="ms_table" class="ms-table"></div>
+        <div id="ms_result"></div>
+        <div class="en-sim">
+          <h3>🎲 직접 뽑아보기</h3>
+          <div id="ms_sim_stats"></div>
+          <div class="rc-actions">
+            <button type="button" class="btn primary" onclick="msTry(1)">1개 사용</button>
+            <button type="button" class="btn secondary" onclick="msTry(10)">10개</button>
+            <button type="button" class="btn secondary" onclick="msTryToTarget()">필요 개수까지 자동</button>
+            <button type="button" class="btn secondary" onclick="msSimReset()">초기화</button>
+          </div>
+          <div id="ms_log" class="en-log"></div>
+        </div>
+        <div class="note" style="margin-top:14px;">
+          기준: NC 아이온2 확률정보 &gt; 마석/영석 확률(2026-12-30 갱신본)의 옵션별 "획득 확률". 마석과 영석, 각인 여부에 따라 확률표가 같아서 한 목록으로 묶었습니다.
+          수치는 공식 표에 적힌 값 그대로이며, 결과는 확률 기반 예상치라 실제와 다를 수 있습니다.
+        </div>
+      </div>
+      <div id="gw_main" style="display:none"></div>
+      <div id="wg_main" style="display:none"></div>
+      <div id="so_main" style="display:none">
+        <div class="so-box">
+          <h3>1. 내 장비 불러오기 <small>(선택)</small></h3>
+          <div class="so-search">
+            <select id="so_race"><option value="1">천족</option><option value="2">마족</option></select>
+            <input id="so_kw" placeholder="닉네임 (전체 서버 검색)" onkeydown="if(event.key==='Enter')soSearch()">
+            <button type="button" class="btn primary" onclick="soSearch()">검색</button>
+          </div>
+          <div id="so_results" class="so-results"></div>
+          <div id="so_gear"></div>
+        </div>
+        <div class="so-box">
+          <h3>2. 장비와 지금 옵션</h3>
+          <div class="en-fields so-fields">
+            <div><label>부위</label><select id="so_kind" onchange="soField('kind',this.value)"></select></div>
+            <div><label>직업 (스킬 옵션)</label><select id="so_cls" onchange="soField('cls',this.value)"></select></div>
+            <div><label>장비 등급</label><select id="so_grade" onchange="soField('grade',this.value)"></select></div>
+            <div><label>옵션 줄 수</label><select id="so_n" onchange="soField('n',this.value)"></select></div>
+          </div>
+          <label class="so-check"><input type="checkbox" id="so_bind" onchange="soBind(this.checked)"> 영혼 결속(현자의 돌)으로 한 줄 추가</label>
+          <div id="so_item" class="so-sub"></div>
+          <div id="so_lines" class="so-lines"></div>
+        </div>
+        <div class="so-box">
+          <h3>3. 원하는 옵션</h3>
+          <div class="so-tools">
+            <button type="button" id="so_preset" onclick="soUsePreset()">⭐ PVE 추천 순서대로 고르기</button>
+            <button type="button" id="so_keep" onclick="soKeepNow()">지금 붙은 딜 옵션·스킬만 유지</button>
+            <button type="button" onclick="soClear()">선택 해제</button>
+            <span id="so_need_wrap"><span id="so_need_label"></span> <select id="so_need" onchange="SO.need=Number(this.value);soRender()"></select> 이상 맞추기</span>
+          </div>
+          <div id="so_chips"></div>
+          <div class="so-sub">초록색은 고른 옵션, 점선 테두리는 지금 붙어 있는 옵션입니다. 숫자는 공식 표의 부여 확률입니다.</div>
+        </div>
+        <div class="so-box">
+          <h3>4. 필요한 조율석</h3>
+          <div class="en-fields so-fields3">
+            <div><label>조율석(유일) 1개 시세 (키나, 선택)</label><input id="so_p_u" type="text" class="num-comma" inputmode="numeric" placeholder="거래소 유일 장비 가격" oninput="soShow()"></div>
+            <div><label>조율 1회 수수료 (키나, 선택)</label><input id="so_p_f" type="text" class="num-comma" inputmode="numeric" placeholder="게임 화면에 나오면 입력" oninput="soShow()"></div>
+            <div><label>내가 가진 조율석 (장비 등급)</label><input id="so_have" type="text" class="num-comma" inputmode="numeric" placeholder="예: 30" oninput="soShow()"></div>
+          </div>
+          <div id="so_result"></div>
+        </div>
+        <div class="en-sim">
+          <h3>🎲 직접 조율해보기</h3>
+          <div id="so_roll"></div>
+          <div class="rc-actions" style="margin-top:10px">
+            <button type="button" class="btn primary" onclick="soRoll(false)">조율 1회</button>
+            <button type="button" class="btn secondary" onclick="soRoll(true)">목표까지 자동</button>
+            <button type="button" class="btn secondary" onclick="SO.roll=null;soRollRender()">처음으로</button>
+          </div>
+        </div>
+        <div class="note" style="margin-top:14px;">
+          기준: NC 아이온2 확률정보 &gt; 영혼 각인 옵션 부여 확률(2026-12-30 갱신본). 조율은 바꾸는 줄을 포함해 지금 붙은 옵션을 뺀 나머지에서 다시 뽑습니다(공식 설명).
+          빠진 확률을 나누는 "인게임 공식"은 공개되지 않아, 공식 표에서 확인되는 방식(일반 스탯 80% · 스킬 20%를 유지하고 같은 묶음 안에서 나눔)으로 계산했습니다. 실제 공식이 이와 다르면 결과가 10% 정도 달라질 수 있습니다.
+          <br><b>재료</b>: 한 줄을 바꿀 때마다 같은 등급의 조율석(또는 장비) 1개. 조율석(유일)은 파편 12개 + 10만 키나, 조율석(영웅)은 조율석(유일) 3개 + 70만 키나로 변환하는 기준입니다(<a href="https://www.inven.co.kr/webzine/news/?news=324181" target="_blank" rel="noopener" style="color:#91a7ff">인벤 2026-12-03 가이드</a>). PVE 추천 순서도 같은 가이드를 따랐습니다.
+          <br><b>들어가지 않는 것</b>: 옵션 수치를 올리는 영혼 각인 비용(영혼의 서), 영혼 결속에 드는 현자의 돌.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<section id="page-party">
+  <div class="card">
+    <div class="head">
+      <h2>🛡️ 성역 파티 배치</h2>
+      <p>포스 인원의 본캐·부캐 직업과 전투력을 입력하면, 라운드마다 탱커·치유 등 필수 역할을 먼저 채우고 남은 인원을 자동으로 나눠줍니다. 결과는 라운드 전체 복사로 게임 채팅창에 바로 붙여넣을 수 있습니다. <a href="/party/" style="color:#91a7ff">배치 규칙 자세히 보기 →</a></p>
+    </div>
+    <div class="body">
+
+      <div class="subtabs" id="pt_sanctuary_tabs"></div>
+
+      <div class="fields" style="grid-template-columns:repeat(2,1fr);">
+        <div><label>포스 인원 수</label><div class="iwrap"><input id="pt_playerCount" value="10"><span class="unit">명</span></div></div>
+        <div><label>1인당 부캐 수 (본캐 제외)</label><div class="iwrap"><input id="pt_altCount" value="2"><span class="unit">개</span></div></div>
+      </div>
+
+      <div class="note">
+        본캐 1개 + 부캐 N개 기준으로 라운드 수는 자동으로 N+1이 됩니다 (예: 부캐 2개 → 3라운드).
+        같은 플레이어의 캐릭터는 라운드마다 하나씩만 배치되며, 같은 라운드에 본캐·부캐가 동시에 들어가지 않습니다.
+      </div>
+
+      <button type="button" class="btn secondary" onclick="renderPartyRoster()" style="margin-top:10px;">인원 수 적용해서 입력칸 새로고침</button>
+
+      <div id="pt_roster" style="margin-top:16px;"></div>
+
+      <div id="pt_role_check" style="margin-top:14px;"></div>
+
+      <button type="button" class="btn primary" style="width:100%;margin-top:16px;" onclick="computePartyPlan()">⚙️ 최적 파티 배치 계산하기</button>
+
+    </div>
+  </div>
+
+  <div id="pt_result"></div>
+
+  <section class="spec-guide" style="margin-top:20px;">
+    <div class="spec-guide-head">
+      <span class="spec-guide-badge">BUSON2 GUIDE</span>
+      <h2>파티 배치 기준</h2>
+      <p>
+        정확히 모든 조건을 동시에 만족시키는 배치가 불가능한 경우도 있어, 아래 우선순위대로 최대한 맞추는 방식으로 계산합니다.
+        결과가 마음에 안 들면 직업·전투력을 다시 확인하거나, 입력을 조금 바꿔서 다시 계산해보세요.
+      </p>
+    </div>
+    <div class="spec-guide-grid">
+      <div class="spec-guide-card purple">
+        <div class="spec-guide-icon">①</div>
+        <h3>1파티 필수 역할</h3>
+        <p>수호성·검성(탱커) 1명, 치유성(치유) 1명이 1파티에 반드시 포함되도록 우선 배치합니다.</p>
+      </div>
+      <div class="spec-guide-card green">
+        <div class="spec-guide-icon">②</div>
+        <h3>2파티 선호 역할</h3>
+        <p>2파티 1번 자리는 살성 → 검성 → 권성 순으로 우선 배치하고, 치유성 1명도 함께 넣습니다. 해당 직업이 없으면 생략될 수 있습니다.</p>
+      </div>
+      <div class="spec-guide-card orange">
+        <div class="spec-guide-icon">③</div>
+        <h3>호법성 분산</h3>
+        <p>같은 라운드에 호법성이 2명 이상이면 한 파티에 몰리지 않도록 양쪽 파티에 나눠 배치합니다.</p>
+      </div>
+      <div class="spec-guide-card blue">
+        <div class="spec-guide-icon">④</div>
+        <h3>본캐 우선 · 전투력 밸런스</h3>
+        <p>필수·선호 역할을 배치한 뒤 남은 본캐는 1파티부터 채우고, 남은 부캐는 두 파티의 전투력 합계가 비슷해지도록 나눕니다.</p>
+      </div>
+    </div>
+  </section>
+
+</section>

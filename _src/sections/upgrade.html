@@ -1,0 +1,46 @@
+<section id="page-upgrade">
+  <div class="card">
+    <div class="head">
+      <h2>📈 다음 스펙업 추천</h2>
+      <p>캐릭터를 불러오면 장비 강화·돌파, 날개, 주신의 기원의 평균 비용과 예상 딜 상승을 계산해서, 같은 비용으로 딜이 많이 오르는 순서로 보여줍니다. 데바니온 다음 포인트는 순위 아래에 있습니다.</p>
+    </div>
+    <div class="body">
+      <div class="up-top">
+        <div class="cc-slot">
+          <div class="cc-slot-title">1. 캐릭터 불러오기</div>
+          <div class="cc-search"><select id="up_race" aria-label="종족"><option value="1">천족</option><option value="2">마족</option></select><input id="up_kw" placeholder="닉네임 (전체 서버 검색)" aria-label="캐릭터 닉네임" onkeydown="if(event.key==='Enter')upSearch()"><button type="button" onclick="upSearch()">검색</button></div>
+          <div class="cc-results" id="up_results"></div>
+          <div class="cc-picked" id="up_picked"><div class="cc-empty">캐릭터를 검색해서 고르세요.</div></div>
+        </div>
+        <div class="cc-slot">
+          <div class="cc-slot-title">2. 계산 기준</div>
+          <div class="up-fields">
+            <div class="wide"><label>내 스탯</label><select id="up_basis" onchange="upRender()"></select></div>
+            <div><label>돌파석(유일) 시세</label><input id="up_p_u" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
+            <div><label>돌파석(영웅) 시세</label><input id="up_p_e" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
+            <div><label>상급 돌파석 시세</label><input id="up_p_h" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="upPrices()"></div>
+            <div><label>조율석(유일) 값 (날개)</label><input id="up_p_j" class="num-comma" inputmode="numeric" placeholder="개당 키나" oninput="wgSetPrice('j',this.value,'up_p_j')"></div>
+            <div class="wide"><label>정렬</label><select id="up_sort" onchange="upRender()"><option value="per">비용 대비 딜 상승 순 (추천)</option><option value="gain">딜이 많이 오르는 순</option><option value="cost">평균 비용이 싼 순</option></select></div>
+          </div>
+        </div>
+      </div>
+      <div class="cc-slot" style="margin-top:14px">
+        <div class="cc-slot-title">3. 날개와 주신의 기원 (선택)</div>
+        <div id="up_extra"></div>
+      </div>
+      <div id="up_out"></div>
+      <div class="cc-slot" id="dv_slot" style="margin-top:14px">
+        <div class="cc-slot-title">🌟 데바니온 다음 포인트</div>
+        <div class="so-sub" style="margin:0 0 10px">데바니온은 키나가 아니라 포인트를 쓰므로 위 순위와 따로 계산합니다. 가진 포인트로 딜이 가장 많이 오르는 길을 찾아 찍는 순서대로 보여줍니다.</div>
+        <div id="dv_box"></div>
+      </div>
+      <div class="note" style="margin-top:14px;">
+        <b>계산 방법</b>: 다음 단계의 능력치는 공식 캐릭터 정보에서 한 단계 올린 장비를 조회해 가져오고, 비용은 NC 공식 확률표(2026-12-30 갱신본)의 확률·실패 보정으로 구한 평균입니다. 예상 딜은 스펙 계산기와 같은 식이며, 주 공격 방향·치명타율·보스 저항·파티 버프·1인 모드는 스펙 계산기에서 고른 설정을 씁니다.
+        <br><b>날개</b>는 +5까지와 +10까지를 한 번에 올리는 비용으로, <b>주신의 기원</b>은 기물 하나(기원 20번)를 만드는 비용으로 비교합니다. 새 기물이 지금 것보다 못하면 바꾸지 않는 것으로 보고 평균을 냈습니다. 누르는 방법은 네 가지 중 비용 대비 딜이 가장 좋은 것을 고릅니다. 중간에 초기화까지 쓰는 방법은 <a href="/giwon/" style="color:#91a7ff">주신의 기원 시뮬레이터</a>에 있습니다.
+        <br><b>데바니온</b>은 공식 캐릭터 정보의 노드 위치와 찍은 상태를 읽어, 이미 찍은 노드와 이어지는 길을 모두 비교합니다. 노드 하나는 일반 1·희귀 2·전승 3·유일 4포인트입니다. PVP 보드인 아스펠과 보드 초기화 후 다시 찍는 경우는 계산하지 않습니다.
+        <br><b>들어가지 않는 것</b>: 관통·치명타·명중·봉혼석 추가 피해, 방어 능력치의 가치, 장비 교체·계승, 영혼 각인, 마석. 강화석과 각인 재료, 성흔, 기원의 향은 개수만 보여주고 비용에는 넣지 않습니다.
+        <br><b>딱 한 단계만 비교합니다.</b> 지금 단계는 효율이 낮아도 그다음 돌파가 좋을 수 있으니, 강화가 덜 된 장비는 최대 강화 후의 돌파까지 같이 생각하세요.
+      </div>
+    </div>
+  </div>
+</section>
