@@ -1,5 +1,5 @@
 /* 주신의 기원 시뮬레이터 (강화·마석 탭 > 주신의 기원, #giwon)
-   수치: NC 아이온2 확률정보 > 주신의 기원 (2026-12-23 갱신본)
+   수치: NC 아이온2 확률정보 > 주신의 기원 (2026-12-30 갱신본)
    공식 가이드북 '아르카나 > 주신의 기원' 게임 화면: 겸손 1회당 +15%p(최대 45), 기원의 향 +10%p, 총애 4 침묵 시 75%로 최대 1개 유실
    나머지 단계의 유실 확률은 공략 글, 총애 7 이상은 자료가 없어 100%
    총애 3 이상에서 겸손 → 그 단계 효과를 받고 총애 1 (완성 기물 수치로 검산: 겸손 12 + 간절 8 성배 +1050) */
@@ -282,7 +282,7 @@ const GW_HTML = `
   <div id="gw_my_out"></div>
 </div>
 <div class="note" style="margin-top:14px;">
-  기준: NC 아이온2 확률정보 &gt; <a href="https://probability.plaync.com/aion2/view?probCategoryId=6af3c60adb19cde47609a93a" target="_blank" rel="noopener" style="color:#91a7ff">주신의 기원</a>(2026-12-23 갱신본). 응답 확률, 비용, 가호 종류와 수치, 잃는 개수는 공식 표 그대로입니다.
+  기준: NC 아이온2 확률정보 &gt; <a href="https://probability.plaync.com/aion2/view?probCategoryId=6af3c60adb19cde47609a93a" target="_blank" rel="noopener" style="color:#91a7ff">주신의 기원</a>(2026-12-30 갱신본). 응답 확률, 비용, 가호 종류와 수치, 잃는 개수는 공식 표 그대로입니다.
   <br><b>확률표에 없는 값</b>: 겸손한 기원 1회당 +15%p(최대 +45%p), 기원의 향 +10%p, 총애 4에서 침묵할 때 75% 확률로 가호를 잃는 것은 <a href="https://aion2.plaync.com/ko-kr/guidebook/view?title=%EC%95%84%EB%A5%B4%EC%B9%B4%EB%82%98" target="_blank" rel="noopener" style="color:#91a7ff">공식 가이드북</a>의 게임 화면으로 확인했습니다. 다른 단계의 유실 확률(총애 1~3은 50%, 5는 90%, 6은 100%)은 공략 글을 따랐고, 총애 7 이상은 자료가 없어 100%로 계산했습니다. 게임에는 "최대 2개", "최대 3개"로 나오는데 여기서는 늘 그 수만큼 잃는 것으로 봅니다.
   <br><b>초기화</b>: 이미 쓴 키나와 성흔은 돌아오지 않고, 초기화 자체에는 비용이 없는 것으로 계산했습니다. 추천 옆의 평균 키나는 계산값이라 3번에서 직접 굴린 결과와 몇 % 차이 날 수 있습니다. 규칙 설명과 예시 표는 <a href="/giwon/" style="color:#91a7ff">주신의 기원 가이드</a>에 있습니다.
 </div>`;

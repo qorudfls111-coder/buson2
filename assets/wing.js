@@ -1,5 +1,5 @@
 /* ===== 날개 강화 계산기 =====
-   자료: NC 확률정보 '날개 강화 확률' · '날개 강화 단계별 보유 효과' (2026-12-23 갱신본)
+   자료: NC 확률정보 '날개 강화 확률' · '날개 강화 단계별 보유 효과' (2026-12-30 갱신본)
    보유 효과는 장착하지 않아도 적용되고, 42종 모두 강화 효과가 +1마다 같은 폭으로 오른다 (840줄·1,020줄 전부 확인)
    실패하면 재료만 잃고 단계는 유지되는 것으로 계산한다 (공식 표에 실패 벌칙이 없음) */
 const WG_GRADES = ['유일', '전승', '희귀'];
@@ -210,7 +210,7 @@ const WG_HTML = `
   <div id="wg_odds"></div>
 </div>
 <div class="note" style="margin-top:14px;">
-  기준: NC 아이온2 확률정보 &gt; <a href="https://probability.plaync.com/aion2/view" target="_blank" rel="noopener" style="color:#91a7ff">날개 강화 확률 · 날개 강화 단계별 보유 효과</a>(2026-12-23 갱신본). 성공 확률, 재료, 능력치는 공식 표 그대로입니다. 실패하면 재료만 잃고 단계는 그대로인 것으로 계산했습니다(공식 표에 실패 벌칙이 따로 없습니다).
+  기준: NC 아이온2 확률정보 &gt; <a href="https://probability.plaync.com/aion2/view" target="_blank" rel="noopener" style="color:#91a7ff">날개 강화 확률 · 날개 강화 단계별 보유 효과</a>(2026-12-30 갱신본). 성공 확률, 재료, 능력치는 공식 표 그대로입니다. 실패하면 재료만 잃고 단계는 그대로인 것으로 계산했습니다(공식 표에 실패 벌칙이 따로 없습니다).
   <br><b>예상 딜</b>은 보스전 기준으로 스펙 계산기와 같은 식을 씁니다. PVE 공격력과 보스 공격력은 추가 공격력처럼, 전방·후방 공격력은 방향 유지율만큼만 넣은 근사값입니다. 치명타·명중·관통은 비율로 바꾸는 공식이 공개되지 않아 계산에서 뺐습니다. 그래서 이런 날개가 쓸모없다는 뜻은 아닙니다.
   <br><b>들어가지 않는 것</b>: 장착 효과(강화해도 오르지 않습니다), PVP, 방어 능력치의 가치. 장비 강화·돌파, 주신의 기원과 한 순위로 비교하려면 <a href="#upgrade" style="color:#91a7ff" onclick="document.querySelector('.tab[data-page=upgrade]').click();window.scrollTo(0,0);return false">스펙업 추천</a>을 쓰세요. 규칙과 예시 표는 <a href="/wing/" style="color:#91a7ff">날개 강화 가이드</a>에 있습니다.
 </div>`;
