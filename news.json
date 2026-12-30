@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30 12:00 KST",
+  "updated_at": "2026-12-30 19:42 KST",
   "update": [
     {
       "title": "[안내] 12/30(수) 업데이트 노트 (수정 12/30 08:15)",
@@ -151,6 +151,13 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[당첨자 안내] AION2 1주년 기념 PC방 이벤트 경품 당첨자",
+      "date": "2026-12-30",
+      "time": "07:00",
+      "datetime": "2026-12-30 07:00",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b34abf0792f576aeb65673a"
+    },
+    {
       "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [369차]",
       "date": "2026-12-30",
       "time": "01:45",
@@ -261,13 +268,6 @@
       "time": "01:45",
       "datetime": "2026-12-21 01:45",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b28849c792f576aeb6564aa"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [364차]",
-      "date": "2026-12-18",
-      "time": "04:50",
-      "datetime": "2026-12-18 04:50",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b24bb781252642c842ded10"
     }
   ],
   "cm": [
