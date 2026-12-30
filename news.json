@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-30 07:42 KST",
+  "updated_at": "2026-12-30 12:00 KST",
   "update": [
     {
-      "title": "[안내] 12/30(수) 업데이트 노트",
+      "title": "[안내] 12/30(수) 업데이트 노트 (수정 12/30 08:15)",
       "date": "2026-12-29",
       "time": "19:30",
       "datetime": "2026-12-29 19:30",
@@ -151,6 +151,27 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [369차]",
+      "date": "2026-12-30",
+      "time": "01:45",
+      "datetime": "2026-12-30 01:45",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b34621c1252642c842df058"
+    },
+    {
+      "title": "[안내] 12/30(수) AION2 임시점검 안내 (완료)",
+      "date": "2026-12-30",
+      "time": "01:06",
+      "datetime": "2026-12-30 01:06",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b3457905afb139813518608"
+    },
+    {
+      "title": "[안내] 12월 5주차 알려진 이슈 및 조치 안내 (수정 12/30 10:50)",
+      "date": "2026-12-29",
+      "time": "22:45",
+      "datetime": "2026-12-29 22:45",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b343b701252642c842df024"
+    },
+    {
       "title": "[안내] 12/30(수) AION2 정기점검 안내 (완료)",
       "date": "2026-12-29",
       "time": "11:00",
@@ -247,27 +268,6 @@
       "time": "04:50",
       "datetime": "2026-12-18 04:50",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b24bb781252642c842ded10"
-    },
-    {
-      "title": "[당첨자 안내] AION2 크리스마스 선물 대방출! 특집 방송 경품 당첨자",
-      "date": "2026-12-16",
-      "time": "08:14",
-      "datetime": "2026-12-16 08:14",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b22462c1252642c842decc5"
-    },
-    {
-      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [363차]",
-      "date": "2026-12-16",
-      "time": "07:00",
-      "datetime": "2026-12-16 07:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2236f05afb139813518248"
-    },
-    {
-      "title": "[안내] 퍼플 ‘문제 진단’ 관련 게임 접속 오류 현상 안내 (정상화)",
-      "date": "2026-12-16",
-      "time": "05:50",
-      "datetime": "2026-12-16 05:50",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2226b55afb139813518223"
     }
   ],
   "cm": [
