@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31 08:37 KST",
+  "updated_at": "2026-12-31 12:53 KST",
   "update": [
     {
       "title": "[안내] 12/30(수) 업데이트 노트 (수정 12/30 08:15)",
@@ -151,6 +151,13 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 2027년 1월 일반 신용카드 무이자 할부 이벤트 (퍼플-PC)",
+      "date": "2026-12-31",
+      "time": "01:10",
+      "datetime": "2026-12-31 01:10",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b35aa3a792f576aeb65676e"
+    },
+    {
       "title": "[당첨자 안내] AION2 1주년 기념 PC방 이벤트 경품 당첨자",
       "date": "2026-12-30",
       "time": "07:00",
@@ -261,13 +268,6 @@
       "time": "02:10",
       "datetime": "2026-12-21 02:10",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b288a78792f576aeb6564b2"
-    },
-    {
-      "title": "[안내] KT 휴대폰 결제서비스 일시 중단 안내",
-      "date": "2026-12-21",
-      "time": "01:45",
-      "datetime": "2026-12-21 01:45",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b28849c792f576aeb6564aa"
     }
   ],
   "cm": [
