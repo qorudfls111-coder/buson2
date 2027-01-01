@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 10:23 KST",
+  "updated_at": "2027-01-01 17:55 KST",
   "update": [
     {
       "title": "[안내] 12/30(수) 업데이트 노트 (수정 12/30 08:15)",
@@ -151,6 +151,13 @@
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=69199d1cea4d6621c8192a88&isNotice=1"
     },
     {
+      "title": "[안내] 운영정책 위반 및 임시보호 계정들에 대한 게임 이용제한 안내 [370차]",
+      "date": "2027-01-01",
+      "time": "04:30",
+      "datetime": "2027-01-01 04:30",
+      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b372bc85afb139813518699"
+    },
+    {
       "title": "[안내] 트리니엘 서버 갑작스러운 서버 다운 안내 (정상화)",
       "date": "2026-12-31",
       "time": "13:15",
@@ -261,13 +268,6 @@
       "time": "19:30",
       "datetime": "2026-12-22 19:30",
       "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2acfb85afb1398135183bc"
-    },
-    {
-      "title": "[안내] 12/23(수) AION2 정기점검 안내 (완료)",
-      "date": "2026-12-22",
-      "time": "11:00",
-      "datetime": "2026-12-22 11:00",
-      "url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6b2a58305afb13981351835d"
     }
   ],
   "cm": [
